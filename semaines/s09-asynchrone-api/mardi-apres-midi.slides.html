@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Kevin Bardoux">
-  <title>DWWM 2026-2027 – Mardi 01/12, après-midi — async / await</title>
+  <title>DWWM 2026-2027 – Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -35,92 +35,7 @@
       vertical-align: middle;
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
-    /* CSS for citations */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-    }
-    .hanging-indent div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }  </style>
+  </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7c5ac624ee972acaf982e610f9ba3437.css">
   <link rel="stylesheet" href="../../polices.css">
   <link rel="stylesheet" href="../../theme-commun.css">
@@ -221,7 +136,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Mardi 01/12, après-midi — async / await</h1>
+  <h1 class="title">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -238,163 +153,32 @@ Kevin Bardoux
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p><strong>Compétences visées</strong> : C4 · résolution de problème<br> <strong>Livrable</strong> : le pas à pas <code translate="no">pas-a-pas-async</code> envoyé sur GitHub, et <code translate="no">node --test a1-attendre-un-musee.test.js</code> au vert.</p>
+<p><strong>Compétences visées</strong> : C4 · communiquer en français · résolution de problème<br> <strong>Livrable</strong> : US-2 avancée ou fusionnée sur les deux dépôts du binôme, et la démo de votre binôme faite.</p>
 </div>
 </div>
 </div>
 </section>
 <section>
-<section id="après-midi-async-await" class="title-slide slide level2 center">
-<h2>Après-midi — async / await</h2>
+<section id="après-midi-le-projet-puis-la-démo" class="title-slide slide level2 center">
+<h2>Après-midi — Le projet, puis la démo</h2>
 
 </section>
-<section id="apport-async" class="slide level3">
-<h3><code translate="no">async</code> et <code translate="no">await</code> (15 min)</h3>
+<section id="projet-n-1-us-2-sur-les-deux-dépôts-1-h-50" class="slide level3">
+<h3>Projet n° 1 — US-2, sur les deux dépôts (1 h 50)</h3>
 <ul>
-<li><strong>Pourquoi</strong> : écrire les étapes l’une sous l’autre, sans <code translate="no">then</code>.</li>
-<li><strong><code translate="no">await</code></strong> attend une promesse et donne sa valeur.</li>
-<li><strong><code translate="no">async</code></strong> : la fonction a le droit d’attendre ; elle renvoie une promesse.</li>
+<li>Le responsable finit US-2 sur son dépôt.</li>
+<li>Puis le second la retape sur le sien : pas de copier-coller.</li>
+<li>Une Pull Request par dépôt, relue par le binôme.</li>
+<li>Les rôles changent toutes les 20 minutes.</li>
 </ul>
 </section>
-<section id="await-en-image" class="slide level3">
-<h3><code translate="no">await</code>, en image</h3>
-<div class="schema-diapo" style="--h: 520px">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/s09-await-pause.svg" alt="Une fonction async, showMuseum, a trois lignes. Ligne 1 : elle écrit « Chargement... », tout de suite. Ligne 2 : museum = await loadMuseum(id) ; la fonction se met en pause à cette ligne. Pendant la pause, la page reste libre : clics, défilement, autres fonctions. Environ 300 millisecondes plus tard, la promesse est tenue et la fonction reprend. Ligne 3 : elle écrit le nom du musée."></p>
-<figcaption><code translate="no">await</code> met la fonction en pause, pas la page.</figcaption>
-</figure>
-</div>
-</div>
-</section>
-<section id="async-et-await-lexemple-minimal" class="slide level3">
-<h3><code translate="no">async</code> et <code translate="no">await</code>, l’exemple minimal</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" translate="no" data-code-line-numbers="1|3|4|5|6"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> { loadMuseum } <span class="im">from</span> <span class="st">'../data/museum-db.js'</span><span class="op">;</span></span>
-<span id="cb1-2"><a aria-label="2"></a></span>
-<span id="cb1-3"><a aria-label="3"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">showMuseum</span>() {</span>
-<span id="cb1-4"><a aria-label="4"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">'Chargement...'</span><span class="op">;</span></span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="kw">const</span> museum <span class="op">=</span> <span class="cf">await</span> <span class="fu">loadMuseum</span>(<span class="st">'M0194'</span>)<span class="op">;</span></span>
-<span id="cb1-6"><a aria-label="6"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> museum<span class="op">.</span><span class="at">Nom_officiel</span><span class="op">;</span></span>
-<span id="cb1-7"><a aria-label="7"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="async-et-await-attention-et-vérification" class="slide level3">
-<h3><code translate="no">async</code> et <code translate="no">await</code> — attention et vérification</h3>
-<div class="callout callout-warning callout-titled callout-style-default type-attention">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Attention</strong></p>
-</div>
-<div class="callout-content">
-<p><code translate="no">SyntaxError: Unexpected reserved word</code> : vous avez écrit <code translate="no">await</code> dans une fonction qui n’est pas <code translate="no">async</code>. Ajoutez <code translate="no">async</code> devant <code translate="no">function</code> (<a href="../../ressources/fiche-erreurs.html#await-hors-async">fiche « Lire un message d’erreur »</a>).</p>
-</div>
-</div>
-</div>
+<section id="demo" class="slide level3">
+<h3>La démo des binômes (20 min)</h3>
 <ul>
-<li><strong>Vérifiez</strong> : que renvoie une fonction <code translate="no">async</code> qui fait <code translate="no">return 42</code> ?</li>
-<li>À quelle ligne la fonction se met-elle en pause ?</li>
-</ul>
-</section>
-<section id="pas-à-pas-ensemble-la-même-page-sans-then-30-min" class="slide level3">
-<h3>Pas à pas ensemble — La même page, sans <code translate="no">then</code> (30 min)</h3>
-<ul>
-<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
-<li>Code et commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
-<li>Dossier : <code translate="no">pas-a-pas-async</code> : <code translate="no">app.js</code>, <code translate="no">logic.js</code>, <code translate="no">essai.js</code>.</li>
-<li>Perdu ? Dossier <code translate="no">rattrapage/async/</code>, une étape à la fois.</li>
-</ul>
-</section>
-<section id="async-étape-1" class="slide level3">
-<h3><code translate="no">async</code>, étape 1</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a aria-label="1"></a><span class="co">// async : cette fonction a le droit d'attendre</span></span>
-<span id="cb2-2"><a aria-label="2"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">showMuseum</span>() {</span>
-<span id="cb2-3"><a aria-label="3"></a>  <span class="co">// Affiché tout de suite, avant la réponse</span></span>
-<span id="cb2-4"><a aria-label="4"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">'Chargement...'</span><span class="op">;</span></span>
-<span id="cb2-5"><a aria-label="5"></a>  <span class="co">// await : la fonction attend ici le musée</span></span>
-<span id="cb2-6"><a aria-label="6"></a>  <span class="kw">const</span> museum <span class="op">=</span> <span class="cf">await</span> <span class="fu">loadMuseum</span>(<span class="st">'M0194'</span>)<span class="op">;</span></span>
-<span id="cb2-7"><a aria-label="7"></a>  <span class="co">// La suite s'exécute quand le musée est arrivé</span></span>
-<span id="cb2-8"><a aria-label="8"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Nom_officiel</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
-<span id="cb2-9"><a aria-label="9"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="async-étape-2" class="slide level3">
-<h3><code translate="no">async</code>, étape 2</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a aria-label="1"></a><span class="co">// async : cityOf renvoie toujours une promesse</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">cityOf</span>(id) {</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="co">// await : on attend le musée demandé</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="kw">const</span> museum <span class="op">=</span> <span class="cf">await</span> <span class="fu">loadMuseum</span>(id)<span class="op">;</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="co">// return : la promesse de cityOf donne la ville</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="cf">return</span> museum<span class="op">.</span><span class="at">Ville</span><span class="op">;</span></span>
-<span id="cb3-7"><a aria-label="7"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="async-étape-3-12" class="slide level3">
-<h3><code translate="no">async</code>, étape 3 (1/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a aria-label="1"></a><span class="co">// async : cette fonction a le droit d'attendre</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">showCities</span>() {</span>
-<span id="cb4-3"><a aria-label="3"></a>  <span class="co">// On vide la liste avant de la remplir</span></span>
-<span id="cb4-4"><a aria-label="4"></a>  list<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
-<span id="cb4-5"><a aria-label="5"></a>  <span class="co">// Première attente : la ville du musée M0199</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="kw">const</span> first <span class="op">=</span> <span class="cf">await</span> <span class="fu">cityOf</span>(<span class="st">'M0199'</span>)<span class="op">;</span></span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="co">// Une ligne de plus dans la liste</span></span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="fu">addLine</span>(<span class="vs">`Le musée M0199 est à </span><span class="sc">${</span>first<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="async-étape-3-22" class="slide level3">
-<h3><code translate="no">async</code>, étape 3 (2/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a aria-label="1"></a>  <span class="co">// Deuxième attente : elle commence après la première</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="kw">const</span> second <span class="op">=</span> <span class="cf">await</span> <span class="fu">cityOf</span>(<span class="st">'M0207'</span>)<span class="op">;</span></span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="co">// Une deuxième ligne, un instant plus tard</span></span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">addLine</span>(<span class="vs">`Le musée M0207 est à </span><span class="sc">${</span>second<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb5-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section></section>
-<section>
-<section id="exercices-async-await" class="title-slide slide level2 center">
-<h2>Exercices — async / await</h2>
-
-</section>
-<section id="palier-1-attendre-un-musée-15-min" class="slide level3">
-<h3>Palier 1 — Attendre un musée (15 min)</h3>
-<ol type="1">
-<li><code translate="no">a1-attendre-un-musee</code> : <code translate="no">museumCity(id)</code>, avec <code translate="no">await</code>.</li>
-<li><code translate="no">node --test a1-attendre-un-musee.test.js</code> au vert.</li>
-<li><code translate="no">a1-attendre-un-musee/app.js</code> : attendre la ville, puis l’afficher.</li>
-<li><strong>Réussi si</strong> : les tests au vert, la ville affichée après un clic.</li>
-</ol>
-</section>
-<section id="palier-1-entraînement" class="slide level3">
-<h3>Palier 1 : entraînement</h3>
-<ul>
-<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
-<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
-<li><code translate="no">a1b-combien-a-rennes</code>, <code translate="no">a1c-musees-de-quimper</code>.</li>
-<li>Exercices complets : un peu de HTML, de CSS et de JavaScript.</li>
-<li><strong>Réussi si</strong> : leurs tests au vert, le résultat affiché après un clic.</li>
-</ul>
-</section>
-<section id="palier-2-réécrire-sans-then" class="slide level3">
-<h3>Palier 2 — Réécrire sans <code translate="no">then</code></h3>
-<ol type="1">
-<li><code translate="no">a2-reecrire-then</code> : un code qui marche, écrit avec <code translate="no">then</code>.</li>
-<li>Réécrivez <code translate="no">logic.js</code>, puis <code translate="no">app.js</code>, avec <code translate="no">async</code> et <code translate="no">await</code>.</li>
-<li>La page doit afficher la même chose qu’avant.</li>
-<li><strong>Réussi si</strong> : les quatre tests au vert, plus aucun <code translate="no">then</code>.</li>
-</ol>
-</section>
-<section id="palier-2-deux-musées-à-la-suite" class="slide level3">
-<h3>Palier 2 — Deux musées à la suite</h3>
-<ol type="1">
-<li><code translate="no">a3-deux-a-la-suite/logic.js</code> : <code translate="no">sameDepartment(idA, idB)</code>.</li>
-<li>Deux attentes à la suite, puis une comparaison.</li>
-<li>Vous écrivez <code translate="no">index.html</code> et <code translate="no">app.js</code> ; <code translate="no">style.css</code> est fourni.</li>
-<li><strong>Réussi si</strong> : les tests au vert, la réponse affichée après un clic.</li>
-</ol>
-</section>
-<section id="palier-3-tous-ensemble" class="slide level3">
-<h3>Palier 3 — Tous ensemble</h3>
-<ul>
-<li><code translate="no">a4-tous-ensemble</code> : quatre musées demandés en même temps.</li>
-<li>À chercher dans MDN : <code translate="no">Promise.all</code>.</li>
-<li><strong>Réussi si</strong> : <code translate="no">a4-tous-ensemble.defi.test.js</code> au vert.</li>
+<li>2 minutes par binôme, la page projetée.</li>
+<li>Chacun explique <strong>une partie</strong> de son code, 1 minute.</li>
+<li>Le formateur choisit la ligne, ou vous la choisissez.</li>
+<li>Ce n’est pas une évaluation : aucune note.</li>
 </ul>
 </section>
 <section id="à-retenir" class="slide level3">
@@ -409,33 +193,20 @@ Kevin Bardoux
 </div>
 <div class="callout-content">
 <ul>
-<li><strong><code translate="no">await</code></strong> attend une promesse et donne sa valeur : <code translate="no">const museum = await loadMuseum(id);</code>.</li>
-<li><strong><code translate="no">async</code></strong> devant <code translate="no">function</code> : obligatoire pour écrire <code translate="no">await</code> ; la fonction renvoie une promesse.</li>
-<li><code translate="no">await</code> met <strong>la fonction</strong> en pause, pas la page.</li>
+<li>Une histoire finie l’est sur les deux dépôts du binôme.</li>
+<li>Retaper en expliquant : c’est là qu’on apprend.</li>
+<li>Expliquer une ligne : ce qu’elle fait, à quoi elle sert, et sans elle ?</li>
 </ul>
 </div>
 </div>
 </div>
-</section>
-<section id="si-le-temps-le-permet" class="slide level3">
-<h3>Si le temps le permet</h3>
-<ul>
-<li>Les paliers 2 et 3 non terminés.</li>
-<li>Le <a href="../../semaines/s09-asynchrone-api/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
-</ul>
 </section>
 <section id="débrief" class="slide level3">
 <h3>Débrief</h3>
 <ul>
-<li>Que fait <code translate="no">await</code> ? Et à quoi sert <code translate="no">async</code> ?</li>
-<li>Deux <code translate="no">await</code> à la suite : en même temps, ou l’un après l’autre ?</li>
+<li>Quelle ligne de US-2 avez-vous eu du mal à expliquer ?</li>
+<li>Qu’a changé le fait de retaper au lieu de copier ?</li>
 </ul>
-</section>
-<section id="sources" class="slide level3 smaller scrollable">
-<h3>Sources</h3>
-<div id="refs" role="list">
-
-</div>
 
 
 </section></section>

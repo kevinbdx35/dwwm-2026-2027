@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Kevin Bardoux">
-  <title>DWWM 2026-2027 – Jeudi 03/12, matin — Gérer les erreurs : throw et try / catch</title>
+  <title>DWWM 2026-2027 – Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -35,92 +35,7 @@
       vertical-align: middle;
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
-    /* CSS for citations */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-    }
-    .hanging-indent div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }  </style>
+  </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7c5ac624ee972acaf982e610f9ba3437.css">
   <link rel="stylesheet" href="../../polices.css">
   <link rel="stylesheet" href="../../theme-commun.css">
@@ -221,7 +136,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Jeudi 03/12, matin — Gérer les erreurs : throw et try / catch</h1>
+  <h1 class="title">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -238,217 +153,65 @@ Kevin Bardoux
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p><strong>Compétences visées</strong> : C4 · résolution de problème<br> <strong>Livrable</strong> : le pas à pas <code translate="no">pas-a-pas-erreurs</code> envoyé sur GitHub, et <code translate="no">node --test g1-prix-invalide.test.js</code> au vert.</p>
+<p><strong>Compétences visées</strong> : C4 · résolution de problème<br> <strong>Livrable</strong> : la page blanche faite seul ; US-3 fusionnée ; <code translate="no">node --test projet-1-t1.test.js</code> au vert sur votre dépôt.</p>
 </div>
 </div>
 </div>
 </section>
 <section>
-<section id="matin-gérer-les-erreurs" class="title-slide slide level2 center">
-<h2>Matin — Gérer les erreurs</h2>
+<section id="matin-page-blanche-puis-le-projet" class="title-slide slide level2 center">
+<h2>Matin — Page blanche, puis le projet</h2>
 
 </section>
 <section id="rappel-5-min" class="slide level3">
 <h3>Rappel (5 min)</h3>
 <ol type="1">
-<li>Que faut-il écrire devant une fonction qui contient <code translate="no">await</code> ?</li>
-<li>Un texte tapé par un visiteur : <code translate="no">textContent</code> ou <code translate="no">innerHTML</code> ?</li>
-<li>Que veut dire le code de statut HTTP <code translate="no">404</code> ?</li>
+<li>Que vaut <code translate="no">[4, 10, 7].find((p) =&gt; p &gt; 8)</code> ?</li>
+<li>Quelle méthode ajoute une classe CSS à un élément ?</li>
+<li>Quelle commande crée un fichier vide dans le terminal ?</li>
 </ol>
 </section>
-<section id="apport-erreurs" class="slide level3">
-<h3>Gérer les erreurs : <code translate="no">throw</code>, <code translate="no">try</code> / <code translate="no">catch</code> (20 min)</h3>
+<section id="page-blanche" class="slide level3">
+<h3>Page blanche (15 min, puis 5 min de correction)</h3>
 <ul>
-<li><strong>Pourquoi</strong> : une saisie invalide ne doit ni passer, ni tout arrêter.</li>
-<li><strong><code translate="no">throw new Error('…')</code></strong> : la fonction lève une erreur.</li>
-<li><strong><code translate="no">try</code></strong> essaie ; si une erreur est levée, <strong><code translate="no">catch</code></strong> l’attrape.</li>
-<li><strong><code translate="no">error.message</code></strong> : le texte à afficher dans la page.</li>
+<li>Seul, sans notes, sans IA, sans vos anciens exercices.</li>
+<li>Un dossier vide : <code translate="no">page-blanche-jeudi/</code>.</li>
+<li>La fonction <code translate="no">firstLongWord(words, minLength)</code>, de mémoire.</li>
+<li>Puis : <code translate="no">node --test page-blanche-jeudi.test.js</code>.</li>
 </ul>
 </section>
-<section id="lerreur-de-throw-à-catch-en-image" class="slide level3">
-<h3>L’erreur, de <code translate="no">throw</code> à <code translate="no">catch</code>, en image</h3>
-<div class="schema-diapo" style="--h: 520px">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/s09-throw-catch.svg" alt="Un bloc try contient deux lignes. La première, const id = checkId(text), lève une erreur avec throw. La deuxième ligne du try, show(id), est sautée. L’erreur part directement dans le bloc catch (error), qui affiche error.message dans la page. Ensuite, le programme continue : la page ne plante pas."></p>
-<figcaption>Une erreur levée dans le <code translate="no">try</code> saute la fin du <code translate="no">try</code> et arrive dans le <code translate="no">catch</code> ; le programme continue.</figcaption>
-</figure>
-</div>
-</div>
-</section>
-<section id="throw-et-try-catch-lexemple-minimal" class="slide level3">
-<h3><code translate="no">throw</code> et <code translate="no">try</code> / <code translate="no">catch</code>, l’exemple minimal</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" translate="no" data-code-line-numbers="1|2|3|4|5"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a aria-label="1"></a><span class="cf">try</span> {</span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="kw">const</span> count <span class="op">=</span> <span class="fu">parseCount</span>(field<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
-<span id="cb1-3"><a aria-label="3"></a>  result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>count<span class="sc">}</span><span class="vs"> billets`</span><span class="op">;</span></span>
-<span id="cb1-4"><a aria-label="4"></a>} <span class="cf">catch</span> (error) {</span>
-<span id="cb1-5"><a aria-label="5"></a>  errorText<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> error<span class="op">.</span><span class="at">message</span><span class="op">;</span></span>
-<span id="cb1-6"><a aria-label="6"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="avec-await-la-promesse-rompue" class="slide level3">
-<h3>Avec <code translate="no">await</code> : la promesse rompue</h3>
+<section id="projet-n-1-us-3-à-finir-30-min" class="slide level3">
+<h3>Projet n° 1 — US-3, à finir (30 min)</h3>
 <ul>
-<li>Une promesse <strong>rompue</strong>, attendue avec <code translate="no">await</code>, lève une erreur.</li>
-<li>Le même <code translate="no">try</code> / <code translate="no">catch</code> l’attrape.</li>
-<li><code translate="no">loadMuseumOrFail('M9999')</code> : « Musée introuvable : M9999 ».</li>
+<li>US-3 : le détail d’un musée, au clic.</li>
+<li>Faite mercredi ? Vérifiez-la sur les deux dépôts.</li>
+<li>Pas finie ? Le responsable la finit, puis le second la retape.</li>
 </ul>
 </section>
-<section id="gérer-les-erreurs-attention-et-vérification" class="slide level3">
-<h3>Gérer les erreurs — attention et vérification</h3>
-<div class="callout callout-warning callout-titled callout-style-default type-attention">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Attention</strong></p>
-</div>
-<div class="callout-content">
-<p>Un <code translate="no">catch</code> vide (<code translate="no">catch (error) { }</code>) <strong>cache</strong> l’erreur : rien ne s’affiche, et personne ne sait pourquoi. Dans un <code translate="no">catch</code>, affichez toujours un message.</p>
-</div>
-</div>
-</div>
+<section id="t1" class="slide level3">
+<h3>Palier 1 — T1, le compteur de résultats (25 min)</h3>
 <ul>
-<li>La 1re ligne du <code translate="no">try</code> lève une erreur : et la 2e ?</li>
-<li>Que contient <code translate="no">error.message</code> ?</li>
+<li><strong>Le code complet</strong> est donné : tapez-le, commentaires compris.</li>
+<li>Puis expliquez chaque ligne à votre binôme.</li>
+<li>« 34 musées » devient « 12 musées sur 34 ».</li>
+<li>Tests : <code translate="no">node --test projet-1-t1.test.js</code>.</li>
 </ul>
 </section>
-<section id="pas-à-pas-ensemble-un-identifiant-inconnu-35-min" class="slide level3">
-<h3>Pas à pas ensemble — Un identifiant inconnu (35 min)</h3>
+<section id="t2" class="slide level3">
+<h3>Palier 1 — T2, le bouton « Effacer la recherche » (20 min)</h3>
 <ul>
-<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
-<li>Code et commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
-<li>Dossier : <code translate="no">pas-a-pas-erreurs</code> : <code translate="no">logic.js</code>, <code translate="no">essai.js</code>, <code translate="no">app.js</code>.</li>
-<li>Perdu ? Dossier <code translate="no">rattrapage/erreurs/</code>, une étape à la fois.</li>
+<li><strong>Le code à trous</strong> : les <code translate="no">___</code> sont à remplacer.</li>
+<li>Un bouton qui vide le champ et réaffiche tout.</li>
+<li>Pas de test : vérifiez dans la page.</li>
 </ul>
 </section>
-<section id="erreurs-étape-1-12" class="slide level3">
-<h3>Erreurs, étape 1 (1/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a aria-label="1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">checkId</span>(text) {</span>
-<span id="cb2-2"><a aria-label="2"></a>  <span class="co">// trim : le texte du champ, sans espaces autour</span></span>
-<span id="cb2-3"><a aria-label="3"></a>  <span class="kw">const</span> id <span class="op">=</span> text<span class="op">.</span><span class="fu">trim</span>()<span class="op">;</span></span>
-<span id="cb2-4"><a aria-label="4"></a>  <span class="co">// Champ vide : on lève une erreur, avec son message</span></span>
-<span id="cb2-5"><a aria-label="5"></a>  <span class="cf">if</span> (id <span class="op">===</span> <span class="st">''</span>) {</span>
-<span id="cb2-6"><a aria-label="6"></a>    <span class="co">// throw : la fonction s'arrête, l'erreur part</span></span>
-<span id="cb2-7"><a aria-label="7"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">'Tapez un identifiant, par exemple M0194.'</span>)<span class="op">;</span></span>
-<span id="cb2-8"><a aria-label="8"></a>  }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-1-22" class="slide level3">
-<h3>Erreurs, étape 1 (2/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a aria-label="1"></a>  <span class="co">// Mauvaise longueur : une autre erreur</span></span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="cf">if</span> (id<span class="op">.</span><span class="at">length</span> <span class="op">!==</span> <span class="dv">5</span>) {</span>
-<span id="cb3-3"><a aria-label="3"></a>    <span class="co">// throw : la fonction s'arrête ici aussi</span></span>
-<span id="cb3-4"><a aria-label="4"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">'Un identifiant a 5 caractères.'</span>)<span class="op">;</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  }</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="co">// Tout va bien : on renvoie l'identifiant</span></span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="cf">return</span> id<span class="op">;</span></span>
-<span id="cb3-8"><a aria-label="8"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-2" class="slide level3">
-<h3>Erreurs, étape 2</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a aria-label="1"></a><span class="co">// try : on essaie ; une erreur ici n'arrête plus tout</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="cf">try</span> {</span>
-<span id="cb4-3"><a aria-label="3"></a>  <span class="co">// Cette ligne lève l'erreur : la suivante est sautée</span></span>
-<span id="cb4-4"><a aria-label="4"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">checkId</span>(<span class="st">''</span>))<span class="op">;</span></span>
-<span id="cb4-5"><a aria-label="5"></a>  <span class="co">// Jamais affiché : on est déjà parti dans catch</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">'Pas affiché'</span>)<span class="op">;</span></span>
-<span id="cb4-7"><a aria-label="7"></a>} <span class="cf">catch</span> (error) {</span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="co">// catch attrape l'erreur ; error.message : son texte</span></span>
-<span id="cb4-9"><a aria-label="9"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`Erreur attrapée : </span><span class="sc">${</span>error<span class="op">.</span><span class="at">message</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb4-10"><a aria-label="10"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-3-12" class="slide level3">
-<h3>Erreurs, étape 3 (1/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a aria-label="1"></a><span class="co">// submit : le bouton, ou la touche Entrée</span></span>
-<span id="cb5-2"><a aria-label="2"></a>form<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'submit'</span><span class="op">,</span> (<span class="bu">event</span>) <span class="kw">=&gt;</span> {</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="co">// La page ne se recharge pas</span></span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="bu">event</span><span class="op">.</span><span class="fu">preventDefault</span>()<span class="op">;</span></span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="co">// On efface les anciens messages</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  errorText<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="co">// Et l'ancien résultat</span></span>
-<span id="cb5-8"><a aria-label="8"></a>  result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  <span class="co">// try : une erreur levée ici saute au catch</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="cf">try</span> {</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-3-22" class="slide level3">
-<h3>Erreurs, étape 3 (2/2)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a aria-label="1"></a>    <span class="co">// La logique vérifie : elle peut lever une erreur</span></span>
-<span id="cb6-2"><a aria-label="2"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="fu">checkId</span>(field<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="co">// Pas d'erreur : on affiche l'identifiant</span></span>
-<span id="cb6-4"><a aria-label="4"></a>    result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Identifiant valide : </span><span class="sc">${</span>id<span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
-<span id="cb6-5"><a aria-label="5"></a>  } <span class="cf">catch</span> (error) {</span>
-<span id="cb6-6"><a aria-label="6"></a>    <span class="co">// Erreur attrapée : son message, dans la page</span></span>
-<span id="cb6-7"><a aria-label="7"></a>    errorText<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> error<span class="op">.</span><span class="at">message</span><span class="op">;</span></span>
-<span id="cb6-8"><a aria-label="8"></a>  }</span>
-<span id="cb6-9"><a aria-label="9"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-4-13" class="slide level3">
-<h3>Erreurs, étape 4 (1/3)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a aria-label="1"></a><span class="co">// submit : le bouton, ou la touche Entrée</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="co">// async : la fonction contient un await</span></span>
-<span id="cb7-3"><a aria-label="3"></a>form<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'submit'</span><span class="op">,</span> <span class="kw">async</span> (<span class="bu">event</span>) <span class="kw">=&gt;</span> {</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="t3" class="slide level3">
+<h3>Palier 1 — T3, filtrer par département (40 min)</h3>
 <ul>
-<li>En haut d’<code translate="no">app.js</code> : retirez les <code translate="no">//</code> de la première ligne <code translate="no">import</code>.</li>
-</ul>
-</section>
-<section id="erreurs-étape-4-23" class="slide level3">
-<h3>Erreurs, étape 4 (2/3)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a aria-label="1"></a>    <span class="co">// La logique vérifie : elle peut lever une erreur</span></span>
-<span id="cb8-2"><a aria-label="2"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="fu">checkId</span>(field<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
-<span id="cb8-3"><a aria-label="3"></a>    <span class="co">// Le temps de la réponse : un message d'attente</span></span>
-<span id="cb8-4"><a aria-label="4"></a>    result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">'Recherche...'</span><span class="op">;</span></span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="co">// await attend le musée ; promesse rompue : erreur levée</span></span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="kw">const</span> museum <span class="op">=</span> <span class="cf">await</span> <span class="fu">loadMuseumOrFail</span>(id)<span class="op">;</span></span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="co">// Trouvé : le nom et la ville</span></span>
-<span id="cb8-8"><a aria-label="8"></a>    result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Nom_officiel</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="erreurs-étape-4-33" class="slide level3">
-<h3>Erreurs, étape 4 (3/3)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a aria-label="1"></a>  } <span class="cf">catch</span> (error) {</span>
-<span id="cb9-2"><a aria-label="2"></a>    <span class="co">// Le même catch pour les deux erreurs : on efface l'attente</span></span>
-<span id="cb9-3"><a aria-label="3"></a>    result<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
-<span id="cb9-4"><a aria-label="4"></a>    <span class="co">// Erreur attrapée : son message, dans la page</span></span>
-<span id="cb9-5"><a aria-label="5"></a>    errorText<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> error<span class="op">.</span><span class="at">message</span><span class="op">;</span></span>
-<span id="cb9-6"><a aria-label="6"></a>  }</span>
-<span id="cb9-7"><a aria-label="7"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section></section>
-<section>
-<section id="exercices-gérer-les-erreurs" class="title-slide slide level2 center">
-<h2>Exercices — Gérer les erreurs</h2>
-
-</section>
-<section id="palier-1-le-prix-invalide-15-min" class="slide level3">
-<h3>Palier 1 — Le prix invalide (15 min)</h3>
-<ol type="1">
-<li><code translate="no">g1-prix-invalide</code> : <code translate="no">parsePrice(text)</code> lève trois erreurs.</li>
-<li><code translate="no">node --test g1-prix-invalide.test.js</code> au vert.</li>
-<li><code translate="no">g1-prix-invalide/app.js</code> : le <code translate="no">try</code> / <code translate="no">catch</code>.</li>
-<li><strong>Réussi si</strong> : les tests au vert, le message en rouge dans la page.</li>
-</ol>
-</section>
-<section id="palier-1-entraînement" class="slide level3">
-<h3>Palier 1 : entraînement</h3>
-<ul>
-<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
-<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
-<li><code translate="no">g1b-code-postal</code>, <code translate="no">g1c-annee</code> : la logique, puis le <code translate="no">try</code> / <code translate="no">catch</code>.</li>
-<li>La même page : un champ, un bouton, un message.</li>
-<li><strong>Réussi si</strong> : tests au vert, message en rouge dans la page.</li>
-</ul>
-</section>
-<section id="palier-2-lawait-oublié-un-message-pour-le-visiteur" class="slide level3">
-<h3>Palier 2 — L’<code translate="no">await</code> oublié, un message pour le visiteur</h3>
-<ol type="1">
-<li><code translate="no">g2-await-oublie</code> : <strong>corriger</strong> un bug dans <code translate="no">logic.js</code>.</li>
-<li><code translate="no">g3-message-visiteur</code> : <code translate="no">findCity</code>, puis l’écouteur <code translate="no">submit</code>.</li>
-<li><strong>Réussi si</strong> : leurs tests au vert, et chaque page affiche son message.</li>
-</ol>
-</section>
-<section id="palier-3-finally-et-.catch" class="slide level3">
-<h3>Palier 3 — <code translate="no">finally</code> et <code translate="no">.catch</code></h3>
-<ul>
-<li><code translate="no">g4-finally</code> : deux outils à chercher dans MDN.</li>
-<li><strong>Réussi si</strong> : <code translate="no">g4-finally.defi.test.js</code> au vert.</li>
+<li><strong>La consigne seule</strong> : pas de code.</li>
+<li>Un <code translate="no">select</code> : 4 départements, et « Tous ».</li>
+<li>Un choix : ses musées seulement.</li>
+<li>Tests : <code translate="no">projet-1-t3.test.js</code>.</li>
 </ul>
 </section>
 <section id="à-retenir" class="slide level3">
@@ -463,9 +226,9 @@ Kevin Bardoux
 </div>
 <div class="callout-content">
 <ul>
-<li><strong><code translate="no">throw new Error('message')</code></strong> : la fonction s’arrête et lève une erreur.</li>
-<li><strong><code translate="no">try { … } catch (error) { … }</code></strong> : la fin du <code translate="no">try</code> est sautée, <code translate="no">catch</code> affiche <code translate="no">error.message</code>.</li>
-<li><strong>Avec <code translate="no">await</code></strong>, une promesse rompue lève une erreur : le même <code translate="no">catch</code> l’attrape.</li>
+<li>Refaire de mémoire montre ce qu’on sait vraiment.</li>
+<li>Code complet, puis à trous, puis la consigne seule.</li>
+<li>Un <code translate="no">select</code> change : l’événement <code translate="no">change</code>, la valeur avec <code translate="no">value</code>.</li>
 </ul>
 </div>
 </div>
@@ -474,22 +237,16 @@ Kevin Bardoux
 <section id="si-le-temps-le-permet" class="slide level3">
 <h3>Si le temps le permet</h3>
 <ul>
-<li>Les paliers 2 et 3 non terminés.</li>
-<li>Le <a href="../../semaines/s09-asynchrone-api/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
+<li>T1 à T3 faites sur les deux dépôts ?</li>
+<li>Passez à T4, sur la page de cet après-midi.</li>
 </ul>
 </section>
 <section id="débrief" class="slide level3">
 <h3>Débrief</h3>
 <ul>
-<li>Pourquoi la logique lève-t-elle l’erreur, au lieu d’écrire dans la page ?</li>
-<li>Que se passe-t-il si le <code translate="no">catch</code> est vide ?</li>
+<li>Page blanche : quelle ligne vous a manqué ?</li>
+<li>T3 sans modèle : où avez-vous regardé T1 et T2 ?</li>
 </ul>
-</section>
-<section id="sources" class="slide level3 smaller scrollable">
-<h3>Sources</h3>
-<div id="refs" role="list">
-
-</div>
 
 
 </section></section>
