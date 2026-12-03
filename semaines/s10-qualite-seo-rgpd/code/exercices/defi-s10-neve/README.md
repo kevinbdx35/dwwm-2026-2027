@@ -45,7 +45,7 @@ La marque Névé, la tente, les refuges et les essais sont inventés pour le cou
 
 ## À rendre
 
-Le lundi 14/12 à 17 h au plus tard : le lien de votre commit dans `dwwm-tp` (page du commit sur GitHub), envoyé au formateur.
+Le lundi 14/12 à 16 h au plus tard : le lien de votre commit dans `dwwm-tp` (page du commit sur GitHub), envoyé au formateur.
 Rendez ce que vous avez fait vendredi : le travail à la maison n'est pas obligatoire.
 On corrige ensemble le mercredi 16/12, l'après-midi.
 
