@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste) – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" rel="next">
+<link href="../../semaines/s10-qualite-seo-rgpd/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s10-qualite-seo-rgpd/index.html">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</a></li><li class="breadcrumb-item"><a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#matin-consolidation-afficher-et-filtrer-une-liste" id="toc-matin-consolidation-afficher-et-filtrer-une-liste" class="nav-link" data-scroll-target="#matin-consolidation-afficher-et-filtrer-une-liste">Matin — Consolidation : afficher et filtrer une liste</a>
+  <ul>
+  <li><a href="#la-semaine-en-bref-5-min" id="toc-la-semaine-en-bref-5-min" class="nav-link" data-scroll-target="#la-semaine-en-bref-5-min">La semaine en bref (5 min)</a></li>
+  <li><a href="#votre-dossier-de-la-semaine-5-min" id="toc-votre-dossier-de-la-semaine-5-min" class="nav-link" data-scroll-target="#votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</a></li>
+  <li><a href="#page-blanche" id="toc-page-blanche" class="nav-link" data-scroll-target="#page-blanche">Page blanche (10 min, puis 5 min de correction)</a></li>
+  <li><a href="#ce-quon-consolide-5-min" id="toc-ce-quon-consolide-5-min" class="nav-link" data-scroll-target="#ce-quon-consolide-5-min">Ce qu’on consolide (5 min)</a></li>
+  <li><a href="#afficher-et-filtrer-en-image" id="toc-afficher-et-filtrer-en-image" class="nav-link" data-scroll-target="#afficher-et-filtrer-en-image">Afficher et filtrer, en image</a></li>
+  <li><a href="#consolidation-attention-et-vérification" id="toc-consolidation-attention-et-vérification" class="nav-link" data-scroll-target="#consolidation-attention-et-vérification">Consolidation — attention et vérification</a></li>
+  <li><a href="#pas-a-pas" id="toc-pas-a-pas" class="nav-link" data-scroll-target="#pas-a-pas">Pas à pas ensemble — Afficher et filtrer une liste (65 min)</a>
+  <ul class="collapse">
+  <li><a href="#étape-1-afficher-tous-les-musées-20-min" id="toc-étape-1-afficher-tous-les-musées-20-min" class="nav-link" data-scroll-target="#étape-1-afficher-tous-les-musées-20-min">Étape 1 — Afficher tous les musées (20 min)</a></li>
+  <li><a href="#étape-2-la-logique-filtrer-15-min" id="toc-étape-2-la-logique-filtrer-15-min" class="nav-link" data-scroll-target="#étape-2-la-logique-filtrer-15-min">Étape 2 — La logique : filtrer (15 min)</a></li>
+  <li><a href="#étape-3-écouter-le-champ-15-min" id="toc-étape-3-écouter-le-champ-15-min" class="nav-link" data-scroll-target="#étape-3-écouter-le-champ-15-min">Étape 3 — Écouter le champ (15 min)</a></li>
+  <li><a href="#étape-4-le-résumé-10-min" id="toc-étape-4-le-résumé-10-min" class="nav-link" data-scroll-target="#étape-4-le-résumé-10-min">Étape 4 — Le résumé (10 min)</a></li>
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#liste-étape-1-12" id="toc-liste-étape-1-12" class="nav-link" data-scroll-target="#liste-étape-1-12">Liste, étape 1 (1/2)</a></li>
+  <li><a href="#liste-étape-1-22" id="toc-liste-étape-1-22" class="nav-link" data-scroll-target="#liste-étape-1-22">Liste, étape 1 (2/2)</a></li>
+  <li><a href="#liste-étape-2" id="toc-liste-étape-2" class="nav-link" data-scroll-target="#liste-étape-2">Liste, étape 2</a></li>
+  <li><a href="#liste-étape-3" id="toc-liste-étape-3" class="nav-link" data-scroll-target="#liste-étape-3">Liste, étape 3</a></li>
+  <li><a href="#liste-étape-4" id="toc-liste-étape-4" class="nav-link" data-scroll-target="#liste-étape-4">Liste, étape 4</a></li>
+  </ul></li>
+  <li><a href="#exercices-afficher-et-filtrer-une-liste" id="toc-exercices-afficher-et-filtrer-une-liste" class="nav-link" data-scroll-target="#exercices-afficher-et-filtrer-une-liste">Exercices — Afficher et filtrer une liste</a>
+  <ul>
+  <li><a href="#palier-1-chercher-par-nom-20-min" id="toc-palier-1-chercher-par-nom-20-min" class="nav-link" data-scroll-target="#palier-1-chercher-par-nom-20-min">Palier 1 — Chercher par nom (20 min)</a></li>
+  <li><a href="#palier-1-entraînement" id="toc-palier-1-entraînement" class="nav-link" data-scroll-target="#palier-1-entraînement">Palier 1 : entraînement</a></li>
+  <li><a href="#palier-2-choisir-une-ville-25-min" id="toc-palier-2-choisir-une-ville-25-min" class="nav-link" data-scroll-target="#palier-2-choisir-une-ville-25-min">Palier 2 — Choisir une ville (25 min)</a></li>
+  <li><a href="#palier-3-depuis-un-dossier-vide-30-min" id="toc-palier-3-depuis-un-dossier-vide-30-min" class="nav-link" data-scroll-target="#palier-3-depuis-un-dossier-vide-30-min">Palier 3 — Depuis un dossier vide (30 min)</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="lundi-matin.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="lundi-matin.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s10-qualite-seo-rgpd/index.html">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</a></li><li class="breadcrumb-item"><a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">lundi 7 décembre 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · résolution de problème<br> <strong>Livrable</strong> : la page blanche faite seul ; le pas à pas <code translate="no">pas-a-pas-liste</code> envoyé sur GitHub ; <code translate="no">npx vitest run l1-chercher-nom.test.js</code> au vert.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>La page blanche, faite seul, sans notes ni IA.</li>
+<li>Le pas à pas « Afficher et filtrer une liste », fait avec le groupe.</li>
+<li>Le palier 1 : <code translate="no">npx vitest run l1-chercher-nom.test.js</code> au vert, et la page qui filtre les musées par leur nom.</li>
+</ul>
+<p>Le palier 1 : entraînement, puis les paliers 2 et 3, sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Refaire de mémoire, seul, une petite fonction sur un tableau.</li>
+<li>Afficher un tableau dans la page : un élément <code translate="no">li</code> par musée, créé avec <code translate="no">createElement</code>.</li>
+<li>Filtrer cette liste à chaque caractère tapé, avec l’événement <code translate="no">input</code> et <code translate="no">filter</code>.</li>
+</ul>
+<p><strong>Comment se passe la matinée.</strong> Aucune notion nouvelle : ce matin, on consolide le DOM et les événements de la semaine 8, parce que toute la suite de la semaine en a besoin. Cet après-midi, les promesses : chaque exercice de la semaine se termine par un affichage dans la page, avec exactement le code de ce matin.</p>
+</section>
+<section id="matin-consolidation-afficher-et-filtrer-une-liste" class="level2">
+<h2 class="anchored" data-anchor-id="matin-consolidation-afficher-et-filtrer-une-liste">Matin — Consolidation : afficher et filtrer une liste</h2>
+<section id="la-semaine-en-bref-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="la-semaine-en-bref-5-min">La semaine en bref (5 min)</h3>
+<ul>
+<li>Lundi matin : le DOM et les événements, sans notion nouvelle.</li>
+<li>Lundi après-midi : les promesses ; mardi : <code translate="no">async</code> / <code translate="no">await</code>.</li>
+<li>Jeudi : <code translate="no">fetch</code>, puis US-4 dans le projet, tous ensemble.</li>
+<li>Vendredi : finir US-4 sur les deux dépôts du binôme, démo.</li>
+</ul>
+<p>Le programme complet est sur la <a href="../../semaines/s10-qualite-seo-rgpd/index.html">page de la semaine</a>. <strong>Changement de programme (décision du formateur du 03/12/2026)</strong> : la semaine commence par une demi-journée de consolidation du DOM et des événements, puis vient l’asynchrone (promesses, <code translate="no">async</code> / <code translate="no">await</code>, <code translate="no">fetch</code>). JSON et <code translate="no">localStorage</code> ne sont pas vus cette semaine. Trois annonces, pour que rien ne vous surprenne :</p>
+<ul>
+<li><strong>Trois matins, une page blanche courte</strong> : lundi, jeudi et vendredi, 10 minutes seul, puis 5 minutes de correction. On ne note rien : elle sert à voir ce que vous savez refaire seul.</li>
+<li><strong>Mercredi</strong> : soutien le matin pour les personnes que le formateur a désignées (il vous le dit avant) ; pour les autres, une journée d’autonomie avec un objectif écrit le matin, un point à 14 h 05 et un rendu à 16 h.</li>
+<li><strong>L’ECF a lieu la semaine prochaine</strong> (mardi 15/12) : il ne porte que sur ce qui a été vu en cours. Commencez votre aide-mémoire manuscrit (une page recto) mercredi.</li>
+</ul>
+</section>
+<section id="votre-dossier-de-la-semaine-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</h3>
+<ol type="1">
+<li>Téléchargez l’<a href="code/exercices/s10-exercices.zip">archive de la semaine</a>.</li>
+<li>Créez <code translate="no">~/dwwm/dwwm-tp/s10-exercices</code> (terminal).</li>
+<li>Extrayez l’archive dans <code translate="no">s10-exercices</code>, puis ouvrez-y VS Code.</li>
+<li>Dans le terminal de VS Code : <code translate="no">npm install</code>.</li>
+<li><strong>Vous devez voir</strong>, à la fin : <code translate="no">found 0 vulnerabilities</code>.</li>
+</ol>
+<p>L’archive n’a pas de dossier à l’intérieur : ses fichiers vont directement dans <code translate="no">s10-exercices</code>. Sous Windows, <em>Extraire tout…</em> propose un dossier <code translate="no">s10-exercices</code> dans <em>Téléchargements</em> : remplacez ce chemin par <code translate="no">~/dwwm/dwwm-tp/s10-exercices</code>. <strong>Réussi si</strong> : <code translate="no">s10-exercices</code> contient <code translate="no">package.json</code>, le dossier <code translate="no">data</code> et le dossier <code translate="no">pas-a-pas-liste</code>.</p>
+<p><code translate="no">code .</code> est inconnue ? Ouvrez VS Code, puis <em>Fichier</em> &gt; <em>Ouvrir le dossier…</em>, et choisissez <code translate="no">s10-exercices</code>. La fin de <code translate="no">npm install</code> parle de vulnérabilités ? <strong>Ne lancez pas</strong> <code translate="no">npm audit fix --force</code> : lisez l’entrée <a href="../../ressources/fiche-erreurs.html#npm-vulnerabilites">« npm parle de vulnérabilités »</a> de la fiche, et prévenez le formateur.</p>
+<p><strong>Les tests de la semaine se lancent avec Vitest</strong>, déjà installé par <code translate="no">npm install</code> : <code translate="no">npx vitest run nom.test.js</code>, depuis <code translate="no">s10-exercices</code>. C’est la commande du live coding de l’ECF : vous la connaîtrez par cœur. Quand tout passe, la fin de la sortie affiche <code translate="no">Tests  3 passed (3)</code> (le nombre change selon l’exercice).</p>
+<p><strong>Les pages s’ouvrent avec Live Preview</strong>, comme en semaine 8 : clic droit sur <code translate="no">index.html</code>, puis l’aperçu. Jamais par un double-clic : les lignes <code translate="no">import</code> ne marcheraient pas (<a href="../../ressources/fiche-erreurs.html#double-clic">fiche « Lire un message d’erreur »</a>).</p>
+</section>
+<section id="page-blanche" class="level3">
+<h3 class="anchored" data-anchor-id="page-blanche">Page blanche (10 min, puis 5 min de correction)</h3>
+<ul>
+<li>Seul, sans notes, sans IA, sans vos anciens exercices.</li>
+<li>Un dossier vide : <code translate="no">page-blanche-lundi/</code>.</li>
+<li>La fonction <code translate="no">shortestWord(words)</code>, de mémoire.</li>
+<li>Puis : <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Page blanche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Page blanche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>L’exercice</strong> : « le mot le plus court », de mémoire, sans correction ouverte, sans IA. 10 minutes, seul. La consigne est dans <code translate="no">page-blanche-lundi/CONSIGNE.md</code> :</p>
+<ol type="1">
+<li>Dans <code translate="no">page-blanche-lundi</code>, créez le fichier <code translate="no">plus-court.js</code> (en ligne de commande : <code translate="no">touch plus-court.js</code>).</li>
+<li>Écrivez et exportez <code translate="no">shortestWord(words)</code> : le mot le plus court du tableau ; si plusieurs ont la même longueur, le premier ; si le tableau est vide, <code translate="no">undefined</code>. Exemple : <code translate="no">shortestWord(['musée', 'art', 'phare', 'île'])</code> renvoie <code translate="no">'art'</code>.</li>
+<li>Depuis <code translate="no">s10-exercices</code> : <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>. Sinon, écrivez sur une feuille ce qui vous a bloqué : c’est ce qu’on regarde à la correction. On ne note rien.</p>
+</div>
+</div>
+</section>
+<section id="ce-quon-consolide-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="ce-quon-consolide-5-min">Ce qu’on consolide (5 min)</h3>
+<ul>
+<li><strong>Afficher</strong> : un <code translate="no">li</code> par élément du tableau.</li>
+<li><strong>Écouter</strong> : <code translate="no">addEventListener('input', ...)</code>.</li>
+<li><strong>Filtrer</strong> : <code translate="no">filter</code> garde une partie du tableau.</li>
+<li><strong>Séparer</strong> : la logique dans <code translate="no">logic.js</code>, l’affichage dans <code translate="no">app.js</code>.</li>
+</ul>
+<p>Rien de nouveau : quatre gestes de la semaine 8, mis bout à bout. <strong>Afficher</strong> : pour chaque élément d’un tableau, on crée un élément avec <code translate="no">createElement</code>, on écrit son texte avec <code translate="no">textContent</code>, on l’ajoute dans la page avec <code translate="no">append</code> <span class="citation" data-cites="mdn-createelement">(<a href="#ref-mdn-createelement" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-b</a>)</span>. <strong>Écouter</strong> : <code translate="no">addEventListener</code> donne à un élément une fonction qui s’exécute à chaque <a href="../../ressources/lexique.html#t-evenement">événement</a> ; l’événement <code translate="no">input</code> se produit à chaque caractère tapé dans un champ <span class="citation" data-cites="mdn-addeventlistener">(<a href="#ref-mdn-addeventlistener" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-c</a>)</span>. <strong>Filtrer</strong> : <code translate="no">filter</code> renvoie un nouveau tableau, avec les éléments pour lesquels la fonction donnée renvoie <code translate="no">true</code> <span class="citation" data-cites="mdn-filter">(<a href="#ref-mdn-filter" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-a</a>)</span>. <strong>Séparer</strong> : la logique (filtrer) est une fonction testée, sans <code translate="no">document</code> ; l’affichage écrit dans le <a href="../../ressources/lexique.html#t-dom">DOM</a>.</p>
+</section>
+<section id="afficher-et-filtrer-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="afficher-et-filtrer-en-image">Afficher et filtrer, en image</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s10-liste-filtree.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Une touche dans le champ, filterByCity renvoie un nouveau tableau, showList l’affiche ; à la touche suivante, on recommence."><img src="img/s10-liste-filtree.svg" class="img-fluid figure-img" alt="Quatre étapes en boucle. 1. Vous tapez ren dans le champ : l'événement input se déclenche. 2. Dans logic.js, filterByCity(MUSEUMS, 'ren') renvoie un nouveau tableau avec les 2 musées de Rennes ; MUSEUMS ne change pas. 3. Dans app.js, showList(found) vide la liste, puis, pour chaque musée, createElement('li'), textContent, append. 4. La page affiche 2 lignes. À la touche suivante, on recommence."></a></p>
+<figcaption>Une touche dans le champ, filterByCity renvoie un nouveau tableau, showList l’affiche ; à la touche suivante, on recommence.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : 1. vous tapez « ren » dans le champ : l’événement <code translate="no">input</code> se produit. 2. Dans <code translate="no">logic.js</code>, <code translate="no">filterByCity(MUSEUMS, 'ren')</code> renvoie un <strong>nouveau</strong> tableau, avec les 2 musées de Rennes ; <code translate="no">MUSEUMS</code> ne change pas. 3. Dans <code translate="no">app.js</code>, <code translate="no">showList(found)</code> vide la liste, puis crée un <code translate="no">li</code> par musée. 4. La page affiche deux lignes. À la touche suivante, tout recommence : c’est toujours le tableau complet que l’on filtre.</p>
+</section>
+<section id="consolidation-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="consolidation-attention-et-vérification">Consolidation — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La liste s’allonge à chaque touche : vous avez oublié de la <strong>vider</strong> avant de la remplir.</p>
+<p>Première ligne de <code translate="no">showList</code> : <code translate="no">list.textContent = '';</code>. Autre erreur fréquente : filtrer le tableau <strong>déjà filtré</strong> au lieu de <code translate="no">MUSEUMS</code> ; en effaçant une lettre, les musées ne reviennent plus.</p>
+</div>
+</div>
+<ul>
+<li>Après <code translate="no">filterByCity(MUSEUMS, 'ren')</code> : <code translate="no">MUSEUMS.length</code> ?</li>
+<li>Où placer <code translate="no">showList(MUSEUMS)</code>, pour le chargement ?</li>
+</ul>
+</section>
+<section id="pas-a-pas" class="level3">
+<h3 class="anchored" data-anchor-id="pas-a-pas">Pas à pas ensemble — Afficher et filtrer une liste (65 min)</h3>
+<ul>
+<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
+<li>Code <strong>et</strong> commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/liste/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Le dossier</strong> : <code translate="no">pas-a-pas-liste/</code>, dans <code translate="no">s10-exercices</code>. <code translate="no">index.html</code>, <code translate="no">style.css</code> et <code translate="no">musees.js</code> (8 musées : nom, ville, domaine) sont déjà écrits ; vous écrivez <code translate="no">app.js</code> et <code translate="no">logic.js</code>. Ouvrez <code translate="no">index.html</code> avec Live Preview : la page affiche le titre et le champ, mais pas encore de liste. En JavaScript, un commentaire s’écrit <code translate="no">//</code> : tapez-le aussi, sur sa propre ligne, au-dessus de la ligne qu’il explique.</p>
+<section id="étape-1-afficher-tous-les-musées-20-min" class="level4">
+<h4 class="anchored" data-anchor-id="étape-1-afficher-tous-les-musées-20-min">Étape 1 — Afficher tous les musées (20 min)</h4>
+<p>Dans <code translate="no">app.js</code>, sous la ligne <code translate="no">import</code> déjà écrite :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// La liste de la page</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> list <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#liste'</span>)<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">// showList : affiche un li par musée</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">showList</span>(museums) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On vide la liste avant de la remplir</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  list<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Pour chaque musée du tableau</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> museum <span class="kw">of</span> museums) {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// createElement : un nouvel élément li</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> item <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">'li'</span>)<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Son texte : le nom, puis la ville</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    item<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">city</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// append : on l'ajoute dans la liste</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    list<span class="op">.</span><span class="fu">append</span>(item)<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">// Au chargement : tous les musées</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">showList</span>(MUSEUMS)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : 8 lignes dans la page, de « musée des beaux-arts - Rennes » à « musée des beaux-arts - Brest ».</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/liste/etape-1/app.js</code> à la place de votre <code translate="no">app.js</code>, puis repartez avec le groupe.</p>
+</div>
+</section>
+<section id="étape-2-la-logique-filtrer-15-min" class="level4">
+<h4 class="anchored" data-anchor-id="étape-2-la-logique-filtrer-15-min">Étape 2 — La logique : filtrer (15 min)</h4>
+<p>Dans <code translate="no">logic.js</code>, sous les deux lignes de commentaire :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="s10-exercices/pas-a-pas-liste/logic.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// filterByCity : les musées dont la ville contient le texte</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">filterByCity</span>(museums<span class="op">,</span> text) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le texte, sans espaces autour, en minuscules</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> wanted <span class="op">=</span> text<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// filter : un nouveau tableau, avec les musées gardés</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> museums<span class="op">.</span><span class="fu">filter</span>((museum) <span class="kw">=&gt;</span> museum<span class="op">.</span><span class="at">city</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">includes</span>(wanted))<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Puis, depuis <code translate="no">s10-exercices</code> : <code translate="no">npx vitest run pas-a-pas-liste.test.js</code>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : <code translate="no">Tests  3 passed (3)</code>.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/liste/etape-2/logic.js</code> à la place de votre <code translate="no">logic.js</code>.</p>
+</div>
+</section>
+<section id="étape-3-écouter-le-champ-15-min" class="level4">
+<h4 class="anchored" data-anchor-id="étape-3-écouter-le-champ-15-min">Étape 3 — Écouter le champ (15 min)</h4>
+<p>Dans <code translate="no">app.js</code>, juste <strong>sous</strong> la ligne <code translate="no">import { MUSEUMS } ...</code>, ajoutez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// La fonction de la logique, écrite à l'étape 2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { filterByCity } <span class="im">from</span> <span class="st">'./logic.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Sous <code translate="no">const list = ...</code>, ajoutez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le champ de recherche</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> search <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#recherche'</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Et tout en bas du fichier :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// input : à chaque caractère tapé dans le champ</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>search<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'input'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On garde les musées de la ville tapée</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> found <span class="op">=</span> <span class="fu">filterByCity</span>(MUSEUMS<span class="op">,</span> search<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On affiche seulement ceux-là</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">showList</span>(found)<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : en tapant « ren », 2 musées ; « quim », 2 ; « z », aucun ; en effaçant tout, les 8 reviennent.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/pas-a-pas-liste-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 1280 px, après avoir tapé « ren » (avec le résumé de l’étape 4)"><img src="img/resultats/pas-a-pas-liste-1280.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 1280 pixels : le titre « Les musées de Bretagne », le champ « Chercher une ville » qui contient ren, le résumé « Musées trouvés : 2 », puis deux lignes : musée des beaux-arts - Rennes, musée de Bretagne - Rennes."></a></p>
+<figcaption>À 1280 px, après avoir tapé « ren » (avec le résumé de l’étape 4)</figcaption>
+</figure>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/liste/etape-3/app.js</code> à la place de votre <code translate="no">app.js</code>.</p>
+</div>
+</section>
+<section id="étape-4-le-résumé-10-min" class="level4">
+<h4 class="anchored" data-anchor-id="étape-4-le-résumé-10-min">Étape 4 — Le résumé (10 min)</h4>
+<p>Sous <code translate="no">const search = ...</code> :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le résumé au-dessus de la liste</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> summary <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#resume'</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Dans <code translate="no">showList</code>, après la boucle <code translate="no">for</code> (avant l’accolade qui ferme la fonction) :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s10-exercices/pas-a-pas-liste/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s10-exercices/pas-a-pas-liste/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le résumé : le nombre de musées, ou aucun</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (museums<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    summary<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">'Aucun musée'</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    summary<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Musées trouvés : </span><span class="sc">${</span>museums<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Musées trouvés : 8 » au chargement, « Musées trouvés : 2 » avec « ren », « Aucun musée » avec « z ».</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/liste/etape-4/app.js</code> à la place de votre <code translate="no">app.js</code>.</p>
+</div>
+</section>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape avant les autres. Dans la boucle de <code translate="no">showList</code>, ajoutez au <code translate="no">li</code> la classe <code translate="no">est-rennes</code> quand la ville est « Rennes » (<code translate="no">classList.add</code>, semaine 8), et écrivez dans <code translate="no">style.css</code> une règle <code translate="no">.est-rennes</code> qui met le texte en gras. <strong>Réussi si</strong> : les deux musées de Rennes sont en gras, avant et après une recherche.</p>
+</section>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<ol type="1">
+<li><code translate="no">git status</code></li>
+<li><code translate="no">git add .</code></li>
+<li><code translate="no">git commit -m "Affiche et filtre la liste des musees"</code> (message selon la fiche aide-mémoire commit)</li>
+<li><code translate="no">git push</code></li>
+</ol>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : <code translate="no">git status</code> affiche « nothing to commit, working tree clean ».</p>
+</div>
+</section>
+</section>
+<section id="liste-étape-1-12" class="level3">
+<h3 class="anchored" data-anchor-id="liste-étape-1-12">Liste, étape 1 (1/2)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co">// La liste de la page</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="kw">const</span> list <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#liste'</span>)<span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="co">// showList : affiche un li par musée</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="kw">function</span> <span class="fu">showList</span>(museums) {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="co">// On vide la liste avant de la remplir</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  list<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>La fonction continue sur la diapositive suivante.</li>
+</ul>
+</section>
+<section id="liste-étape-1-22" class="level3">
+<h3 class="anchored" data-anchor-id="liste-étape-1-22">Liste, étape 1 (2/2)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>  <span class="co">// Pour chaque musée du tableau</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  <span class="cf">for</span> (<span class="kw">const</span> museum <span class="kw">of</span> museums) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>    <span class="co">// createElement : un nouvel élément li</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>    <span class="kw">const</span> item <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">'li'</span>)<span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>    <span class="co">// Son texte : le nom, puis la ville</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>    item<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">city</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>    <span class="co">// append : on l'ajoute dans la liste</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>    list<span class="op">.</span><span class="fu">append</span>(item)<span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>  }</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Puis, sous la fonction : <code translate="no">showList(MUSEUMS);</code>, avec son commentaire.</li>
+</ul>
+</section>
+<section id="liste-étape-2" class="level3">
+<h3 class="anchored" data-anchor-id="liste-étape-2">Liste, étape 2</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co">// filterByCity : les musées dont la ville contient le texte</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">filterByCity</span>(museums<span class="op">,</span> text) {</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="co">// Le texte, sans espaces autour, en minuscules</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="kw">const</span> wanted <span class="op">=</span> text<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>  <span class="co">// filter : un nouveau tableau, avec les musées gardés</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>  <span class="cf">return</span> museums<span class="op">.</span><span class="fu">filter</span>((museum) <span class="kw">=&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>    museum<span class="op">.</span><span class="at">city</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">includes</span>(wanted))<span class="op">;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code translate="no">npx vitest run pas-a-pas-liste.test.js</code> : <code translate="no">Tests  3 passed</code>.</li>
+</ul>
+</section>
+<section id="liste-étape-3" class="level3">
+<h3 class="anchored" data-anchor-id="liste-étape-3">Liste, étape 3</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co">// Le champ de recherche</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="kw">const</span> search <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#recherche'</span>)<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="co">// input : à chaque caractère tapé dans le champ</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>search<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'input'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>  <span class="co">// On garde les musées de la ville tapée</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>  <span class="kw">const</span> found <span class="op">=</span> <span class="fu">filterByCity</span>(MUSEUMS<span class="op">,</span> search<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a>  <span class="co">// On affiche seulement ceux-là</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>  <span class="fu">showList</span>(found)<span class="op">;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>« ren » : 2 musées ; tout effacé : 8.</li>
+</ul>
+</section>
+<section id="liste-étape-4" class="level3">
+<h3 class="anchored" data-anchor-id="liste-étape-4">Liste, étape 4</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" translate="no"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>  <span class="co">// Le résumé : le nombre de musées, ou aucun</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>  <span class="cf">if</span> (museums<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>    summary<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">'Aucun musée'</span><span class="op">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>  } <span class="cf">else</span> {</span>
+<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>    summary<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Musées trouvés : </span><span class="sc">${</span>museums<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>  }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>« Musées trouvés : 8 », « Musées trouvés : 2 », « Aucun musée ».</li>
+</ul>
+</section>
+</section>
+<section id="exercices-afficher-et-filtrer-une-liste" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-afficher-et-filtrer-une-liste">Exercices — Afficher et filtrer une liste</h2>
+<p>Les exercices de ce matin partent de la même page que le pas à pas : un champ, un résumé, une liste. Ils retirent l’aide petit à petit : le pas à pas vous a donné tout le code ; le palier 1 vous donne le code <strong>à trous</strong> ; l’entraînement vous donne les lignes dans le désordre, puis la consigne seule.</p>
+<section id="palier-1-chercher-par-nom-20-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-chercher-par-nom-20-min">Palier 1 — Chercher par nom (20 min)</h3>
+<ul>
+<li>Le code à trous : <code translate="no">l1-chercher-nom/</code>.</li>
+<li><code translate="no">logic.js</code> : une ligne ; <code translate="no">app.js</code> : quatre lignes.</li>
+<li><code translate="no">npx vitest run l1-chercher-nom.test.js</code>.</li>
+</ul>
+<p><strong>Palier 1 : guidé.</strong> Durée : 20 min. Même page que le pas à pas, mais on cherche dans le <strong>nom</strong> du musée.</p>
+<ol type="1">
+<li>Ouvrez <code translate="no">l1-chercher-nom/index.html</code> avec Live Preview : la page affiche le résumé « Musées trouvés : 8 », mais aucune ligne.</li>
+<li>Dans <code translate="no">logic.js</code>, à la place de la ligne <code translate="no">A ECRIRE</code>, écrivez le <code translate="no">return</code> de <code translate="no">filterByName</code> : les musées dont le nom, en minuscules, contient <code translate="no">wanted</code> (comme <code translate="no">filterByCity</code>, avec <code translate="no">museum.name</code>). Gardez le commentaire au-dessus, en le complétant.</li>
+<li>Lancez <code translate="no">npx vitest run l1-chercher-nom.test.js</code>. <strong>Vous devez voir</strong> : <code translate="no">Tests  3 passed (3)</code>.</li>
+<li>Dans <code translate="no">app.js</code>, dans la boucle de <code translate="no">showList</code>, à la place de la ligne <code translate="no">A ECRIRE (3 lignes)</code> : créez un <code translate="no">li</code>, écrivez « nom - ville » dedans, ajoutez-le à la liste ; chaque ligne avec son commentaire au-dessus.</li>
+<li>Tout en bas de <code translate="no">app.js</code>, à la place des deux lignes <code translate="no">A ECRIRE</code> : un écouteur <code translate="no">input</code> sur le champ, qui affiche <code translate="no">filterByName(MUSEUMS, search.value)</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l1-chercher-nom.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, et dans la page, « beaux » donne 3 musées, « pêche » 1, « zoo » « Aucun musée ».</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/l1-chercher-nom-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px, après avoir tapé « beaux »"><img src="img/resultats/l1-chercher-nom-375.webp" class="img-fluid figure-img" alt="Résultat attendu de l1-chercher-nom à 375 pixels : le titre « Chercher un musée par son nom », le champ qui contient beaux, le résumé « Musées trouvés : 3 », puis trois lignes : musée des beaux-arts à Rennes, à Quimper et à Brest." width="375"></a></p>
+<figcaption>À 375 px, après avoir tapé « beaux »</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="#pas-a-pas">le pas à pas de ce matin</a>, étapes 1 à 3.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez pourquoi votre liste ne change pas quand vous tapez, ou ce que fait <code translate="no">includes</code>, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter">Array.prototype.filter()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/includes">String.prototype.includes()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-1-entraînement" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement">Palier 1 : entraînement</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces exercices à la place du palier 2.</li>
+<li><code translate="no">l1b-remettre-dans-l-ordre</code>, puis <code translate="no">l1c-chercher-domaine</code>.</li>
+<li><strong>Réussi si</strong> : la page filtre ; <code translate="no">l1c</code> : <code translate="no">Tests  3 passed</code>.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction. Durée : 10 à 15 min par exercice, prises sur le temps du palier 2.</p>
+<ol type="1">
+<li><p><strong><code translate="no">l1b-remettre-dans-l-ordre</code></strong> (remettre dans l’ordre) : <code translate="no">index.html</code>, <code translate="no">style.css</code>, <code translate="no">musees.js</code> et <code translate="no">logic.js</code> sont fournis. Dans <code translate="no">app.js</code>, toutes les lignes sont là, chacune avec son commentaire, mais dans le désordre. Remettez-les dans l’ordre, sans en ajouter ni en retirer, et rétablissez l’indentation.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : au chargement, les 8 musées ; en tapant « quim », 2 musées.</p>
+</div></li>
+<li><p><strong><code translate="no">l1c-chercher-domaine</code></strong> (la consigne seule) : la page cherche dans le <strong>domaine</strong> du musée (« Histoire », « Beaux-Arts »…). La consigne est en commentaire dans <code translate="no">logic.js</code> et dans <code translate="no">app.js</code> ; écrivez les deux fichiers, avec un commentaire au-dessus de chaque ligne.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : <code translate="no">npx vitest run l1c-chercher-domaine.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code> ; dans la page, « hist » donne 3 musées.</p>
+</div></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="#pas-a-pas">le pas à pas de ce matin</a> ; le schéma « Afficher et filtrer, en image ».</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez dans quel ordre s’exécutent les lignes d’un fichier JavaScript, pas la solution.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Document/createElement">Document.createElement()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener">EventTarget.addEventListener()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-choisir-une-ville-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-choisir-une-ville-25-min">Palier 2 — Choisir une ville (25 min)</h3>
+<ul>
+<li><code translate="no">l2-choisir-une-ville/</code> : un champ <strong>et</strong> une liste de villes.</li>
+<li>Vous écrivez <code translate="no">logic.js</code> et <code translate="no">app.js</code> ; la page est fournie.</li>
+<li><code translate="no">npx vitest run l2-choisir-une-ville.test.js</code>.</li>
+</ul>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée : 25 min. La page a un champ (le nom) et une liste déroulante <code translate="no">#ville</code> (« Toutes les villes », puis une option par ville). Vous écrivez <strong>deux fichiers sur trois</strong> : <code translate="no">logic.js</code> et <code translate="no">app.js</code>.</p>
+<ol type="1">
+<li>Dans <code translate="no">logic.js</code> : <code translate="no">citiesOf(museums)</code> renvoie les villes, sans doublon, triées de A à Z (<code translate="no">includes</code>, <code translate="no">push</code>, <code translate="no">toSorted</code> et <code translate="no">localeCompare</code> : semaine 7).</li>
+<li>Dans <code translate="no">logic.js</code> : <code translate="no">searchMuseums(museums, text, city)</code> garde les musées dont le nom contient <code translate="no">text</code> <strong>et</strong>, si <code translate="no">city</code> n’est pas <code translate="no">''</code>, dont la ville vaut exactement <code translate="no">city</code>.</li>
+<li>Dans <code translate="no">app.js</code> : remplissez le <code translate="no">select</code> avec une <code translate="no">option</code> par ville (<code translate="no">createElement('option')</code>, <code translate="no">value</code>, <code translate="no">textContent</code>, <code translate="no">append</code>).</li>
+<li>Dans <code translate="no">app.js</code> : <code translate="no">showList</code>, puis une fonction <code translate="no">update()</code> qui lit le champ et le <code translate="no">select</code> et affiche le résultat ; appelez-la au chargement, sur <code translate="no">input</code> (le champ) et sur <code translate="no">change</code> (le <code translate="no">select</code>, vu en semaine 9, tâche T3).</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l2-choisir-une-ville.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code> ; dans la page, « beaux » avec « Quimper » donne 1 musée.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/l2-choisir-une-ville-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 1280 px, « beaux » et la ville « Quimper »"><img src="img/resultats/l2-choisir-une-ville-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de l2-choisir-une-ville à 1280 pixels : le champ qui contient beaux, la liste déroulante sur Quimper, le résumé « Musées trouvés : 1 », puis une ligne : musée des beaux-arts - Quimper."></a></p>
+<figcaption>À 1280 px, « beaux » et la ville « Quimper »</figcaption>
+</figure>
+</div>
+<p><strong>Trois indices pour <code translate="no">l2-choisir-une-ville</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Une seule fonction <code translate="no">update()</code> fait tout le travail : elle lit les <strong>deux</strong> filtres à chaque fois, quel que soit celui qui vient de changer.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// logic.js</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">// citiesOf : un tableau vide ; pour chaque musée, si sa ville n'y est pas encore, on l'ajoute ; on renvoie une copie triée</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">// searchMuseums : le texte nettoyé ; filter avec deux conditions reliées par &amp;&amp;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">// app.js</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">// les quatre éléments de la page (champ, select, résumé, liste)</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">// une boucle sur citiesOf(MUSEUMS) : une option par ville</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">// showList(museums) : comme ce matin</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">// update() : showList(searchMuseums(MUSEUMS, valeur du champ, valeur du select))</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">// update() au chargement ; update sur input et sur change</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// logic.js</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">searchMuseums</span>(museums<span class="op">,</span> text<span class="op">,</span> city) {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le texte, sans espaces autour, en minuscules</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> wanted <span class="op">=</span> text<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Il manque une ligne : le return, avec filter et les deux conditions</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">// app.js</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">update</span>() {</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">showList</span>(<span class="fu">searchMuseums</span>(MUSEUMS<span class="op">,</span> search<span class="op">.</span><span class="at">value</span><span class="op">,</span> select<span class="op">.</span><span class="at">value</span>))<span class="op">;</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">update</span>()<span class="op">;</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>search<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'input'</span><span class="op">,</span> update)<span class="op">;</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>select<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'change'</span><span class="op">,</span> update)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="#pas-a-pas">le pas à pas de ce matin</a> ; la tâche T3 de la semaine 9 (le <code translate="no">select</code> et <code translate="no">change</code>).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez comment écrire deux conditions dans un <code translate="no">filter</code>, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/change_event">HTMLElement : événement change</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/includes">Array.prototype.includes()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-depuis-un-dossier-vide-30-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-depuis-un-dossier-vide-30-min">Palier 3 — Depuis un dossier vide (30 min)</h3>
+<ul>
+<li>Un dossier vide : <code translate="no">l3-depuis-un-dossier-vide/</code>.</li>
+<li>Toute la page, puis <code translate="no">searchMuseums</code> dans <code translate="no">logic.js</code>.</li>
+<li><code translate="no">npx vitest run l3-depuis-un-dossier-vide.defi.test.js</code>.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée : 30 min. Créez en ligne de commande le dossier <code translate="no">l3-depuis-un-dossier-vide</code>, puis écrivez toute la page : <code translate="no">index.html</code> (un titre, un champ <code translate="no">#recherche</code> avec son <code translate="no">label</code>, un résumé <code translate="no">#resume</code>, une liste <code translate="no">#liste</code>), <code translate="no">style.css</code>, <code translate="no">app.js</code>, <code translate="no">logic.js</code> ; copiez-y <code translate="no">musees.js</code> depuis <code translate="no">l2-choisir-une-ville</code>. Un seul champ cherche à la fois dans le <strong>nom</strong> et dans la <strong>ville</strong>, et les résultats sont <strong>triés par nom</strong>, de A à Z. Dans <code translate="no">logic.js</code>, exportez <code translate="no">searchMuseums(museums, text)</code> ; le tableau reçu ne doit jamais être modifié.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l3-depuis-un-dossier-vide.defi.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code> ; dans la page, « quimper » donne 2 musées, « pêche » 1.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="#pas-a-pas">le pas à pas de ce matin</a> ; le tri avec <code translate="no">toSorted</code> et <code translate="no">localeCompare</code> en semaine 7.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez comment relier deux conditions avec « ou », pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter">Array.prototype.filter()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted">Array.prototype.toSorted()</a>.</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m</code>, <code translate="no">git push</code>, au moins un commit par exercice réussi.</p>
+</section>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Afficher un tableau : vider la liste, puis <code translate="no">createElement</code>, <code translate="no">textContent</code>, <code translate="no">append</code> pour chaque élément.</li>
+<li>Filtrer à chaque touche : l’événement <code translate="no">input</code>, puis <code translate="no">filter</code> sur le tableau complet.</li>
+<li>La logique (<code translate="no">logic.js</code>) se teste ; l’affichage (<code translate="no">app.js</code>) se vérifie dans la page.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>Le palier 3, depuis un dossier vide.</li>
+<li>La variante du pas à pas : la classe <code translate="no">est-rennes</code>.</li>
+</ul>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Qu’est-ce qui a changé entre le pas à pas et <code translate="no">l1c</code> ?</li>
+<li>Pourquoi filtrer <code translate="no">MUSEUMS</code>, et pas la liste affichée ?</li>
+<li>Ticket de sortie : je sais le refaire seul / avec de l’aide / pas encore.</li>
+</ul>
+<p>Le parcours d’autonomie de la semaine est sur la <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html#parcours-dautonomie-de-la-semaine">page du mercredi</a>.</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-mdn-filter" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;Array : méthode filter() - JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter</a>.
+</div>
+<div id="ref-mdn-createelement" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-b. <span>«&nbsp;Document : méthode createElement()&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/API/Document/createElement">https://developer.mozilla.org/fr/docs/Web/API/Document/createElement</a>.
+</div>
+<div id="ref-mdn-addeventlistener" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-c. <span>«&nbsp;EventTarget : méthode addEventListener()&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener">https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="pagination-link" aria-label="Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="pagination-link" aria-label="Lundi 07/12, après-midi — Les promesses : then et catch">
+        <span class="nav-page-text">Lundi 07/12, après-midi — Les promesses : then et catch</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

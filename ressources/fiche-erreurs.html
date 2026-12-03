@@ -736,6 +736,83 @@ div.csl-indent {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -781,6 +858,21 @@ div.csl-indent {
   <li><a href="#un-fichier-introuvable-404" id="toc-un-fichier-introuvable-404" class="nav-link" data-scroll-target="#un-fichier-introuvable-404">Un fichier introuvable : 404</a></li>
   <li><a href="#double-clic" id="toc-double-clic" class="nav-link" data-scroll-target="#double-clic">Une page ouverte par double-clic</a></li>
   <li><a href="#failed-to-fetch" id="toc-failed-to-fetch" class="nav-link" data-scroll-target="#failed-to-fetch">Une requête refusée : <code translate="no">Failed to fetch</code></a></li>
+  <li><a href="#object-promise" id="toc-object-promise" class="nav-link" data-scroll-target="#object-promise">Une promesse affichée à la place de sa valeur : <code translate="no">[object Promise]</code></a></li>
+  <li><a href="#await-oublie" id="toc-await-oublie" class="nav-link" data-scroll-target="#await-oublie">Un <code translate="no">await</code> oublié : <code translate="no">undefined</code> dans la page</a></li>
+  <li><a href="#await-hors-async" id="toc-await-hors-async" class="nav-link" data-scroll-target="#await-hors-async">Un <code translate="no">await</code> hors d’une fonction <code translate="no">async</code></a></li>
+  <li><a href="#then-undefined" id="toc-then-undefined" class="nav-link" data-scroll-target="#then-undefined">Un <code translate="no">return</code> oublié devant une promesse</a></li>
+  <li><a href="#erreur-non-attrapee" id="toc-erreur-non-attrapee" class="nav-link" data-scroll-target="#erreur-non-attrapee">Une erreur que personne n’attrape : <code translate="no">Uncaught Error</code></a></li>
+  <li><a href="#promesse-non-attrapee" id="toc-promesse-non-attrapee" class="nav-link" data-scroll-target="#promesse-non-attrapee">Une promesse rompue que personne n’attrape : <code translate="no">Uncaught (in promise)</code></a></li>
+  <li><a href="#json-invalide" id="toc-json-invalide" class="nav-link" data-scroll-target="#json-invalide">Un texte qui n’est pas du JSON : <code translate="no">is not valid JSON</code></a></li>
+  </ul></li>
+  <li><a href="#vitest-semaine-10" id="toc-vitest-semaine-10" class="nav-link" data-scroll-target="#vitest-semaine-10">Vitest (semaine 10)</a>
+  <ul>
+  <li><a href="#un-résultat-différent-de-lattendu" id="toc-un-résultat-différent-de-lattendu" class="nav-link" data-scroll-target="#un-résultat-différent-de-lattendu">Un résultat différent de l’attendu</a></li>
+  <li><a href="#tobe-sur-un-objet" id="toc-tobe-sur-un-objet" class="nav-link" data-scroll-target="#tobe-sur-un-objet"><code translate="no">toBe</code> sur un objet</a></li>
+  <li><a href="#une-fonction-introuvable-is-not-a-function" id="toc-une-fonction-introuvable-is-not-a-function" class="nav-link" data-scroll-target="#une-fonction-introuvable-is-not-a-function">Une fonction introuvable : <code translate="no">is not a function</code></a></li>
+  <li><a href="#un-fichier-introuvable" id="toc-un-fichier-introuvable" class="nav-link" data-scroll-target="#un-fichier-introuvable">Un fichier introuvable</a></li>
+  <li><a href="#aucun-test-trouvé" id="toc-aucun-test-trouvé" class="nav-link" data-scroll-target="#aucun-test-trouvé">Aucun test trouvé</a></li>
   </ul></li>
   <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   </ul>
@@ -1214,6 +1306,142 @@ Uncaught TypeError: Failed to fetch</code></pre>
 <li><strong>Quoi faire</strong> : vérifiez votre connexion ; dans l’onglet <strong>Réseau</strong> (F12), regardez la requête en rouge. N’écrivez jamais l’adresse de la requête à la main : dans le projet n° 1, <code translate="no">api.js</code> la construit, toujours bien formée. Si l’API ne répond toujours pas, prévenez le formateur : la copie de secours, <code translate="no">data/musees-bretagne.json</code>, permet de continuer.</li>
 </ul>
 </section>
+<section id="object-promise" class="level3">
+<h3 class="anchored" data-anchor-id="object-promise">Une promesse affichée à la place de sa valeur : <code translate="no">[object Promise]</code></h3>
+<p>Pas de message d’erreur : c’est la page qui affiche <code translate="no">[object Promise]</code>. Dans le terminal, Node affiche :</p>
+<pre class="text" translate="no"><code>Promise { &lt;pending&gt; }</code></pre>
+<ul>
+<li><strong>Où</strong> : dans la page, à l’endroit où vous attendiez un nom ou un nombre.</li>
+<li><strong>Message</strong> : vous avez affiché la promesse, pas sa valeur : la valeur n’est pas encore arrivée.</li>
+<li><strong>Quoi faire</strong> : écrivez l’affichage dans la fonction donnée à <code translate="no">then</code>, ou écrivez <code translate="no">await</code> devant l’appel, dans une fonction <code translate="no">async</code>.</li>
+</ul>
+</section>
+<section id="await-oublie" class="level3">
+<h3 class="anchored" data-anchor-id="await-oublie">Un <code translate="no">await</code> oublié : <code translate="no">undefined</code> dans la page</h3>
+<p>Pas de message d’erreur non plus : la page affiche <code translate="no">undefined</code>, ou <code translate="no">[object Promise]</code>.</p>
+<ul>
+<li><strong>Message</strong> : sans <code translate="no">await</code>, la constante contient la promesse, pas le musée ; <code translate="no">museum.Nom_officiel</code> vaut alors <code translate="no">undefined</code>.</li>
+<li><strong>Quoi faire</strong> : écrivez <code translate="no">await</code> devant l’appel, dans une fonction <code translate="no">async</code>.</li>
+</ul>
+</section>
+<section id="await-hors-async" class="level3">
+<h3 class="anchored" data-anchor-id="await-hors-async">Un <code translate="no">await</code> hors d’une fonction <code translate="no">async</code></h3>
+<pre class="text" translate="no"><code>  const museum = await loadMuseum('M0194');
+                 ^^^^^
+
+SyntaxError: Unexpected reserved word</code></pre>
+<ul>
+<li><strong>Où</strong> : la ligne du <code translate="no">await</code> ; tout le fichier s’arrête, même les clics ne font plus rien.</li>
+<li><strong>Message</strong> : « mot réservé inattendu » : <code translate="no">await</code> est écrit dans une fonction qui n’est pas <code translate="no">async</code>.</li>
+<li><strong>Quoi faire</strong> : écrivez <code translate="no">async</code> devant le mot <code translate="no">function</code> de la fonction qui contient le <code translate="no">await</code>.</li>
+</ul>
+</section>
+<section id="then-undefined" class="level3">
+<h3 class="anchored" data-anchor-id="then-undefined">Un <code translate="no">return</code> oublié devant une promesse</h3>
+<pre class="text" translate="no"><code>TypeError: Cannot read properties of undefined (reading 'then')</code></pre>
+<ul>
+<li><strong>Message</strong> : on appelle <code translate="no">then</code> sur <code translate="no">undefined</code> : la fonction de la logique n’a rien renvoyé.</li>
+<li><strong>Quoi faire</strong> : dans cette fonction, écrivez <code translate="no">return</code> devant l’appel qui donne la promesse.</li>
+</ul>
+</section>
+<section id="erreur-non-attrapee" class="level3">
+<h3 class="anchored" data-anchor-id="erreur-non-attrapee">Une erreur que personne n’attrape : <code translate="no">Uncaught Error</code></h3>
+<pre class="text" translate="no"><code>Uncaught Error: Écrivez un prix.
+    at parsePrice (logic.js:6:11)</code></pre>
+<ul>
+<li><strong>Où</strong> : le fichier et la ligne du <code translate="no">throw</code>.</li>
+<li><strong>Message</strong> : une erreur a été levée (<code translate="no">throw</code>), et aucun <code translate="no">try</code> / <code translate="no">catch</code> ne l’a attrapée : le code s’arrête là.</li>
+<li><strong>Quoi faire</strong> : entourez l’appel d’un <code translate="no">try</code> / <code translate="no">catch</code>, et écrivez <code translate="no">error.message</code> dans la page.</li>
+</ul>
+</section>
+<section id="promesse-non-attrapee" class="level3">
+<h3 class="anchored" data-anchor-id="promesse-non-attrapee">Une promesse rompue que personne n’attrape : <code translate="no">Uncaught (in promise)</code></h3>
+<pre class="text" translate="no"><code>Uncaught (in promise) Error: Musée introuvable : M9999</code></pre>
+<ul>
+<li><strong>Message</strong> : une promesse a été rompue, et rien ne l’a attrapée : il manque un <code translate="no">await</code> dans le <code translate="no">try</code>, ou il n’y a pas de <code translate="no">try</code> / <code translate="no">catch</code>.</li>
+<li><strong>Quoi faire</strong> : écrivez <code translate="no">await</code> devant l’appel, à l’intérieur d’un <code translate="no">try</code> ; le <code translate="no">catch</code> affiche le message.</li>
+</ul>
+</section>
+<section id="json-invalide" class="level3">
+<h3 class="anchored" data-anchor-id="json-invalide">Un texte qui n’est pas du JSON : <code translate="no">is not valid JSON</code></h3>
+<p>Deux cas, le même message. Avec <code translate="no">fetch</code>, sous une ligne <code translate="no">404 (Not Found)</code> :</p>
+<pre class="text" translate="no"><code>Uncaught (in promise) SyntaxError: Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</code></pre>
+<ul>
+<li><strong>Message</strong> : le serveur a répondu par une page d’erreur en HTML, et <code translate="no">response.json()</code> l’a lue comme des données.</li>
+<li><strong>Quoi faire</strong> : vérifiez <code translate="no">response.ok</code> avant <code translate="no">response.json()</code> ; corrigez l’adresse demandée (onglet <strong>Réseau</strong>).</li>
+</ul>
+<p>Avec <code translate="no">localStorage</code>, au chargement d’une page qui relit une valeur :</p>
+<pre class="text" translate="no"><code>Uncaught SyntaxError: Unexpected token 'M', "M0194,M0213" is not valid JSON</code></pre>
+<ul>
+<li><strong>Message</strong> : <code translate="no">JSON.parse</code> a reçu un texte qui n’est pas du JSON ; ici, un tableau enregistré sans <code translate="no">JSON.stringify</code>.</li>
+<li><strong>Quoi faire</strong> : enregistrez avec <code translate="no">localStorage.setItem(clé, JSON.stringify(valeur))</code> ; effacez l’ancienne valeur (F12, onglet <strong>Application</strong>, stockage local, ou <code translate="no">localStorage.removeItem(clé)</code>), puis rechargez.</li>
+</ul>
+</section>
+</section>
+<section id="vitest-semaine-10" class="level2">
+<h2 class="anchored" data-anchor-id="vitest-semaine-10">Vitest (semaine 10)</h2>
+<p>Vitest affiche d’abord la liste des tests (✓ réussi, × échoué), puis le détail de chaque échec : le fichier et le nom du test, le message, puis la ligne du test, marquée par <code translate="no">^</code>.</p>
+<p>Vocabulaire en plus de celui de <a href="#vocabulaire-tests">la semaine 6</a> : <em>received</em>, « reçu », est le mot de Vitest pour <em>actual</em> (l’obtenu) ; <code translate="no">toBe</code> compare avec <code translate="no">Object.is</code>, comme <code translate="no">===</code> (« être la même valeur ») ; <code translate="no">toEqual</code>, « égal à », compare le contenu (<em>deeply equal</em>) ; <code translate="no">expect(…)</code>, « s’attendre à ».</p>
+<section id="un-résultat-différent-de-lattendu" class="level3">
+<h3 class="anchored" data-anchor-id="un-résultat-différent-de-lattendu">Un résultat différent de l’attendu</h3>
+<pre class="text" translate="no"><code> FAIL  query.test.js &gt; validateQuery &gt; retire les espaces autour
+AssertionError: expected { ok: true, value: 'musée' } to deeply equal { ok: true, value: 'Musée' }
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "value": "Musée",
++   "value": "musée",
+  }</code></pre>
+<ul>
+<li><strong>Où</strong> : <code translate="no">query.test.js</code>, le test « retire les espaces autour ».</li>
+<li><strong>Message</strong> : les lignes <code translate="no">-</code> sont l’attendu, les lignes <code translate="no">+</code> l’obtenu ; seule la différence est marquée.</li>
+<li><strong>Quoi faire</strong> : comparez les deux lignes ; corrigez le code, ou l’attendu s’il était faux (jamais en recopiant l’obtenu).</li>
+</ul>
+</section>
+<section id="tobe-sur-un-objet" class="level3">
+<h3 class="anchored" data-anchor-id="tobe-sur-un-objet"><code translate="no">toBe</code> sur un objet</h3>
+<pre class="text" translate="no"><code>AssertionError: expected { ok: true, value: 'a' } to be { ok: true, value: 'a' } // Object.is equality
+
+If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+Expected: { ok: true, value: 'a' }
+Received: serializes to the same string</code></pre>
+<ul>
+<li><strong>Message</strong> : les deux objets ont le même contenu, mais ce ne sont pas le même objet.</li>
+<li><strong>Quoi faire</strong> : pour un objet ou un tableau, remplacez <code translate="no">toBe</code> par <code translate="no">toEqual</code> <span class="citation" data-cites="vitest-api">(<a href="#ref-vitest-api" role="doc-biblioref">Vitest, s.&nbsp;d.-b</a>)</span>.</li>
+</ul>
+</section>
+<section id="une-fonction-introuvable-is-not-a-function" class="level3">
+<h3 class="anchored" data-anchor-id="une-fonction-introuvable-is-not-a-function">Une fonction introuvable : <code translate="no">is not a function</code></h3>
+<pre class="text" translate="no"><code> FAIL  import.test.js &gt; nom mal écrit
+TypeError: validateQuerry is not a function</code></pre>
+<ul>
+<li><strong>Message</strong> : le nom importé n’existe pas dans le module (faute de frappe, ou fonction sans <code translate="no">export</code>).</li>
+<li><strong>Quoi faire</strong> : comparez le nom de l’<code translate="no">import</code> et celui de l’<code translate="no">export</code>, lettre par lettre.</li>
+</ul>
+</section>
+<section id="un-fichier-introuvable" class="level3">
+<h3 class="anchored" data-anchor-id="un-fichier-introuvable">Un fichier introuvable</h3>
+<pre class="text" translate="no"><code> FAIL  chemin.test.js [ chemin.test.js ]
+Error: Cannot find module './querry.js' imported from …/chemin.test.js</code></pre>
+<ul>
+<li><strong>Message</strong> : le chemin de l’<code translate="no">import</code> ne mène à aucun fichier ; aucun test du fichier n’a pu tourner.</li>
+<li><strong>Quoi faire</strong> : vérifiez le nom du fichier, le dossier, et l’extension <code translate="no">.js</code>.</li>
+</ul>
+</section>
+<section id="aucun-test-trouvé" class="level3">
+<h3 class="anchored" data-anchor-id="aucun-test-trouvé">Aucun test trouvé</h3>
+<pre class="text" translate="no"><code>No test files found, exiting with code 1
+
+filter: validatio</code></pre>
+<ul>
+<li><strong>Message</strong> : aucun fichier de tests ne contient le mot donné après <code translate="no">vitest run</code>.</li>
+<li><strong>Quoi faire</strong> : vérifiez le mot (ici, une lettre manque) et que vos fichiers finissent par <code translate="no">.test.js</code> <span class="citation" data-cites="vitest-guide">(<a href="#ref-vitest-guide" role="doc-biblioref">Vitest, s.&nbsp;d.-a</a>)</span>.</li>
+</ul>
+</section>
 </section>
 <section id="sources" class="level2">
 <h2 class="anchored" data-anchor-id="sources">Sources</h2>
@@ -1253,6 +1481,12 @@ OpenJS Foundation. s.&nbsp;d.-c. <span>«&nbsp;Test runner | Node.js Documentati
 </div>
 <div id="ref-progit-depots-distants" class="csl-entry" role="listitem">
 Scott Chacon et Ben Straub. s.&nbsp;d. <span>«&nbsp;Pro Git : Travailler avec des dépôts distants&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://git-scm.com/book/fr/v2/Les-bases-de-Git-Travailler-avec-des-d%C3%A9p%C3%B4ts-distants">https://git-scm.com/book/fr/v2/Les-bases-de-Git-Travailler-avec-des-d%C3%A9p%C3%B4ts-distants</a>.
+</div>
+<div id="ref-vitest-guide" class="csl-entry" role="listitem">
+Vitest. s.&nbsp;d.-a. <span>«&nbsp;Getting Started&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://vitest.dev/guide/">https://vitest.dev/guide/</a>.
+</div>
+<div id="ref-vitest-api" class="csl-entry" role="listitem">
+Vitest. s.&nbsp;d.-b. <span>«&nbsp;Test API Reference&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://vitest.dev/api/">https://vitest.dev/api/</a>.
 </div>
 </div>
 
