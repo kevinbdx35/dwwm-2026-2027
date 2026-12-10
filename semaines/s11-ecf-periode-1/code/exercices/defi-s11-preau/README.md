@@ -43,11 +43,12 @@ terrain. La page est son tableau de bord du vendredi soir : les matchs du soir e
 - **Palier 3 : en direct ?** (autonome, 1 h). La suite de `logic.js` et ses tests, puis la suite d'`app.js`.
   Tests : depuis `s11-exercices`, `npx vitest run defi-s11-preau.defi.test.js`.
 
-## À rendre
+## Rendu conseillé
 
-Le lundi 04/01 à 16 h au plus tard : le lien de votre commit dans `dwwm-tp` (page du commit sur GitHub), envoyé
-au formateur. Rendez ce que vous avez fait vendredi : le travail à la maison n'est pas obligatoire, pendant les
-vacances non plus. En semaine 12, on corrige ensemble (30 minutes, le jour est sur la page de la semaine 12).
+Ce défi des vacances est conseillé, jamais obligatoire : le travail à la maison ne l'est jamais, pendant les
+vacances non plus. Si vous le faites, poussez votre travail dans `dwwm-tp` (`git push`), dossier
+`s11-exercices/defi-s11-preau/`, avant le lundi 04/01 à 9 h : le formateur le voit dans votre dépôt. On corrige
+ensemble (30 minutes, à 15 h 30) : le mardi 05/01 pour le groupe A, le mardi 12/01 pour le groupe B.
 
 ## La liste de contrôle
 
