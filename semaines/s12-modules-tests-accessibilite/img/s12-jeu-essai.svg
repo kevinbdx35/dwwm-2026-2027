@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 530" width="1140" height="530" role="img" aria-labelledby="s12-jeu-essai-t s12-jeu-essai-d">
+  <title id="s12-jeu-essai-t">Le jeu d'essai : un tableau de cas, puis un test par ligne</title>
+  <desc id="s12-jeu-essai-d">Un tableau de quatre colonnes : cas, entrée, attendu (écrit avant de lancer), obtenu (relevé après). Cas 1 : entrée '22100', attendu true, obtenu true. Cas 5 : entrée '2900', attendu false, obtenu false. Cas 3 : entrée ' 29000 ' entourée d'espaces, attendu true, obtenu false : la ligne est en rouge, elle montre un défaut. Une flèche dit : une ligne du tableau devient un test ; dessous, le test it('accepte 29000 entouré d espaces') avec expect(isBretonPostalCode(' 29000 ')).toBe(true).</desc>
+  <defs><marker id="j-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1e21"/></marker></defs>
+  <rect x="0" y="0" width="1140" height="530" fill="#ffffff"/>
+<rect x="30" y="30" width="1080" height="60" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text x="45" y="70" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">Cas</text>
+<text x="145" y="70" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">Entrée</text>
+<text x="435" y="70" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">Attendu (avant)</text>
+<text x="785" y="70" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">Obtenu (après)</text>
+<rect x="30" y="90" width="1080" height="60" fill="#ffffff" stroke="#525860" stroke-width="2"/>
+<text x="45" y="130" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">1</text>
+<text x="145" y="130" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">'22100'</text>
+<text x="435" y="130" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">true</text>
+<text x="785" y="130" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">true</text>
+<rect x="30" y="150" width="1080" height="60" fill="#ffffff" stroke="#525860" stroke-width="2"/>
+<text x="45" y="190" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">5</text>
+<text x="145" y="190" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">'2900'</text>
+<text x="435" y="190" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">false</text>
+<text x="785" y="190" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">false</text>
+<rect x="30" y="210" width="1080" height="60" fill="#fdecec" stroke="#525860" stroke-width="2"/>
+<text x="45" y="250" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">3</text>
+<text x="145" y="250" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">' 29000 '</text>
+<text x="435" y="250" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">true</text>
+<text x="785" y="250" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#b91c1c" text-anchor="start">false</text>
+<line x1="130" y1="30" x2="130" y2="270" stroke="#525860" stroke-width="2"/>
+<line x1="420" y1="30" x2="420" y2="270" stroke="#525860" stroke-width="2"/>
+<line x1="770" y1="30" x2="770" y2="270" stroke="#525860" stroke-width="2"/>
+<path d="M560 280 L560 330" stroke="#1c1e21" stroke-width="4" marker-end="url(#j-n)"/>
+<text x="580" y="315" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="start">une ligne du tableau = un test</text>
+<rect x="30" y="340" width="1080" height="110" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="55" y="385" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">it('accepte 29000 entouré d espaces', () =&gt; {</text>
+<text x="75" y="425" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">expect(isBretonPostalCode(' 29000 ')).toBe(true); });</text>
+<text x="30" y="500" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="start">Attendu écrit avant, obtenu relevé après : la ligne rouge montre un défaut.</text>
+</svg>

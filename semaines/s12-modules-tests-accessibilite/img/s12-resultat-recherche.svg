@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="serp-t serp-d">
+  <title id="serp-t">D'où vient un résultat de recherche</title>
+  <desc id="serp-d">Un résultat de moteur de recherche, en trois lignes. La première, en gris, est l'adresse de la page. La deuxième, en bleu, est le titre cliquable : il vient le plus souvent de la balise title. La troisième est le résumé : il vient souvent de la balise meta name="description". Le moteur peut choisir un autre texte : ce n'est pas garanti.</desc>
+  <defs><marker id="serp-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a24c00"/></marker></defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <rect x="20" y="20" width="560" height="300" rx="12" fill="#f8f9fb" stroke="#525860" stroke-width="2"/>
+  <text x="44" y="70" font-size="22" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860">musees.example › dinan</text>
+  <text x="44" y="125" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-decoration="underline">Le musée de Dinan -</text>
+  <text x="44" y="160" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-decoration="underline">Musées de Bretagne</text>
+  <text x="44" y="215" font-size="22" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21">L'histoire de Dinan, du Moyen Âge</text>
+  <text x="44" y="245" font-size="22" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21">à nos jours. Ouvert tous les jours,</text>
+  <text x="44" y="275" font-size="22" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21">de 10 h à 18 h.</text>
+  <line x1="600" y1="140" x2="660" y2="140" stroke="#a24c00" stroke-width="3" marker-start="url(#serp-fl)"/>
+  <rect x="665" y="110" width="315" height="60" rx="8" fill="#fff4e5" stroke="#a24c00" stroke-width="3"/>
+  <text x="822" y="149" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">&lt;title&gt;</text>
+  <line x1="600" y1="245" x2="660" y2="245" stroke="#a24c00" stroke-width="3" marker-start="url(#serp-fl)"/>
+  <rect x="665" y="200" width="315" height="90" rx="8" fill="#fff4e5" stroke="#a24c00" stroke-width="3"/>
+  <text x="822" y="238" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">&lt;meta name=</text>
+  <text x="822" y="272" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">"description"&gt;</text>
+  <text x="44" y="380" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21">Le titre vient le plus souvent de &lt;title&gt; ; le résumé, souvent</text>
+  <text x="44" y="415" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21">de la description. Le moteur peut choisir un autre texte.</text>
+</svg>

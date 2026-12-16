@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  Palier 2 - Le photomaton du musée : la photo (mercredi, en plus).
+  index.html, style.css, camera.js et photo.js sont fournis : vous n'y touchez pas.
+  Vous complétez logic.js, puis app.js, en suivant la page du cours.
+  Tests (depuis s12-exercices) : npx vitest run p2-photomaton-photo.test.js
+  La page s'ouvre avec Live Preview, puis dans le navigateur (jamais par un double-clic).
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photomaton - Musée des Lanternes</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 class="titre">Le photomaton du musée des Lanternes</h1>
+      <p>
+        Votre photo reste sur cet ordinateur : la page n'envoie rien.
+        La caméra ne s'allume que si vous cliquez sur le bouton, et s'éteint après la photo.
+      </p>
+
+      <div class="cadre" id="cadre">
+        <video class="ecran" id="video" muted playsinline hidden></video>
+        <img class="ecran" id="image" alt="L'image que vous avez choisie" hidden>
+        <p class="vide" id="vide">La caméra est éteinte.</p>
+        <p class="compte" id="compte" aria-live="assertive"></p>
+      </div>
+
+      <div class="actions">
+        <button class="bouton" id="activer" type="button">Activer la caméra</button>
+        <button class="bouton bouton-second" id="eteindre" type="button" hidden>Éteindre la caméra</button>
+        <button class="bouton" id="photo" type="button" disabled>Prendre la photo</button>
+      </div>
+      <label class="choix"><input id="sepia" type="checkbox"> Filtre sépia</label>
+      <p class="message" id="message" aria-live="polite"></p>
+
+      <div class="repli">
+        <label for="fichier">Pas de caméra ? Choisissez une image de votre ordinateur</label>
+        <input id="fichier" type="file" accept="image/*">
+        <p class="aide">Pas d'image sous la main : prenez <code>exemple.webp</code>, dans ce dossier.</p>
+      </div>
+
+      <section class="resultat" id="resultat" hidden>
+        <h2 class="sous-titre">Votre photo</h2>
+        <canvas id="toile" role="img" aria-label="La photo prise par le photomaton"></canvas>
+        <div class="actions">
+          <button class="bouton" id="telecharger" type="button">Télécharger la photo</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

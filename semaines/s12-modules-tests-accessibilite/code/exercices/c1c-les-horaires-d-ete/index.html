@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!--
+  Palier 1 : entraînement - Corriger, la consigne seule : les horaires d'été (jeudi après-midi).
+  Quatre défauts, à trouver avec la consigne de la page du cours. Vous ne modifiez que index.html.
+  Tests (depuis s12-exercices) : npx vitest run c1c-les-horaires-d-ete.test.js
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Les horaires d'été - Musées de Bretagne</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="titre">Les horaires d'été du musée de la Cohue</div>
+      <img class="decor" src="vague.svg">
+      <p>Du 1er juillet au 31 août, le musée ouvre tous les jours, de 10 h à 18 h.</p>
+      <input id="ville" type="text" placeholder="Votre ville">
+      <div class="bouton" id="envoyer">Voir le trajet</div>
+      <p class="message" id="message" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Lundi 04/01, matin — Les modules ES : export, import et JSDoc – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" rel="next">
+<link href="../../semaines/s12-modules-tests-accessibilite/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/index.html">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s11-ecf-periode-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — C4 - ECF de la période 1 · projet #1 en ligne · JSON et localStorage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, matin — Page blanche · projet n° 1 : finaliser (US-1 à US-4, README, captures)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, après-midi — Projet n° 1 : en ligne sur GitHub Pages · révisions de l’ECF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 15/12 — ECF : épreuve écrite et live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 16/12 — Soutien : erreurs fréquentes de l’ECF · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, matin — JSON et localStorage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, après-midi — Projet n° 1 : les favoris, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, matin — Veille · favoris, démo · bilan de la période 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, après-midi — Pas de cours : défi des vacances</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, matin — Vitest : écrire ses tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, après-midi — Vitest : consolidation · le jeu d’essai</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 06/01 — Soutien post-ECF · autonomie : RGPD, mentions légales, licences et éco-conception</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, matin — L’accessibilité (RGAA, lecteur d’écran, WAVE, axe)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, après-midi — Accessibilité : consolidation · audit du projet n° 1, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, matin — Veille · référencement : être trouvé (title, description, titres)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#matin-les-modules-es-export-import-et-jsdoc" id="toc-matin-les-modules-es-export-import-et-jsdoc" class="nav-link" data-scroll-target="#matin-les-modules-es-export-import-et-jsdoc">Matin — Les modules ES : export, import et JSDoc</a>
+  <ul>
+  <li><a href="#la-semaine-en-bref-5-min" id="toc-la-semaine-en-bref-5-min" class="nav-link" data-scroll-target="#la-semaine-en-bref-5-min">La semaine en bref (5 min)</a></li>
+  <li><a href="#votre-dossier-de-la-semaine-5-min" id="toc-votre-dossier-de-la-semaine-5-min" class="nav-link" data-scroll-target="#votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</a></li>
+  <li><a href="#page-blanche" id="toc-page-blanche" class="nav-link" data-scroll-target="#page-blanche">Page blanche (10 min, puis 5 min de correction)</a></li>
+  <li><a href="#apport-modules" id="toc-apport-modules" class="nav-link" data-scroll-target="#apport-modules">Un module, un fichier (20 min)</a></li>
+  <li><a href="#les-modules-en-image" id="toc-les-modules-en-image" class="nav-link" data-scroll-target="#les-modules-en-image">Les modules, en image</a></li>
+  <li><a href="#les-modules-lexemple-minimal" id="toc-les-modules-lexemple-minimal" class="nav-link" data-scroll-target="#les-modules-lexemple-minimal">Les modules, l’exemple minimal</a></li>
+  <li><a href="#les-modules-côté-app.js" id="toc-les-modules-côté-app.js" class="nav-link" data-scroll-target="#les-modules-côté-app.js">Les modules, côté <code translate="no">app.js</code></a></li>
+  <li><a href="#documenter-une-fonction-la-jsdoc" id="toc-documenter-une-fonction-la-jsdoc" class="nav-link" data-scroll-target="#documenter-une-fonction-la-jsdoc">Documenter une fonction : la JSDoc</a></li>
+  <li><a href="#la-jsdoc-lexemple" id="toc-la-jsdoc-lexemple" class="nav-link" data-scroll-target="#la-jsdoc-lexemple">La JSDoc, l’exemple</a></li>
+  <li><a href="#les-modules-attention-et-vérification" id="toc-les-modules-attention-et-vérification" class="nav-link" data-scroll-target="#les-modules-attention-et-vérification">Les modules — attention et vérification</a></li>
+  <li><a href="#les-modules-vérification" id="toc-les-modules-vérification" class="nav-link" data-scroll-target="#les-modules-vérification">Les modules — vérification</a></li>
+  <li><a href="#pas-à-pas-ensemble-découper-en-modules-33-min" id="toc-pas-à-pas-ensemble-découper-en-modules-33-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-découper-en-modules-33-min">Pas à pas ensemble — Découper en modules (33 min)</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#exercices-les-modules-et-la-jsdoc" id="toc-exercices-les-modules-et-la-jsdoc" class="nav-link" data-scroll-target="#exercices-les-modules-et-la-jsdoc">Exercices — les modules et la JSDoc</a>
+  <ul>
+  <li><a href="#palier-1-un-module-de-plus-15-min" id="toc-palier-1-un-module-de-plus-15-min" class="nav-link" data-scroll-target="#palier-1-un-module-de-plus-15-min">Palier 1 — Un module de plus (15 min)</a></li>
+  <li><a href="#palier-1-entraînement" id="toc-palier-1-entraînement" class="nav-link" data-scroll-target="#palier-1-entraînement">Palier 1 : entraînement</a></li>
+  <li><a href="#palier-2-ranger-les-filtres" id="toc-palier-2-ranger-les-filtres" class="nav-link" data-scroll-target="#palier-2-ranger-les-filtres">Palier 2 — Ranger les filtres</a></li>
+  <li><a href="#palier-2-un-département-au-choix" id="toc-palier-2-un-département-au-choix" class="nav-link" data-scroll-target="#palier-2-un-département-au-choix">Palier 2 — Un département au choix</a></li>
+  <li><a href="#palier-3-depuis-un-dossier-vide" id="toc-palier-3-depuis-un-dossier-vide" class="nav-link" data-scroll-target="#palier-3-depuis-un-dossier-vide">Palier 3 — Depuis un dossier vide</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="lundi-matin.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="lundi-matin.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/index.html">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">lundi 4 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · communiquer en anglais (la JSDoc)<br> <strong>Livrable</strong> : la page blanche faite seul ; le pas à pas <code translate="no">pas-a-pas-modules</code> envoyé sur GitHub ; <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> au vert.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>La page blanche, faite seul, sans notes ni IA.</li>
+<li>Le pas à pas « Découper en modules », fait avec le groupe, jusqu’à l’étape 4 (la JSDoc).</li>
+<li>Le palier 1 : <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> au vert, et la liste des villes du Finistère affichée dans le navigateur.</li>
+</ul>
+<p>Le palier 1 : entraînement, puis les paliers 2 et 3, puis la rubrique « Si le temps le permet », sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Refaire de mémoire, seul, une fonction qui charge des données avec <code translate="no">fetch</code>.</li>
+<li>Découper un fichier trop long en plusieurs modules, avec <code translate="no">export</code> et <code translate="no">import</code>.</li>
+<li>Documenter une fonction en anglais avec JSDoc, et lire cette documentation dans VS Code.</li>
+</ul>
+<p><strong>Comment se passe la matinée.</strong> Vous tapez <code translate="no">export</code> et <code translate="no">import</code> depuis la semaine 8 : <code translate="no">app.js</code> importait les fonctions de <code translate="no">logic.js</code>, déjà découpées pour vous. Ce matin, c’est vous qui découpez. Un programme qui grandit ne tient plus dans un seul fichier : on le range en <strong>modules</strong>, un fichier par sujet, et on écrit au-dessus de chaque fonction ce qu’elle reçoit et ce qu’elle renvoie. C’est ce que le jury regardera dans votre code, jeudi.</p>
+</section>
+<section id="matin-les-modules-es-export-import-et-jsdoc" class="level2">
+<h2 class="anchored" data-anchor-id="matin-les-modules-es-export-import-et-jsdoc">Matin — Les modules ES : export, import et JSDoc</h2>
+<section id="la-semaine-en-bref-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="la-semaine-en-bref-5-min">La semaine en bref (5 min)</h3>
+<ul>
+<li>Lundi : les modules et la JSDoc, puis le débogueur.</li>
+<li>Mardi : écrire ses propres tests avec Vitest.</li>
+<li>Mercredi : soutien, puis autonomie (mentions légales).</li>
+<li>Jeudi : l’accessibilité, puis l’audit du projet n° 1.</li>
+<li>Vendredi : le référencement.</li>
+</ul>
+<p>Le programme complet est sur la <a href="../../semaines/s12-modules-tests-accessibilite/index.html">page de la semaine</a>. Quatre annonces, pour que rien ne vous surprenne :</p>
+<ul>
+<li><strong>Trois matins, une page blanche courte</strong> : aujourd’hui, jeudi et vendredi, 10 minutes seul, puis 5 minutes de correction. On ne note rien : elle sert à voir ce que vous savez refaire seul.</li>
+<li><strong>Mercredi</strong> : soutien le matin pour les personnes que le formateur a désignées (il vous le dit avant) ; pour les autres, autonomie toute la journée.</li>
+<li><strong>L’oral du projet</strong> : l’oral sur le projet n° 1 a lieu pendant l’évaluation « prêt pour le stage », la semaine du 11/01 (S13). Les horaires seront donnés en classe. La JSDoc de ce matin vous servira pour présenter votre projet n° 1.</li>
+<li><strong>React</strong> arrive en S13, à partir du lundi 11/01.</li>
+</ul>
+</section>
+<section id="votre-dossier-de-la-semaine-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</h3>
+<ol type="1">
+<li>Téléchargez l’<a href="code/exercices/s12-exercices.zip">archive de la semaine</a>.</li>
+<li>Créez <code translate="no">~/dwwm/dwwm-tp/s12-exercices</code> (terminal).</li>
+<li>Extrayez l’archive dans <code translate="no">s12-exercices</code>, puis ouvrez-y VS Code.</li>
+<li>Dans le terminal de VS Code : <code translate="no">npm install</code>.</li>
+<li><strong>Vous devez voir</strong>, à la fin : <code translate="no">found 0 vulnerabilities</code>.</li>
+</ol>
+<p>L’archive n’a pas de dossier à l’intérieur : ses fichiers vont directement dans <code translate="no">s12-exercices</code>. Sous Windows, <em>Extraire tout…</em> propose un dossier <code translate="no">s12-exercices</code> dans <em>Téléchargements</em> : remplacez ce chemin par <code translate="no">~/dwwm/dwwm-tp/s12-exercices</code>. <strong>Réussi si</strong> : <code translate="no">s12-exercices</code> contient <code translate="no">package.json</code>, le dossier <code translate="no">data</code> et le dossier <code translate="no">pas-a-pas-modules</code>.</p>
+<p>La fin de <code translate="no">npm install</code> parle de vulnérabilités ? <strong>Ne lancez pas</strong> <code translate="no">npm audit fix --force</code> : lisez l’entrée <a href="../../ressources/fiche-erreurs.html#npm-vulnerabilites">« npm parle de vulnérabilités »</a> de la fiche, et prévenez le formateur. Les tests se lancent toujours avec <code translate="no">npx vitest run nom.test.js</code>, depuis <code translate="no">s12-exercices</code> ; les pages s’ouvrent avec Live Preview, jamais par un double-clic.</p>
+</section>
+<section id="page-blanche" class="level3">
+<h3 class="anchored" data-anchor-id="page-blanche">Page blanche (10 min, puis 5 min de correction)</h3>
+<ul>
+<li>Seul, sans notes, sans IA, sans vos anciens exercices.</li>
+<li>Le dossier <code translate="no">page-blanche-lundi/</code> ne contient que la consigne.</li>
+<li>Vous créez <code translate="no">musees.js</code> : <code translate="no">loadMuseums(url)</code>, avec <code translate="no">fetch</code>.</li>
+<li>Puis : <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Page blanche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Page blanche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>L’exercice</strong> : <code translate="no">page-blanche-lundi</code>, « Charger les musées avec <code translate="no">fetch</code> » : la fonction <code translate="no">loadMuseums</code> de la semaine 10 (jeudi matin, palier 1), refaite de mémoire. 10 minutes, seul.</p>
+</div>
+</div>
+<ol type="1">
+<li>Dans le terminal, allez dans le dossier : <code translate="no">cd page-blanche-lundi</code>.</li>
+<li>Lisez <code translate="no">CONSIGNE.md</code>, puis créez le fichier : <code translate="no">touch musees.js</code>.</li>
+<li>Dans <code translate="no">musees.js</code>, écrivez et exportez la fonction <code translate="no">async</code> <code translate="no">loadMuseums(url)</code> : elle demande <code translate="no">url</code> avec <code translate="no">fetch</code> ; si <code translate="no">response.ok</code> vaut <code translate="no">false</code>, elle renvoie <code translate="no">null</code> sans lire la réponse ; sinon, elle renvoie le tableau <code translate="no">data</code> de la réponse lue avec <code translate="no">response.json()</code>.</li>
+<li>Revenez dans <code translate="no">s12-exercices</code> (<code translate="no">cd ..</code>), puis lancez <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+<li>À 10 minutes, arrêtez-vous, même si ce n’est pas fini. Écrivez sur une feuille la ligne qui vous a manqué.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed</code>, sans avoir rien ouvert d’autre. Sinon, la ligne qui vous a manqué est ce qu’on regarde à la correction. Les tests n’utilisent pas le réseau : ils remplacent <code translate="no">fetch</code> par un faux <code translate="no">fetch</code>, déjà écrit.</p>
+<p><strong>La correction (5 min)</strong> : le formateur lance les tests, puis projette la solution et la commente ligne par ligne. Ensuite : <code translate="no">git add page-blanche-lundi</code>, <code translate="no">git commit -m "Refait de memoire le chargement des musees"</code>, <code translate="no">git push</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pendant les 10 minutes : aucune aide. C’est voulu : on mesure ce que vous savez refaire seul.</p>
+<p>Après la correction seulement :</p>
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html#apport-fetch"><code translate="no">fetch</code> et <code translate="no">response.ok</code></a> (semaine 10, jeudi matin).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez pourquoi votre version ne marchait pas, pas une autre solution.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Response/ok">Response.ok</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="apport-modules" class="level3">
+<h3 class="anchored" data-anchor-id="apport-modules">Un module, un fichier (20 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : un <code translate="no">app.js</code> de 200 lignes ne se relit plus.</li>
+<li>Un <strong>module</strong> est un fichier ; il partage ce qu’il <strong>exporte</strong>.</li>
+<li><code translate="no">import { a, b } from './x.js'</code> : les noms, puis le fichier.</li>
+<li><code translate="no">./</code> : le même dossier ; <code translate="no">../</code> : le dossier au-dessus.</li>
+<li>La page charge <code translate="no">app.js</code> avec <code translate="no">type="module"</code>.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Votre projet n° 1 grandit : le chargement des données, les filtres, les textes affichés, les favoris. Tout dans un seul fichier, on ne retrouve plus rien, et deux personnes ne peuvent pas y travailler en même temps. On range donc le code par sujet : un fichier pour les filtres, un pour les textes. Vous le faites déjà depuis la semaine 8, sans l’avoir choisi : <code translate="no">app.js</code> (l’affichage) importait <code translate="no">logic.js</code> (la logique). Ce qui est nouveau ce matin : <strong>vous</strong> décidez du découpage, et vous documentez chaque fonction.</p>
+<p><strong>Définition.</strong> Un <a href="../../ressources/lexique.html#t-module">module</a> est un fichier JavaScript. Ce qu’il déclare reste <strong>privé</strong>, dans ce fichier, sauf ce qui est précédé du mot <code translate="no">export</code> : un <a href="../../ressources/lexique.html#t-export-nomme">export nommé</a> <span class="citation" data-cites="mdn-export">(<a href="#ref-mdn-export" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-a</a>)</span>. Un autre module le récupère par son nom, avec <code translate="no">import { nom1, nom2 } from './fichier.js';</code> <span class="citation" data-cites="mdn-import">(<a href="#ref-mdn-import" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-b</a>)</span>. Le texte après <code translate="no">from</code> est un <a href="../../ressources/lexique.html#t-chemin-relatif">chemin relatif</a> : il part du fichier qui importe ; <code translate="no">./</code> veut dire « le même dossier », <code translate="no">../</code> « le dossier au-dessus ». Pour que le navigateur accepte <code translate="no">import</code>, la page charge le premier fichier avec <code translate="no">&lt;script type="module" src="app.js"&gt;</code> ; les autres modules arrivent par les lignes <code translate="no">import</code> <span class="citation" data-cites="mdn-modules">(<a href="#ref-mdn-modules" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-c</a>)</span>.</p>
+</section>
+<section id="les-modules-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="les-modules-en-image">Les modules, en image</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-modules.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="app.js importe ce que les autres modules exportent ; capitalize, sans export, reste privée."><img src="img/s12-modules.svg" class="img-fluid figure-img" alt="Trois fichiers en haut. format.js exporte museumLabel et countLabel ; sa fonction capitalize n'a pas export : elle reste privée. filters.js exporte inDepartment. musees-bretagne.js, dans le dossier data, exporte MUSEUMS. En bas, app.js a trois lignes import : museumLabel et countLabel depuis ./format.js, inDepartment depuis ./filters.js, MUSEUMS depuis ../data/musees-bretagne.js. Une flèche va de chaque module vers app.js."></a></p>
+<figcaption>app.js importe ce que les autres modules exportent ; capitalize, sans export, reste privée.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : trois modules en haut. <code translate="no">format.js</code> exporte <code translate="no">museumLabel</code> et <code translate="no">countLabel</code> ; sa fonction <code translate="no">capitalize</code>, sans <code translate="no">export</code>, reste privée. <code translate="no">filters.js</code> exporte <code translate="no">inDepartment</code>. <code translate="no">musees-bretagne.js</code>, dans le dossier <code translate="no">data</code>, exporte <code translate="no">MUSEUMS</code>. En bas, <code translate="no">app.js</code>, l’affichage, a une ligne <code translate="no">import</code> par module : <code translate="no">./format.js</code> et <code translate="no">./filters.js</code> (le même dossier), puis <code translate="no">../data/musees-bretagne.js</code> (le dossier au-dessus, puis <code translate="no">data</code>). C’est exactement le pas à pas de ce matin.</p>
+</section>
+<section id="les-modules-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="les-modules-lexemple-minimal">Les modules, l’exemple minimal</h3>
+<p>Le premier programme de la notion, annoté : deux fichiers dans le même dossier. Les données sont les 34 musées de Bretagne du dossier <code translate="no">data</code> <span class="citation" data-cites="datagouv-museofile">(<a href="#ref-datagouv-museofile" role="doc-biblioref">Ministère de la Culture, s.&nbsp;d.</a>)</span>.</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/exemple/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1" data-filename="s12-exercices/exemple/format.js" translate="no"><pre class="sourceCode js code-annotation-code code-with-copy code-annotated"><code class="sourceCode javascript"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">capitalize</span>(text) {</span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> text<span class="op">.</span><span class="fu">charAt</span>(<span class="dv">0</span>)<span class="op">.</span><span class="fu">toUpperCase</span>() <span class="op">+</span> text<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">;</span></span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">museumLabel</span>(museum) {</span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">capitalize</span>(museum<span class="op">.</span><span class="at">Nom_officiel</span>)<span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="1" data-code-annotation="1">Pas d’<code translate="no">export</code> : <code translate="no">capitalize</code> est privée. <code translate="no">museumLabel</code> peut s’en servir, parce qu’elles sont dans le même fichier ; aucun autre fichier ne la voit.</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="2"><code translate="no">export</code> : <code translate="no">museumLabel</code> peut sortir de ce fichier.</span>
+</dd>
+</dl>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/exemple/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2" data-filename="s12-exercices/exemple/app.js" translate="no"><pre class="sourceCode js code-annotation-code code-with-copy code-annotated"><code class="sourceCode javascript"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { MUSEUMS } <span class="im">from</span> <span class="st">'../data/musees-bretagne.js'</span><span class="op">;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { museumLabel } <span class="im">from</span> <span class="st">'./format.js'</span><span class="op">;</span></span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> summary <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#resume'</span>)<span class="op">;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>summary<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="fu">museumLabel</span>(MUSEUMS[<span class="dv">0</span>])<span class="op">;</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1"><code translate="no">../</code> : on remonte d’un dossier, puis on entre dans <code translate="no">data</code>.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2"><code translate="no">./</code> : <code translate="no">format.js</code> est dans le même dossier qu’<code translate="no">app.js</code>. Le nom entre accolades est exactement celui qui suit <code translate="no">export function</code>.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="3">La page affiche « Musée de Dinan - Dinan ».</span>
+</dd>
+</dl>
+</section>
+<section id="les-modules-côté-app.js" class="level3">
+<h3 class="anchored" data-anchor-id="les-modules-côté-app.js">Les modules, côté <code translate="no">app.js</code></h3>
+<p>Le même <code translate="no">app.js</code>, vu dans le navigateur : la page affiche « Musée de Dinan - Dinan ». Dans l’onglet <em>Réseau</em> (<em>Network</em>) des outils du navigateur, trois fichiers JavaScript arrivent : <code translate="no">app.js</code>, puis <code translate="no">musees-bretagne.js</code> et <code translate="no">format.js</code>, demandés par les lignes <code translate="no">import</code>.</p>
+</section>
+<section id="documenter-une-fonction-la-jsdoc" class="level3">
+<h3 class="anchored" data-anchor-id="documenter-une-fonction-la-jsdoc">Documenter une fonction : la JSDoc</h3>
+<ul>
+<li>Au-dessus d’une fonction, un commentaire <code translate="no">/** … */</code>.</li>
+<li><code translate="no">@param {type} nom</code> : ce que la fonction reçoit.</li>
+<li><code translate="no">@returns {type}</code> : ce qu’elle renvoie.</li>
+<li>Écrite en anglais ; VS Code l’affiche au survol.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Dans un module, on n’a pas le code de la fonction sous les yeux : on a son nom, dans la ligne <code translate="no">import</code>. Pour savoir ce qu’elle attend et ce qu’elle renvoie, sans ouvrir son fichier, on écrit une <a href="../../ressources/lexique.html#t-jsdoc">JSDoc</a> au-dessus d’elle.</p>
+<p><strong>Définition.</strong> Une JSDoc est un commentaire qui commence par <code translate="no">/**</code> (deux étoiles), placé juste au-dessus de la fonction. Une phrase dit ce que fait la fonction ; une ligne <code translate="no">@param {type} nom - description</code> par paramètre ; une ligne <code translate="no">@returns {type} description</code> pour le résultat <span class="citation" data-cites="jsdoc jsdoc-param jsdoc-returns">(<a href="#ref-jsdoc" role="doc-biblioref">JSDoc, s.&nbsp;d.-c</a>, <a href="#ref-jsdoc-param" role="doc-biblioref">s.&nbsp;d.-a</a>, <a href="#ref-jsdoc-returns" role="doc-biblioref">s.&nbsp;d.-b</a>)</span>. Les types les plus courants : <code translate="no">{string}</code>, <code translate="no">{number}</code>, <code translate="no">{boolean}</code>, <code translate="no">{object}</code>, <code translate="no">{object[]}</code> (un tableau d’objets), <code translate="no">{string[]}</code>. Comme tout le code du cours, elle s’écrit <strong>en anglais</strong>. VS Code la lit : survolez le nom de la fonction, même dans un autre fichier, et elle s’affiche.</p>
+</section>
+<section id="la-jsdoc-lexemple" class="level3">
+<h3 class="anchored" data-anchor-id="la-jsdoc-lexemple">La JSDoc, l’exemple</h3>
+<p>La JSDoc de <code translate="no">museumLabel</code>, annotée :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/exemple/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3" data-filename="s12-exercices/exemple/format.js" translate="no"><pre class="sourceCode js code-annotation-code code-with-copy code-annotated"><code class="sourceCode javascript"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Returns the label of a museum: its name, then its city.</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{object}</span><span class="co"> museum - a museum of the data set</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@returns</span><span class="co"> {string} for example 'Musée de Dinan - Dinan'</span></span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-3-6" class="code-annotation-target"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">museumLabel</span>(museum) {</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">capitalize</span>(museum<span class="op">.</span><span class="at">Nom_officiel</span>)<span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="1">Une phrase, en anglais : ce que fait la fonction.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Un paramètre : son type entre accolades, son nom (le même que dans la parenthèse de la fonction), un tiret, sa description.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="3">Le résultat : son type, puis un exemple, souvent le plus clair.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="6" data-code-annotation="4">La JSDoc est <strong>juste au-dessus</strong> de la fonction, sans ligne vide entre les deux.</span>
+</dd>
+</dl>
+</section>
+<section id="les-modules-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="les-modules-attention-et-vérification">Les modules — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La page reste vide et la console affiche <code translate="no">404 (Not Found)</code> : le chemin d’une ligne <code translate="no">import</code> est faux (<code translate="no">'./fromat.js'</code>, <code translate="no">.js</code> oublié, <code translate="no">./</code> au lieu de <code translate="no">../</code>). Comparez-le au nom du fichier dans VS Code (<a href="../../ressources/fiche-erreurs.html#module-introuvable">fiche « Lire un message d’erreur »</a>).</p>
+</div>
+</div>
+<p>Avant/après, pour reconnaître l’erreur :</p>
+<div class="code-rendu">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Avant : 404 (Not Found), la page reste vide</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { museumLabel } <span class="im">from</span> <span class="st">'./fromat.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Après : le nom exact du fichier, avec .js</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { museumLabel } <span class="im">from</span> <span class="st">'./format.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Deux autres messages à reconnaître, déjà dans la fiche : un nom qui n’est pas exporté, <code translate="no">does not provide an export named</code> (<a href="../../ressources/fiche-erreurs.html#module-export">fiche</a>) ; une page ouverte par double-clic, <code translate="no">blocked by CORS policy</code> (<a href="../../ressources/fiche-erreurs.html#double-clic">fiche</a>).</p>
+</section>
+<section id="les-modules-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="les-modules-vérification">Les modules — vérification</h3>
+<ul>
+<li><strong>Vérifiez</strong> : <code translate="no">capitalize</code> n’a pas <code translate="no">export</code>.</li>
+<li><code translate="no">app.js</code> peut-il l’importer ?</li>
+<li><code translate="no">app.js</code> est dans <code translate="no">m1/</code>, les données dans <code translate="no">data/</code>.</li>
+<li><code translate="no">data/</code> est à côté de <code translate="no">m1/</code> : quel chemin ?</li>
+</ul>
+</section>
+<section id="pas-à-pas-ensemble-découper-en-modules-33-min" class="level3">
+<h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-découper-en-modules-33-min">Pas à pas ensemble — Découper en modules (33 min)</h3>
+<ul>
+<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
+<li>Code et commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
+<li>Dossier : <code translate="no">pas-a-pas-modules</code> : <code translate="no">app.js</code> fait tout.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/modules/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Pas à pas, tous ensemble.</strong> Ouvrez le dossier <code translate="no">pas-a-pas-modules</code>. La page <strong>marche déjà</strong> : elle affiche les musées du Morbihan. Mais tout est dans <code translate="no">app.js</code>. Vous allez la découper en trois modules, sans changer ce qu’elle affiche, puis documenter deux fonctions. Dans le terminal : <code translate="no">cd pas-a-pas-modules</code>. En JavaScript, un commentaire s’écrit <code translate="no">//</code> (une JSDoc, <code translate="no">/** … */</code>) ; dans le terminal, <code translate="no">#</code>.</p>
+<p><strong>Avant de commencer.</strong> Ouvrez <code translate="no">index.html</code> avec Live Preview. <strong>Vous devez voir</strong> : « Les musées du Morbihan », « 10 musées », puis dix lignes, de « Musée des beaux-arts - Vannes » à la dernière.</p>
+<p><strong>Étape 1 — Un premier module : <code translate="no">format.js</code>.</strong> Dans le terminal : <code translate="no">touch format.js</code>. Dans <code translate="no">format.js</code>, tapez ce code. Puis, dans <code translate="no">app.js</code>, effacez les fonctions <code translate="no">capitalize</code> et <code translate="no">museumLabel</code> (et leur commentaire « Étape 1 »).</p>
+<p><em>Avant d’exécuter</em> : <code translate="no">app.js</code> se sert encore de <code translate="no">museumLabel</code>. Que va afficher la page, si on s’arrête là ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s12-exercices/pas-a-pas-modules/format.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Module format.js : les textes affichés par la page</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Sans export : capitalize reste privée, dans ce fichier</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">capitalize</span>(text) {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// La première lettre en majuscule, puis le reste</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> text<span class="op">.</span><span class="fu">charAt</span>(<span class="dv">0</span>)<span class="op">.</span><span class="fu">toUpperCase</span>() <span class="op">+</span> text<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">// export : museumLabel peut sortir de ce fichier</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">museumLabel</span>(museum) {</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le nom, avec sa majuscule, puis la ville</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">capitalize</span>(museum<span class="op">.</span><span class="at">Nom_officiel</span>)<span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez. La liste a disparu (seul « 10 musées » reste), et la console (F12) affiche <code translate="no">Uncaught ReferenceError: museumLabel is not defined</code> : <code translate="no">app.js</code> ne sait pas encore où la chercher. Dans <code translate="no">app.js</code>, sous la ligne <code translate="no">import { MUSEUMS } …</code>, ajoutez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s12-exercices/pas-a-pas-modules/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// museumLabel vient maintenant du module format.js</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { museumLabel } <span class="im">from</span> <span class="st">'./format.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : exactement la page de départ. Le code a changé de fichier, pas la page.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/modules/etape-1/</code> dans <code translate="no">pas-a-pas-modules</code>, puis repartez avec le groupe.</p>
+</div>
+<p><strong>Étape 2 — Un deuxième module : <code translate="no">filters.js</code>.</strong> Dans le terminal : <code translate="no">touch filters.js</code>. Tapez ce code dans <code translate="no">filters.js</code> ; dans <code translate="no">app.js</code>, effacez la fonction <code translate="no">inDepartment</code> (et son commentaire « Étape 2 »), puis ajoutez la ligne <code translate="no">import</code> sous celle de l’étape 1.</p>
+<p><em>Avant d’exécuter</em> : dans <code translate="no">filters.js</code>, la fonction s’appelle <code translate="no">inDepartment</code>. Si vous écrivez <code translate="no">import { inDepartement }</code> (avec un « e » en trop), que se passe-t-il ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/filters.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s12-exercices/pas-a-pas-modules/filters.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Module filters.js : choisir des musées</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">// export : inDepartment peut sortir de ce fichier</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">inDepartment</span>(museums<span class="op">,</span> department) {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Les musées dont le département est celui demandé</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> museums<span class="op">.</span><span class="fu">filter</span>((item) <span class="kw">=&gt;</span> item<span class="op">.</span><span class="at">Departement</span> <span class="op">===</span> department)<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s12-exercices/pas-a-pas-modules/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// inDepartment vient du module filters.js</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { inDepartment } <span class="im">from</span> <span class="st">'./filters.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : la même page. Essayez la faute de la question, enregistrez, lisez la console (<code translate="no">does not provide an export named 'inDepartement'</code>), puis corrigez.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/modules/etape-2/</code>.</p>
+</div>
+<p><strong>Étape 3 — Deux exports dans le même module.</strong> Dans <code translate="no">format.js</code>, à la fin, ajoutez <code translate="no">countLabel</code>. Dans <code translate="no">app.js</code>, effacez <code translate="no">countLabel</code> (et son commentaire « Étape 3 »), puis <strong>remplacez</strong> la ligne <code translate="no">import { museumLabel } from './format.js';</code> (et son commentaire) par les deux lignes ci-dessous : deux noms, une seule ligne <code translate="no">import</code>.</p>
+<p><em>Avant d’exécuter</em> : combien de lignes <code translate="no">import</code> reste-t-il dans <code translate="no">app.js</code> ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s12-exercices/pas-a-pas-modules/format.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Un deuxième export dans le même module</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countLabel</span>(count) {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 1 musée, sinon le nombre et musées</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> count <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">'1 musée'</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>count<span class="sc">}</span><span class="vs"> musées`</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="s12-exercices/pas-a-pas-modules/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Deux noms importés du même module, entre les accolades</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { museumLabel<span class="op">,</span> countLabel } <span class="im">from</span> <span class="st">'./format.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : la même page, « 10 musées ». <code translate="no">app.js</code> ne contient plus que trois lignes <code translate="no">import</code> et l’affichage : un fichier par sujet.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/modules/etape-3/</code>.</p>
+</div>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<p>Revenez dans le dossier de la semaine : <code translate="no">cd ~/dwwm/dwwm-tp/s12-exercices</code>. Puis : <code translate="no">git status</code>, <code translate="no">git add page-blanche-lundi pas-a-pas-modules</code>, <code translate="no">git commit -m "Decoupe le pas a pas en modules"</code>, <code translate="no">git push</code>. <strong>Réussi si</strong> : après le push, <code translate="no">git status</code> affiche <code translate="no">rien à valider, la copie de travail est propre</code>.</p>
+<p><strong>Étape 4 — La JSDoc, en anglais.</strong> Dans <code translate="no">format.js</code>, juste au-dessus de <code translate="no">export function museumLabel</code>, tapez la première JSDoc ; dans <code translate="no">filters.js</code>, juste au-dessus de <code translate="no">export function inDepartment</code>, la seconde. Astuce : tapez <code translate="no">/**</code>, puis <kbd title="mac: Return, windows: Enter" aria-hidden="true" data-mac="Return" data-windows="Enter"></kbd><span class="visually-hidden"></span> : VS Code prépare le bloc.</p>
+<p><em>Avant d’exécuter</em> : dans <code translate="no">app.js</code>, vous allez survoler <code translate="no">inDepartment</code>. Que va montrer VS Code ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="s12-exercices/pas-a-pas-modules/format.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Returns the label of a museum: its name, then its city.</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{object}</span><span class="co"> museum - a museum of the data set</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@returns</span><span class="co"> {string} for example 'Musée de Dinan - Dinan'</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-modules/filters.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="s12-exercices/pas-a-pas-modules/filters.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Returns the museums of one department, in a new array.</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{object</span><span class="co">[]} museums - the museums of the data set</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{string}</span><span class="co"> department - for example 'Morbihan'</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@returns</span><span class="co"> {object[]} the museums of this department</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez les deux fichiers, puis, dans <code translate="no">app.js</code>, survolez <code translate="no">inDepartment</code>, puis <code translate="no">museumLabel</code>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : une infobulle avec la phrase de la JSDoc, les deux paramètres et leur type, et le résultat. La page, elle, ne change pas : la JSDoc est un commentaire.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/modules/etape-4/</code>.</p>
+</div>
+</section>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape avant les autres. Dans <code translate="no">filters.js</code>, ajoutez et exportez <code translate="no">inCity(museums, city)</code> (les musées d’une ville), avec sa JSDoc. Dans <code translate="no">app.js</code>, importez-la depuis <code translate="no">./filters.js</code> (dans la ligne <code translate="no">import</code> qui existe déjà), puis affichez les musées de <code translate="no">'Rennes'</code> à la place de ceux du Morbihan, et changez le titre de la page. <strong>Réussi si</strong> : la page affiche « 3 musées », puis « Écomusée de la Bintinais - Rennes », « Musée des beaux-arts - Rennes » et « Musée de Bretagne - Rennes ».</p>
+</section>
+</section>
+</section>
+<section id="exercices-les-modules-et-la-jsdoc" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-les-modules-et-la-jsdoc">Exercices — les modules et la JSDoc</h2>
+<p>Chaque exercice est un dossier, avec sa petite page (<code translate="no">index.html</code>, <code translate="no">style.css</code>, <code translate="no">app.js</code>) et ses modules. La consigne est en commentaire en haut des fichiers. Les tests lisent aussi votre code : ils vérifient qu’une fonction est <strong>exportée</strong>, qu’elle a sa <strong>JSDoc</strong> (<code translate="no">@param</code> et <code translate="no">@returns</code>), et qu’<code translate="no">app.js</code> l’<strong>importe</strong> du bon module. Toujours dans cet ordre : d’abord le module et ses tests (<code translate="no">npx vitest run nom.test.js</code>, depuis <code translate="no">s12-exercices</code>), puis la page, avec Live Preview.</p>
+<section id="palier-1-un-module-de-plus-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-un-module-de-plus-15-min">Palier 1 — Un module de plus (15 min)</h3>
+<ol type="1">
+<li>Tapez le code donné, avec ses commentaires.</li>
+<li><code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> au vert.</li>
+<li>Répondez : que fait chaque bloc ?</li>
+<li><strong>Réussi si</strong> : les tests au vert, la liste du Finistère affichée.</li>
+</ol>
+<p><strong>Palier 1 : guidé, le code complet.</strong> Durée : 15 min. La page (<code translate="no">index.html</code>, <code translate="no">style.css</code>) et <code translate="no">logic.js</code> sont fournis : vous n’y touchez pas. Le code est donné en entier : vous le <strong>tapez</strong>, avec ses commentaires, puis vous <strong>l’expliquez</strong>.</p>
+<ol type="1">
+<li><p>Ouvrez <code translate="no">m1-un-module-de-plus/format.js</code> : il ne contient que la consigne. Sous la consigne, tapez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/m1-un-module-de-plus/format.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="s12-exercices/m1-un-module-de-plus/format.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Returns the city of a museum, then its department.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{object}</span><span class="co"> museum - a museum of the data set</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@returns</span><span class="co"> {string} for example 'Quimper (Finistère)'</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">placeLabel</span>(museum) {</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// La ville, puis le département entre parenthèses</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Ville</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>museum<span class="op">.</span><span class="at">Departement</span><span class="sc">}</span><span class="vs">)`</span><span class="op">;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Depuis <code translate="no">s12-exercices</code>, lancez <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> : un test reste rouge, celui de l’import.</p></li>
+<li><p>Ouvrez <code translate="no">m1-un-module-de-plus/app.js</code>. Sous les deux lignes <code translate="no">import</code> déjà écrites, ajoutez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/m1-un-module-de-plus/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="s12-exercices/m1-un-module-de-plus/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le module format.js fournit placeLabel</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { placeLabel } <span class="im">from</span> <span class="st">'./format.js'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Dans le même fichier, remplacez les deux dernières lignes (le commentaire <code translate="no">TODO</code> et <code translate="no">console.log(list);</code>) par la boucle :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/m1-un-module-de-plus/app.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="s12-exercices/m1-un-module-de-plus/app.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pour chaque musée du tableau</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">const</span> museum <span class="kw">of</span> museums) {</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un élément li, vide pour l'instant</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> item <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">'li'</span>)<span class="op">;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Son texte : la ville et le département</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  item<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="fu">placeLabel</span>(museum)<span class="op">;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le li, à la fin de la liste</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  list<span class="op">.</span><span class="fu">append</span>(item)<span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Relancez les tests, puis ouvrez <code translate="no">index.html</code> avec Live Preview.</p></li>
+<li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : pourquoi <code translate="no">export</code> devant <code translate="no">placeLabel</code> ? pourquoi <code translate="no">./</code> dans la ligne <code translate="no">import</code>, et pas <code translate="no">../</code> ? que verrait-on dans VS Code en survolant <code translate="no">placeLabel</code> dans <code translate="no">app.js</code> ?</p></li>
+<li><p>Rituel : un commit (<code translate="no">git add m1-un-module-de-plus</code>, <code translate="no">git commit -m "Ajoute la solution de m1"</code>).</p></li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> affiche <code translate="no">Tests  3 passed</code>, la page affiche « 13 musées », puis treize lignes, de « Concarneau (Finistère) » à la dernière, sans erreur dans la console, et vous savez répondre aux trois questions de l’étape 6.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m1-un-module-de-plus-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 375 px"><img src="img/resultats/m1-un-module-de-plus-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 375 pixels : le titre « Les villes des musées du Finistère », « 13 musées » en gras, puis la liste : Concarneau (Finistère), Quimper (Finistère), Ouessant (Finistère)…" width="375"></a></p>
+<figcaption>À 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m1-un-module-de-plus-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 1280 px"><img src="img/resultats/m1-un-module-de-plus-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 1280 pixels : la même page centrée, avec la liste des treize villes du Finistère."></a></p>
+<figcaption>À 1280 px</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html#apport-modules">Lundi matin, « Un module, un fichier »</a> ; le pas à pas, étape 1.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez ce que veut dire <code translate="no">does not provide an export named</code> dans votre console, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export">export</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-1-entraînement" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement">Palier 1 : entraînement</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
+<li><code translate="no">m1b</code> (à trous), puis <code translate="no">m1c</code> (consigne seule).</li>
+<li>Exercices complets : un peu de HTML, de CSS et de JavaScript.</li>
+<li><strong>Réussi si</strong> : leurs tests au vert, le résultat affiché.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction : 2 × 10 min. Même travail que <code translate="no">m1-un-module-de-plus</code> : une fonction exportée, avec sa JSDoc, dans son module, puis importée par <code translate="no">app.js</code>. L’aide diminue : <code translate="no">m1b</code> est à trous, <code translate="no">m1c</code> donne la consigne seule.</p>
+<p>Ce sont des exercices <strong>complets</strong> : la page du musée de Dinan, à laquelle il manque un élément ; vous modifiez un peu chaque fichier. La consigne détaillée est en commentaire en haut des fichiers, et <code translate="no">TODO</code> marque chaque endroit à compléter.</p>
+<ol type="1">
+<li><p><strong><code translate="no">m1b-les-domaines</code></strong> (à trous) :</p>
+<ul>
+<li><code translate="no">domains.js</code> : la fonction <code translate="no">domainList(museum)</code> est écrite ; remplacez les deux trous <code translate="no">___</code> : la ligne <code translate="no">@param</code> de la JSDoc, et le mot qui fait sortir la fonction du fichier. Puis <code translate="no">npx vitest run m1b-les-domaines.test.js</code>.</li>
+<li><code translate="no">app.js</code> : remplacez le trou de la ligne <code translate="no">import</code> par le nom de la fonction, puis écrivez la boucle : un <code translate="no">li</code> par domaine.</li>
+<li><code translate="no">index.html</code> : ajoutez la liste <code translate="no">&lt;ul id="domaines" class="domaines"&gt;&lt;/ul&gt;</code> ; <code translate="no">style.css</code> : la classe <code translate="no">.domaines</code> (sans puces, un trait bleu à gauche).</li>
+</ul>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m1b-les-domaines.test.js</code> affiche <code translate="no">Tests  3 passed</code>, et la page affiche les quatre domaines du musée de Dinan, d’« Archéologie » à « Histoire », sans puces, avec un trait bleu à gauche.</p></li>
+<li><p><strong><code translate="no">m1c-le-telephone</code></strong> (la consigne seule) : créez le module <code translate="no">contact.js</code> (<code translate="no">touch contact.js</code>) ; exportez-y <code translate="no">phoneLabel(museum)</code>, avec sa JSDoc en anglais : <code translate="no">'Tél. '</code> suivi du champ <code translate="no">Telephone</code>, ou <code translate="no">'Pas de téléphone'</code> si le champ vaut <code translate="no">null</code>. Dans <code translate="no">index.html</code>, le paragraphe <code translate="no">id="telephone"</code>, de classe <code translate="no">telephone</code> ; dans <code translate="no">style.css</code>, la classe (gras, bleu) ; dans <code translate="no">app.js</code>, l’import et le texte du paragraphe.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m1c-le-telephone.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et la page affiche « Tél. 02 96 39 45 20 » en gras et en bleu.</p></li>
+<li><p>Rituel : un commit par exercice réussi (<code translate="no">git add m1b-les-domaines</code>, <code translate="no">git commit -m "Ajoute la solution de m1b"</code>).</p></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m1b-les-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="m1b-les-domaines, à 375 px"><img src="img/resultats/m1b-les-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1b à 375 pixels : le titre « Les domaines du musée de Dinan », « musée de Dinan », puis quatre lignes sans puces, avec un trait bleu à gauche : Archéologie, Beaux-Arts, Ethnologie, Histoire." width="375"></a></p>
+<figcaption>m1b-les-domaines, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m1c-le-telephone-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="m1c-le-telephone, à 375 px"><img src="img/resultats/m1c-le-telephone-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1c à 375 pixels : le titre « Appeler le musée de Dinan », « musée de Dinan », puis « Tél. 02 96 39 45 20 » en gras et en bleu." width="375"></a></p>
+<figcaption>m1c-le-telephone, à 375 px</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html#apport-modules">Lundi matin, « Documenter une fonction : la JSDoc »</a> ; le pas à pas, étapes 1 et 4.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez à quoi sert la ligne <code translate="no">@param</code> d’une JSDoc, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import">import</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-ranger-les-filtres" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-ranger-les-filtres">Palier 2 — Ranger les filtres</h3>
+<ol type="1">
+<li><code translate="no">m2-ranger-les-filtres</code> : un <code translate="no">app.js</code> qui marche, mais qui fait tout.</li>
+<li>Déplacez les deux filtres dans <code translate="no">filters.js</code>, avec leur JSDoc.</li>
+<li>Ajoutez <code translate="no">byCityAndDomain</code>, qui se sert des deux.</li>
+<li><strong>Réussi si</strong> : les quatre tests au vert, la page complète.</li>
+</ol>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée indicative : 20 à 25 min ; ce qui n’est pas fini se termine mercredi, dans le parcours d’autonomie. Un exercice d’un autre type : vous ne partez pas d’une fonction vide, vous <strong>modifiez un code qui marche</strong>.</p>
+<ol type="1">
+<li>Ouvrez <code translate="no">m2-ranger-les-filtres/index.html</code> avec Live Preview : « 3 musées à Rennes ».</li>
+<li>Créez <code translate="no">filters.js</code> (<code translate="no">touch filters.js</code>). Déplacez-y <code translate="no">byCity</code> et <code translate="no">byDomain</code>, avec <code translate="no">export</code>, et une JSDoc en anglais au-dessus de chacune.</li>
+<li>Dans <code translate="no">app.js</code>, importez-les depuis <code translate="no">./filters.js</code>, et effacez leur ancienne version.</li>
+<li>Dans <code translate="no">filters.js</code>, ajoutez et exportez <code translate="no">byCityAndDomain(museums, city, domain)</code>, avec sa JSDoc : les musées de la ville qui ont ce domaine. Elle se sert de <code translate="no">byCity</code>, puis de <code translate="no">byDomain</code>.</li>
+<li>Dans <code translate="no">app.js</code>, écrivez dans <code translate="no">#histoire</code> le texte « 2 musées de Rennes avec le domaine Histoire », le nombre venant de <code translate="no">byCityAndDomain(MUSEUMS, 'Rennes', 'Histoire')</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2-ranger-les-filtres.test.js</code> affiche <code translate="no">Tests  4 passed</code>, <code translate="no">app.js</code> ne contient plus aucune fonction de filtre, et la page affiche « 3 musées à Rennes », puis « 2 musées de Rennes avec le domaine Histoire ».</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m2-ranger-les-filtres-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px"><img src="img/resultats/m2-ranger-les-filtres-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2-ranger-les-filtres à 375 pixels : le titre « Les musées de Rennes », puis deux lignes en gras : « 3 musées à Rennes » et « 2 musées de Rennes avec le domaine Histoire »." width="375"></a></p>
+<figcaption>À 375 px</figcaption>
+</figure>
+</div>
+<p><strong>Trois indices pour <code translate="no">m2-ranger-les-filtres</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Déplacer, c’est couper dans <code translate="no">app.js</code> et coller dans <code translate="no">filters.js</code>, puis ajouter <code translate="no">export</code> devant <code translate="no">function</code>. <code translate="no">app.js</code> retrouve les fonctions par une seule ligne <code translate="no">import</code>, avec leurs noms entre accolades, séparés par une virgule. <code translate="no">byCityAndDomain</code> filtre deux fois : d’abord la ville, puis, dans ce résultat, le domaine.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// filters.js</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">//   JSDoc (une phrase, @param museums, @param city, @returns)</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">//   export function byCity(museums, city) : inchangée</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">//   JSDoc (une phrase, @param museums, @param domain, @returns)</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">//   export function byDomain(museums, domain) : inchangée</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">//   JSDoc (une phrase, trois @param, @returns)</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">//   export function byCityAndDomain(museums, city, domain)</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">//     garder les musées de la ville, puis, parmi eux, ceux du domaine</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">// app.js</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">//   import { byCity, byCityAndDomain } from './filters.js';</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">//   le nombre de musées de Rennes avec le domaine Histoire, dans #histoire</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// filters.js (les JSDoc ne sont pas recopiées ici)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">byCityAndDomain</span>(museums<span class="op">,</span> city<span class="op">,</span> domain) {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Il manque une ligne : celle qui renvoie le résultat.</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">// app.js</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { byCity<span class="op">,</span> byCityAndDomain } <span class="im">from</span> <span class="st">'./filters.js'</span><span class="op">;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> history <span class="op">=</span> <span class="fu">byCityAndDomain</span>(MUSEUMS<span class="op">,</span> <span class="st">'Rennes'</span><span class="op">,</span> <span class="st">'Histoire'</span>)<span class="op">;</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'#histoire'</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>history<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> musées de Rennes avec le domaine Histoire`</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html#apport-modules">Lundi matin, « Un module, un fichier »</a> ; le pas à pas, étapes 2 et 3 : c’est le même travail.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez comment importer deux fonctions du même fichier, pas le code de l’exercice.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules">Les modules JavaScript</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-un-département-au-choix" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-un-département-au-choix">Palier 2 — Un département au choix</h3>
+<ol type="1">
+<li><code translate="no">m2b-un-departement</code> : <code translate="no">style.css</code> et <code translate="no">CONSIGNE.md</code> sont fournis.</li>
+<li>Vous écrivez <code translate="no">count.js</code>, avec sa JSDoc, puis <code translate="no">index.html</code>.</li>
+<li>Puis <code translate="no">app.js</code> : le texte change avec la liste déroulante.</li>
+<li><strong>Réussi si</strong> : les tests au vert, « Morbihan : 10 musées » affiché.</li>
+</ol>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée indicative : 25 min ; ce qui n’est pas fini se termine mercredi. Vous écrivez <strong>deux fichiers sur trois</strong> de la page : <code translate="no">index.html</code> et <code translate="no">app.js</code>, plus le module <code translate="no">count.js</code> ; <code translate="no">style.css</code> est fourni. La consigne complète est dans <code translate="no">m2b-un-departement/CONSIGNE.md</code>.</p>
+<ol type="1">
+<li><strong>Le module</strong> : <code translate="no">count.js</code> exporte <code translate="no">countInDepartment(museums, department)</code> (le nombre de musées du département : 10 pour le Morbihan) et <code translate="no">departmentText(museums, department)</code> (le texte <code translate="no">'Morbihan : 10 musées'</code>), chacune avec sa JSDoc en anglais. <code translate="no">departmentText</code> se sert de <code translate="no">countInDepartment</code>.</li>
+<li><strong>La page</strong> : un titre <code translate="no">h1</code> ; un <code translate="no">div</code> de classe <code translate="no">choix</code>, avec un <code translate="no">label</code> et une liste déroulante <code translate="no">select</code> (<code translate="no">id="departement"</code>) des quatre départements ; un paragraphe <code translate="no">id="resultat"</code>, de classe <code translate="no">resultat</code> ; en bas, <code translate="no">app.js</code>, chargé avec <code translate="no">type="module"</code>.</li>
+<li><strong>L’affichage</strong> : <code translate="no">app.js</code> importe les musées et <code translate="no">departmentText</code> ; à chaque changement du choix (événement <code translate="no">change</code>), et une fois au chargement, il écrit le texte dans <code translate="no">#resultat</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2b-un-departement.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et choisir « Morbihan » affiche « Morbihan : 10 musées ».</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/m2b-un-departement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, Morbihan choisi"><img src="img/resultats/m2b-un-departement-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2b-un-departement à 375 pixels : le titre « Combien de musées par département ? », le label « Département » au-dessus de la liste déroulante sur « Morbihan », puis « Morbihan : 10 musées » en gras." width="375"></a></p>
+<figcaption>À 375 px, Morbihan choisi</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html#apport-modules">Lundi matin, « Un module, un fichier »</a> ; l’exemple minimal (<code translate="no">type="module"</code>).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez pourquoi votre ligne <code translate="no">import</code> est refusée, avec le message de la console, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import">import</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-depuis-un-dossier-vide" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-depuis-un-dossier-vide">Palier 3 — Depuis un dossier vide</h3>
+<ul>
+<li>Un dossier vide : la page, le style, trois modules.</li>
+<li>À chercher dans MDN : <code translate="no">import * as</code>.</li>
+<li><strong>Réussi si</strong> : <code translate="no">m3-depuis-un-dossier-vide.defi.test.js</code> au vert.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée indicative : 40 min ; ce qui n’est pas fini se termine mercredi dans le parcours d’autonomie. C’est l’exercice de la semaine qui part d’un <strong>dossier vide</strong> : seul le fichier de tests existe.</p>
+<p>Dans <code translate="no">s12-exercices</code>, créez le dossier <code translate="no">m3-depuis-un-dossier-vide</code> et, dedans, une page « Chercher un musée par son nom » : <code translate="no">index.html</code>, <code translate="no">style.css</code>, <code translate="no">app.js</code>, et deux modules.</p>
+<ul>
+<li><code translate="no">search.js</code> exporte <code translate="no">searchByName(museums, text)</code>, avec sa JSDoc : les musées dont le nom officiel contient le texte, sans tenir compte des majuscules ni des espaces autour ; un texte vide donne un <strong>nouveau</strong> tableau de tous les musées. <code translate="no">'BEAUX '</code> trouve les quatre musées des beaux-arts.</li>
+<li><code translate="no">format.js</code> exporte <code translate="no">resultText(count)</code> (<code translate="no">'Aucun musée'</code>, <code translate="no">'1 musée'</code>, <code translate="no">'4 musées'</code>) et <code translate="no">museumLabel(museum)</code> (le nom, puis la ville entre parenthèses).</li>
+<li>La page : un champ de recherche avec son <code translate="no">label</code>, le compteur, la liste ; à chaque caractère tapé (événement <code translate="no">input</code>), le compteur et la liste se mettent à jour.</li>
+<li><code translate="no">app.js</code> importe <strong>tout</strong> <code translate="no">format.js</code> d’un coup, sous le nom <code translate="no">format</code>, et appelle <code translate="no">format.resultText(…)</code> : cherchez dans la documentation de <code translate="no">import</code> la forme <code translate="no">import * as</code> <span class="citation" data-cites="mdn-import">(<a href="#ref-mdn-import" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-b</a>)</span>.</li>
+</ul>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run m3-depuis-un-dossier-vide.defi.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et taper « beaux » affiche « 4 musées », puis les quatre musées des beaux-arts.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html#apport-modules">Lundi matin, « Un module, un fichier »</a> ; pour la recherche à chaque caractère : <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html">la liste filtrée</a> (semaine 10, lundi matin).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez la différence entre <code translate="no">import { a }</code> et <code translate="no">import * as x</code>, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import">import</a>, la partie « Importer l’intégralité du contenu d’un module ».</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel, depuis <code translate="no">s12-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m "…"</code>, puis <code translate="no">git push</code> (le push de fin de demi-journée).</p>
+</section>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Un module est un fichier</strong> : ce qu’il déclare reste privé, sauf ce qui est précédé de <code translate="no">export</code>.</li>
+<li><strong><code translate="no">import { a, b } from './x.js'</code></strong> : les noms exportés entre accolades, puis un chemin relatif (<code translate="no">./</code> le même dossier, <code translate="no">../</code> le dossier au-dessus), avec <code translate="no">.js</code> ; la page charge <code translate="no">app.js</code> avec <code translate="no">type="module"</code>.</li>
+<li><strong>La JSDoc</strong> (<code translate="no">/** … */</code>, <code translate="no">@param {type} nom</code>, <code translate="no">@returns {type}</code>), en anglais, juste au-dessus de la fonction : VS Code l’affiche partout où la fonction sert.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-ressource" title="Ressource">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ressource
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules">Les modules JavaScript</a></strong> — MDN, en français <span class="citation" data-cites="mdn-modules">(<a href="#ref-mdn-modules" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-c</a>)</span></p>
+<ul>
+<li><strong>Pourquoi</strong> : retrouver dans la documentation ce que vous venez de faire, avec un autre exemple.</li>
+<li><strong>Quoi</strong> : les parties « Exporter des fonctionnalités » et « Importer des fonctionnalités » seulement.</li>
+<li><strong>Durée</strong> : 10 min · <strong>Langue</strong> : français · <strong>Niveau</strong> : débutant.</li>
+<li><strong>Mission</strong> : dans l’exemple de MDN, trouvez le chemin qui commence par <code translate="no">./</code> et dites, à voix haute ou par écrit, dans quel dossier est le fichier importé. À la fin de <code translate="no">pas-a-pas-modules/app.js</code>, écrivez en commentaire la ligne de votre pas à pas qui joue le même rôle que la ligne <code translate="no">import</code> de MDN.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>La JSDoc des fonctions de <code translate="no">logic.js</code>, dans votre projet n° 1.</li>
+<li>Les paliers 2 et 3 non terminés.</li>
+<li>Le <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
+</ul>
+<p><strong>La JSDoc du projet n° 1</strong> (dépôt <code translate="no">explorateur-musees</code>). Elle vous servira jeudi, pour présenter votre code.</p>
+<ol type="1">
+<li>Ouvrez votre dépôt <code translate="no">explorateur-musees</code> dans VS Code, puis <code translate="no">logic.js</code>.</li>
+<li>Au-dessus de chaque fonction exportée, écrivez sa JSDoc en anglais : une phrase, un <code translate="no">@param</code> par paramètre, un <code translate="no">@returns</code>.</li>
+<li>Dans <code translate="no">app.js</code>, survolez chaque fonction importée : sa JSDoc doit s’afficher.</li>
+<li>Lancez les tests du projet : ils restent au vert (la JSDoc est un commentaire).</li>
+<li>Commit et push : <code translate="no">git commit -m "Ajoute la JSDoc des fonctions de logic.js"</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : chaque fonction exportée de <code translate="no">logic.js</code> a sa JSDoc, et l’infobulle de VS Code l’affiche dans <code translate="no">app.js</code>.</p>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Que partage un module ? Et que garde-t-il pour lui ?</li>
+<li><code translate="no">./</code> ou <code translate="no">../</code> : comment choisir ?</li>
+</ul>
+<p><strong>Ticket de sortie (2 min).</strong> Sur une feuille : 1. la page reste vide et la console affiche <code translate="no">404 (Not Found)</code> sur <code translate="no">fromat.js</code> : que corrigez-vous ? ; 2. cochez : « je sais le faire seul », « avec de l’aide » ou « pas encore ».</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-jsdoc-param" class="csl-entry" role="listitem">
+JSDoc. s.&nbsp;d.-a. <span>«&nbsp;@param&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-param">https://jsdoc.app/tags-param</a>.
+</div>
+<div id="ref-jsdoc-returns" class="csl-entry" role="listitem">
+JSDoc. s.&nbsp;d.-b. <span>«&nbsp;@returns&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-returns">https://jsdoc.app/tags-returns</a>.
+</div>
+<div id="ref-jsdoc" class="csl-entry" role="listitem">
+JSDoc. s.&nbsp;d.-c. <span>«&nbsp;Use JSDoc: Index&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/">https://jsdoc.app/</a>.
+</div>
+<div id="ref-mdn-export" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;export - JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export</a>.
+</div>
+<div id="ref-mdn-import" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-b. <span>«&nbsp;import&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import</a>.
+</div>
+<div id="ref-mdn-modules" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-c. <span>«&nbsp;Les modules JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules">https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules</a>.
+</div>
+<div id="ref-datagouv-museofile" class="csl-entry" role="listitem">
+Ministère de la Culture. s.&nbsp;d. <span>«&nbsp;Répertoire des Musées de France : base Muséofile&nbsp;»</span>. Consulté le 12 novembre 2026. <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile">https://www.data.gouv.fr/datasets/musees-de-france-base-museofile</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="pagination-link" aria-label="Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="pagination-link" aria-label="Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas">
+        <span class="nav-page-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

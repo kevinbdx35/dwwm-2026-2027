@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Palier 2 - Corriger : une recherche que l'on n'entend pas (jeudi matin).
+  La page marche à la souris. Au clavier et au lecteur d'écran, trois défauts : voir la consigne.
+  Vous modifiez index.html et app.js. Lancez les tests (depuis s12-exercices) :
+  npx vitest run a2-recherche-accessible.test.js
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chercher un musée - Musées de Bretagne</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 class="titre">Chercher un musée de Bretagne</h1>
+      <form id="recherche" novalidate>
+        <label for="champ">Le nom du musée</label>
+        <input id="champ" type="text">
+        <p class="erreur" id="erreur"></p>
+        <div class="bouton" id="chercher">Chercher</div>
+      </form>
+      <p class="message" id="resume"></p>
+      <ul id="liste"></ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" rel="next">
+<link href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/index.html">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s11-ecf-periode-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — C4 - ECF de la période 1 · projet #1 en ligne · JSON et localStorage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, matin — Page blanche · projet n° 1 : finaliser (US-1 à US-4, README, captures)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, après-midi — Projet n° 1 : en ligne sur GitHub Pages · révisions de l’ECF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 15/12 — ECF : épreuve écrite et live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 16/12 — Soutien : erreurs fréquentes de l’ECF · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, matin — JSON et localStorage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, après-midi — Projet n° 1 : les favoris, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, matin — Veille · favoris, démo · bilan de la période 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, après-midi — Pas de cours : défi des vacances</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, matin — Vitest : écrire ses tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, après-midi — Vitest : consolidation · le jeu d’essai</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 06/01 — Soutien post-ECF · autonomie : RGPD, mentions légales, licences et éco-conception</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, matin — L’accessibilité (RGAA, lecteur d’écran, WAVE, axe)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, après-midi — Accessibilité : consolidation · audit du projet n° 1, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, matin — Veille · référencement : être trouvé (title, description, titres)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#après-midi-le-débogueur-suivre-une-valeur-pas-à-pas" id="toc-après-midi-le-débogueur-suivre-une-valeur-pas-à-pas" class="nav-link" data-scroll-target="#après-midi-le-débogueur-suivre-une-valeur-pas-à-pas">Après-midi — Le débogueur : suivre une valeur pas à pas</a>
+  <ul>
+  <li><a href="#apport-debogueur" id="toc-apport-debogueur" class="nav-link" data-scroll-target="#apport-debogueur">Le débogueur (20 min)</a></li>
+  <li><a href="#le-débogueur-en-image" id="toc-le-débogueur-en-image" class="nav-link" data-scroll-target="#le-débogueur-en-image">Le débogueur, en image</a></li>
+  <li><a href="#le-débogueur-lexemple-minimal" id="toc-le-débogueur-lexemple-minimal" class="nav-link" data-scroll-target="#le-débogueur-lexemple-minimal">Le débogueur, l’exemple minimal</a></li>
+  <li><a href="#le-débogueur-attention-et-vérification" id="toc-le-débogueur-attention-et-vérification" class="nav-link" data-scroll-target="#le-débogueur-attention-et-vérification">Le débogueur — attention et vérification</a></li>
+  <li><a href="#le-débogueur-vérification" id="toc-le-débogueur-vérification" class="nav-link" data-scroll-target="#le-débogueur-vérification">Le débogueur — vérification</a></li>
+  <li><a href="#pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" id="toc-pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min">Pas à pas ensemble — Trouver le musée qui manque (35 min)</a>
+  <ul class="collapse">
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#exercices-trouver-un-bug-avec-le-débogueur" id="toc-exercices-trouver-un-bug-avec-le-débogueur" class="nav-link" data-scroll-target="#exercices-trouver-un-bug-avec-le-débogueur">Exercices — trouver un bug avec le débogueur</a>
+  <ul>
+  <li><a href="#palier-1-compter-les-écomusées-15-min" id="toc-palier-1-compter-les-écomusées-15-min" class="nav-link" data-scroll-target="#palier-1-compter-les-écomusées-15-min">Palier 1 — Compter les écomusées (15 min)</a></li>
+  <li><a href="#apport-some-every" id="toc-apport-some-every" class="nav-link" data-scroll-target="#apport-some-every">Vrai ou faux sur tout un tableau : <code translate="no">some</code> et <code translate="no">every</code> (5 min)</a></li>
+  <li><a href="#some-et-every-en-image" id="toc-some-et-every-en-image" class="nav-link" data-scroll-target="#some-et-every-en-image"><code translate="no">some</code> et <code translate="no">every</code>, en image</a></li>
+  <li><a href="#some-et-every-lexemple-minimal" id="toc-some-et-every-lexemple-minimal" class="nav-link" data-scroll-target="#some-et-every-lexemple-minimal"><code translate="no">some</code> et <code translate="no">every</code>, l’exemple minimal</a></li>
+  <li><a href="#palier-1-entraînement" id="toc-palier-1-entraînement" class="nav-link" data-scroll-target="#palier-1-entraînement">Palier 1 : entraînement</a></li>
+  <li><a href="#palier-2-la-moyenne-des-domaines" id="toc-palier-2-la-moyenne-des-domaines" class="nav-link" data-scroll-target="#palier-2-la-moyenne-des-domaines">Palier 2 — La moyenne des domaines</a></li>
+  <li><a href="#palier-3-le-classement-des-départements" id="toc-palier-3-le-classement-des-départements" class="nav-link" data-scroll-target="#palier-3-le-classement-des-départements">Palier 3 — Le classement des départements</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="lundi-apres-midi.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="lundi-apres-midi.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/index.html">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</a></li><li class="breadcrumb-item"><a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">lundi 4 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · résolution de problème<br> <strong>Livrable</strong> : le pas à pas <code translate="no">pas-a-pas-debogueur</code> envoyé sur GitHub, avec son <code translate="no">REPONSE.md</code> rempli ; <code translate="no">npx vitest run d1-compter-les-ecomusees.test.js</code> au vert.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Le pas à pas « Trouver le musée qui manque », fait avec le groupe, jusqu’à l’étape 4 (<code translate="no">debugger</code>).</li>
+<li>Le palier 1 : le bug de <code translate="no">d1-compter-les-ecomusees</code> trouvé avec un point d’arrêt, noté dans <code translate="no">REPONSE.md</code>, corrigé, et <code translate="no">npx vitest run d1-compter-les-ecomusees.test.js</code> au vert.</li>
+</ul>
+<p>Le palier 1 : entraînement, puis les paliers 2 et 3, puis la rubrique « Si le temps le permet », sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Arrêter un programme sur une ligne avec un point d’arrêt, et lire la valeur de ses variables.</li>
+<li>Avancer ligne par ligne, et voir où une valeur devient fausse.</li>
+<li>Corriger le bug, puis noter ce que le débogueur a montré : la ligne et la valeur.</li>
+<li>Répondre par vrai ou faux sur tout un tableau, avec <code translate="no">some</code> et <code translate="no">every</code>.</li>
+</ul>
+<p><strong>Comment s’organise l’après-midi.</strong> Une seule notion : le débogueur des outils du navigateur. Jusqu’ici, pour comprendre un bug, vous ajoutiez des <code translate="no">console.log</code> et vous deviniez où les mettre. Le débogueur arrête le programme où vous voulez, et montre <strong>toutes</strong> les valeurs à cet instant, sans changer une ligne du code. Tous les exercices sont du même type, « Corriger » : un bug par exercice, dans <code translate="no">logic.js</code>, à trouver avec un point d’arrêt. Après le palier 1, un apport de 5 minutes : <code translate="no">some</code> et <code translate="no">every</code>, qui servent aussitôt dans l’entraînement <code translate="no">d1c</code>. Pas de rappel cet après-midi : on commence directement.</p>
+</section>
+<section id="après-midi-le-débogueur-suivre-une-valeur-pas-à-pas" class="level2">
+<h2 class="anchored" data-anchor-id="après-midi-le-débogueur-suivre-une-valeur-pas-à-pas">Après-midi — Le débogueur : suivre une valeur pas à pas</h2>
+<section id="apport-debogueur" class="level3">
+<h3 class="anchored" data-anchor-id="apport-debogueur">Le débogueur (20 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : voir les valeurs, au lieu de les deviner.</li>
+<li>Un <strong>point d’arrêt</strong> fige le programme <strong>avant</strong> sa ligne.</li>
+<li>Le panneau <strong>Scope</strong> montre chaque variable à cet instant.</li>
+<li><strong>Reprendre</strong> (F8) : jusqu’au prochain arrêt.</li>
+<li><strong>Pas à pas</strong> (F10) : une seule ligne, puis on s’arrête.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Un programme qui affiche un résultat faux ne dit pas où il se trompe. Avec <code translate="no">console.log</code>, il faut deviner la ligne, ajouter un affichage, recharger, effacer, recommencer. Le débogueur fait mieux : il arrête le programme sur une ligne choisie et montre <strong>toutes</strong> les variables à cet instant, puis il avance ligne par ligne. On voit où une valeur devient fausse, sans rien ajouter au code.</p>
+<p><strong>Définition.</strong> Le <a href="../../ressources/lexique.html#t-debogueur">débogueur</a> est un outil du navigateur : l’onglet <em>Sources</em> dans Chrome et Edge, <em>Débogueur</em> dans Firefox <span class="citation" data-cites="chrome-devtools-debug firefox-debugger">(<a href="#ref-chrome-devtools-debug" role="doc-biblioref">Google, s.&nbsp;d.-a</a>; <a href="#ref-firefox-debugger" role="doc-biblioref">Mozilla, s.&nbsp;d.</a>)</span>. Un clic sur le numéro d’une ligne pose un <a href="../../ressources/lexique.html#t-point-arret">point d’arrêt</a> : quand le programme arrive à cette ligne, il s’arrête <strong>avant</strong> de l’exécuter <span class="citation" data-cites="chrome-devtools-breakpoints">(<a href="#ref-chrome-devtools-breakpoints" role="doc-biblioref">Google, s.&nbsp;d.-b</a>)</span>. Le panneau <em>Scope</em> (<em>Portées</em> dans Firefox) montre alors la valeur de chaque variable de la <a href="../../ressources/lexique.html#t-portee">portée</a> ; survoler une variable dans le code la montre aussi. <strong>Reprendre</strong> (F8) relance le programme jusqu’au prochain arrêt ; <a href="../../ressources/lexique.html#t-pas-a-pas-debogueur"><strong>pas à pas</strong></a> (F10, <em>step over</em>) exécute une seule ligne, puis s’arrête de nouveau. L’instruction <code translate="no">debugger;</code>, écrite dans le code, fait le même effet qu’un point d’arrêt, quand les outils du navigateur sont ouverts <span class="citation" data-cites="mdn-debugger">(<a href="#ref-mdn-debugger" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-c</a>)</span>.</p>
+</section>
+<section id="le-débogueur-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="le-débogueur-en-image">Le débogueur, en image</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-debogueur.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Le débogueur en pause : 1. le point d’arrêt, 2. les boutons, 3. les variables à cet instant."><img src="img/s12-debogueur.svg" class="img-fluid figure-img" alt="Le panneau du débogueur, en trois zones. À gauche, le code de logic.js, lignes 6 à 13 ; un point d'arrêt, une étiquette bleue sur le numéro 10 (repère 1), est posé sur la ligne if (domains.includes(domain)), surlignée : le programme est arrêté là, avant de l'exécuter. En haut, le bandeau « En pause sur un point d'arrêt » et deux boutons (repère 2) : Reprendre (F8) et Pas à pas (F10). À droite, le panneau Portée (Scope) (repère 3) : domain vaut 'Beaux-arts', count vaut 0, domains contient 'Beaux-Arts' avec un A majuscule, museum.Nom_officiel vaut 'musée de Dinan'."></a></p>
+<figcaption>Le débogueur en pause : 1. le point d’arrêt, 2. les boutons, 3. les variables à cet instant.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : 1. à gauche, le code de <code translate="no">logic.js</code> ; un point d’arrêt (l’étiquette bleue sur le numéro 10) arrête le programme <strong>avant</strong> la ligne <code translate="no">if (domains.includes(domain))</code>, surlignée ; 2. en haut, le bandeau « En pause » et deux boutons : <em>Reprendre</em> (F8) et <em>Pas à pas</em> (F10) ; 3. à droite, le panneau <em>Scope</em> : <code translate="no">domain</code> vaut <code translate="no">'Beaux-arts'</code>, <code translate="no">count</code> vaut <code translate="no">0</code>, <code translate="no">domains</code> contient <code translate="no">'Beaux-Arts'</code>, avec un A majuscule, et le musée est le musée de Dinan. On voit le bug sans rien exécuter de plus : <code translate="no">'Beaux-arts'</code> et <code translate="no">'Beaux-Arts'</code> ne sont pas le même texte. C’est le pas à pas de cet après-midi.</p>
+</section>
+<section id="le-débogueur-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="le-débogueur-lexemple-minimal">Le débogueur, l’exemple minimal</h3>
+<p>Le premier programme de la notion, annoté : ce qu’on fait, ligne par ligne, avec le débogueur. Les données sont les 34 musées de Bretagne du dossier <code translate="no">data</code> <span class="citation" data-cites="datagouv-museofile">(<a href="#ref-datagouv-museofile" role="doc-biblioref">Ministère de la Culture, s.&nbsp;d.</a>)</span>.</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-debogueur/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2" data-filename="s12-exercices/pas-a-pas-debogueur/logic.js" translate="no"><pre class="sourceCode js code-annotation-code code-with-copy code-annotated"><code class="sourceCode javascript"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countDomain</span>(museums<span class="op">,</span> domain) {</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> museum <span class="kw">of</span> museums) {</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> domains <span class="op">=</span> museum<span class="op">.</span><span class="at">Domaine_thematique</span><span class="op">.</span><span class="fu">split</span>(<span class="st">';'</span>)<span class="op">;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (domains<span class="op">.</span><span class="fu">includes</span>(domain)) {</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-6" class="code-annotation-target"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>      count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> count<span class="op">;</span></span>
+<span id="annotated-cell-2-10"><a href="#annotated-cell-2-10" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="1">Un point d’arrêt <strong>ici</strong> montrerait <code translate="no">domains: undefined</code> : la ligne n’est pas encore exécutée. Un F10, et <code translate="no">domains</code> a sa valeur.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="2">Le point d’arrêt du pas à pas : au premier arrêt, <em>Scope</em> montre <code translate="no">museum</code> (le musée de Dinan), <code translate="no">domains</code> (ses quatre domaines) et <code translate="no">domain</code> (<code translate="no">'Beaux-arts'</code>).</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="3">F10 depuis la ligne du <code translate="no">if</code> : si cette ligne est <strong>sautée</strong>, c’est que le <code translate="no">if</code> a dit non. Pour le musée de Dinan, elle est sautée : c’est le bug.</span>
+</dd>
+</dl>
+</section>
+<section id="le-débogueur-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="le-débogueur-attention-et-vérification">Le débogueur — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le point d’arrêt arrête le programme <strong>avant</strong> sa ligne : une variable créée sur cette ligne vaut encore <code translate="no">undefined</code>. Ce n’est pas le bug : appuyez une fois sur F10, puis relisez.</p>
+</div>
+</div>
+<p>Avant/après, pour reconnaître l’erreur :</p>
+<div class="code-rendu">
+<pre class="text" translate="no"><code>Arrêt sur : const domains = museum...split(';');
+Scope     : domains: undefined</code></pre>
+<pre class="text" translate="no"><code>Après F10 : la ligne est exécutée
+Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
+</div>
+<p>Le programme ne s’arrête jamais ? La ligne n’est peut-être jamais exécutée (dans un <code translate="no">if</code> toujours faux) : posez le point d’arrêt une ligne plus haut. La page tourne au chargement, avant que vous ayez posé le point d’arrêt ? Rechargez la page (<kbd title="mac: Cmd+R, windows: F5" aria-hidden="true" data-mac="Cmd+R" data-windows="F5"></kbd><span class="visually-hidden"></span>), les outils ouverts.</p>
+</section>
+<section id="le-débogueur-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="le-débogueur-vérification">Le débogueur — vérification</h3>
+<ul>
+<li><strong>Vérifiez</strong> : arrêt sur la ligne du <code translate="no">if</code>.</li>
+<li>F10 saute <code translate="no">count = count + 1</code>. Pourquoi ?</li>
+<li>Quelle touche, pour aller au musée suivant ?</li>
+</ul>
+</section>
+<section id="pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" class="level3">
+<h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min">Pas à pas ensemble — Trouver le musée qui manque (35 min)</h3>
+<ul>
+<li>Le formateur pilote, vous faites en même temps, une étape à la fois.</li>
+<li>Dossier : <code translate="no">pas-a-pas-debogueur</code> : <code translate="no">logic.js</code> et <code translate="no">REPONSE.md</code>.</li>
+<li>La page compte les musées de beaux-arts : 10 ; il y en a 14.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/debogueur/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Pas à pas, tous ensemble.</strong> Ouvrez le dossier <code translate="no">pas-a-pas-debogueur</code>. La page compte les musées qui ont le domaine « Beaux-arts » : elle affiche 10. Il y en a 14 : le musée de Dinan, par exemple, en a un, et il n’est pas compté. Vous allez trouver pourquoi avec le débogueur, noter ce que vous voyez dans <code translate="no">REPONSE.md</code>, puis corriger. Dans le terminal : <code translate="no">cd pas-a-pas-debogueur</code>. En JavaScript, un commentaire s’écrit <code translate="no">//</code> ; dans le terminal, <code translate="no">#</code>.</p>
+<p><strong>Avant de commencer.</strong> Ouvrez <code translate="no">index.html</code> avec Live Preview, puis dans le navigateur (Chrome, Edge ou Firefox), F12. Cliquez sur « Compter ». <strong>Vous devez voir</strong> : « 10 musées de beaux-arts sur 34 », et aucune erreur rouge dans la console. Rien ne plante : le programme se trompe, sans le dire.</p>
+<p><strong>Étape 1 — Poser un point d’arrêt et lire les variables.</strong> Aucun code à taper.</p>
+<ol type="1">
+<li>Dans les outils du navigateur, ouvrez l’onglet <em>Sources</em> (Chrome, Edge) ou <em>Débogueur</em> (Firefox).</li>
+<li>Dans l’arborescence de gauche, ouvrez <code translate="no">pas-a-pas-debogueur</code>, puis <code translate="no">logic.js</code>.</li>
+<li>Cliquez sur le numéro <strong>10</strong>, la ligne <code translate="no">if (domains.includes(domain)) {</code> : une étiquette bleue apparaît.</li>
+<li>Cliquez sur « Compter », dans la page.</li>
+</ol>
+<p><em>Avant d’exécuter</em> : au premier arrêt, quel musée la boucle est-elle en train de lire ?</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : la page grisée, le bandeau « En pause », la ligne 10 surlignée, et, dans le panneau <em>Scope</em>, <code translate="no">museum</code> (dépliez-le : <code translate="no">Nom_officiel: 'musée de Dinan'</code>), <code translate="no">domains</code> (dépliez-le : quatre éléments) et <code translate="no">domain: 'Beaux-arts'</code>.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/debogueur/etape-1/</code> dans <code translate="no">pas-a-pas-debogueur</code> (ce sont les fichiers de départ), rechargez, puis repartez avec le groupe.</p>
+</div>
+<p><strong>Étape 2 — Avancer d’une ligne, et noter.</strong></p>
+<ol type="1">
+<li>Appuyez une fois sur F10 (<em>Pas à pas</em>).</li>
+<li>Regardez quelle ligne est surlignée maintenant.</li>
+<li>Ouvrez <code translate="no">REPONSE.md</code> dans VS Code et remplacez chaque <code translate="no">?</code> : la ligne du point d’arrêt, le musée, la valeur de <code translate="no">domains</code>, la valeur de <code translate="no">domain</code>.</li>
+</ol>
+<p><em>Avant d’exécuter</em> : le musée de Dinan a le domaine « Beaux-Arts ». Après F10, la ligne <code translate="no">count = count + 1</code> sera-t-elle surlignée ?</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : non : la ligne surlignée est de nouveau celle de la boucle ; <code translate="no">count = count + 1</code> a été <strong>sautée</strong>, <code translate="no">count</code> vaut toujours 0. Dans <code translate="no">domains</code>, le texte est <code translate="no">'Beaux-Arts'</code>, avec un A majuscule ; le domaine cherché est <code translate="no">'Beaux-arts'</code>, avec un a minuscule. Pour JavaScript, ce sont deux textes différents. Le bug est trouvé, sans avoir rien changé au code.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/debogueur/etape-2/REPONSE.md</code>.</p>
+</div>
+<p><strong>Étape 3 — Corriger : comparer en minuscules.</strong> Enlevez le point d’arrêt (un clic sur l’étiquette bleue), puis F8 pour finir. Dans VS Code, ouvrez <code translate="no">logic.js</code>. Sous la ligne <code translate="no">let count = 0;</code>, ajoutez les deux premières lignes ; puis remplacez la ligne <code translate="no">const domains = …</code> et la ligne du <code translate="no">if</code> par les lignes suivantes.</p>
+<p><em>Avant d’exécuter</em> : combien de musées la page va-t-elle compter ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-debogueur/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s12-exercices/pas-a-pas-debogueur/logic.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le domaine cherché, en minuscules</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> wanted <span class="op">=</span> domain<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-debogueur/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s12-exercices/pas-a-pas-debogueur/logic.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le texte des domaines, en minuscules aussi</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> text <span class="op">=</span> museum<span class="op">.</span><span class="at">Domaine_thematique</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Coupé à chaque point-virgule</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> domains <span class="op">=</span> text<span class="op">.</span><span class="fu">split</span>(<span class="st">';'</span>)<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Les deux en minuscules : la casse ne compte plus</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (domains<span class="op">.</span><span class="fu">includes</span>(wanted)) {</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez, rechargez la page, puis cliquez sur « Compter ».</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « 14 musées de beaux-arts sur 34 ». Corrigez toujours dans <strong>VS Code</strong> : une modification faite dans l’onglet <em>Sources</em> est perdue au rechargement.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/debogueur/etape-3/logic.js</code>.</p>
+</div>
+<p><strong>Étape 4 — <code translate="no">debugger;</code>, le point d’arrêt écrit dans le code.</strong> Dans <code translate="no">logic.js</code>, juste sous la ligne <code translate="no">for (const museum of museums) {</code>, ajoutez ces deux lignes. Enregistrez, rechargez la page (outils ouverts), puis cliquez sur « Compter ».</p>
+<p><em>Avant d’exécuter</em> : vous n’avez posé aucun point d’arrêt. Le programme va-t-il s’arrêter ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/pas-a-pas-debogueur/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s12-exercices/pas-a-pas-debogueur/logic.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// debugger : le programme s'arrête ici, F12 ouvert</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">debugger</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : oui : la page se met en pause sur la ligne <code translate="no">debugger;</code>, comme sur un point d’arrêt. ESLint souligne la ligne en rouge (<code translate="no">no-debugger</code>) : c’est un rappel. <strong>Effacez ces deux lignes</strong>, enregistrez : on ne laisse jamais un <code translate="no">debugger;</code> dans un commit (<a href="../../ressources/fiche-erreurs.html#eslint-debugger">fiche « Lire un message d’erreur »</a>).</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> <code translate="no">rattrapage/debogueur/etape-4/logic.js</code> contient la ligne <code translate="no">debugger;</code> : copiez-le, essayez, puis reprenez <code translate="no">etape-3/logic.js</code>, qui ne l’a pas.</p>
+</div>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape avant les autres. Posez un point d’arrêt sur la ligne <code translate="no">count = count + 1;</code>, cliquez sur « Compter », puis appuyez sur F8 en comptant les arrêts, jusqu’à ce que la page affiche le résultat. Ajoutez à la fin de <code translate="no">REPONSE.md</code> la ligne <code translate="no">Nombre d'arrêts :</code> suivie de votre nombre. <strong>Réussi si</strong> : vous comptez 14 arrêts, autant que le résultat affiché.</p>
+</section>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<p>Revenez dans le dossier de la semaine : <code translate="no">cd ~/dwwm/dwwm-tp/s12-exercices</code>. Puis : <code translate="no">git status</code>, <code translate="no">git add pas-a-pas-debogueur</code>, <code translate="no">git commit -m "Corrige le compte des beaux-arts avec le debogueur"</code>, <code translate="no">git push</code>. <strong>Réussi si</strong> : après le push, <code translate="no">git status</code> affiche <code translate="no">rien à valider, la copie de travail est propre</code>.</p>
+</section>
+</section>
+</section>
+<section id="exercices-trouver-un-bug-avec-le-débogueur" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-trouver-un-bug-avec-le-débogueur">Exercices — trouver un bug avec le débogueur</h2>
+<p>Chaque exercice est un dossier, avec sa petite page et son <code translate="no">logic.js</code>, qui contient <strong>un bug</strong> (deux au palier 2, trois au palier 3). La méthode est toujours la même :</p>
+<ol type="1">
+<li>Ouvrez la page avec Live Preview, puis dans le navigateur, F12 : notez ce qui est faux.</li>
+<li>Dans <em>Sources</em>, posez un point d’arrêt dans la boucle ; rechargez ou cliquez ; lisez les variables.</li>
+<li>Dans <code translate="no">REPONSE.md</code>, remplacez les <code translate="no">?</code> : <code translate="no">Ligne :</code> le numéro de la ligne du point d’arrêt, <code translate="no">Valeur lue :</code> la valeur qui montre l’erreur.</li>
+<li>Corrigez dans VS Code, enlevez le point d’arrêt, puis <code translate="no">npx vitest run nom.test.js</code>, depuis <code translate="no">s12-exercices</code>.</li>
+</ol>
+<p>Les tests vérifient la logique corrigée, et que <code translate="no">REPONSE.md</code> est rempli. Le formateur lit votre <code translate="no">REPONSE.md</code> : c’est la preuve que vous avez trouvé le bug avec le débogueur, et non au hasard.</p>
+<section id="palier-1-compter-les-écomusées-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-compter-les-écomusées-15-min">Palier 1 — Compter les écomusées (15 min)</h3>
+<ol type="1">
+<li>La page affiche « 0 écomusées » ; il y en a 7.</li>
+<li>Suivez les étapes données : point d’arrêt, lecture, <code translate="no">REPONSE.md</code>.</li>
+<li>Tapez la correction donnée, avec son commentaire.</li>
+<li><strong>Réussi si</strong> : les tests au vert, « 7 écomusées en Bretagne ».</li>
+</ol>
+<p><strong>Palier 1 : guidé, tout est donné.</strong> Durée : 15 min. La page (<code translate="no">index.html</code>, <code translate="no">style.css</code>, <code translate="no">app.js</code>) est fournie : vous n’y touchez pas. <code translate="no">logic.js</code> compte les musées dont le nom commence par « écomusée ».</p>
+<ol type="1">
+<li><p>Ouvrez <code translate="no">d1-compter-les-ecomusees/index.html</code> avec Live Preview, puis dans le navigateur, F12. <strong>Vous devez voir</strong> : « 0 écomusées en Bretagne ».</p></li>
+<li><p>Onglet <em>Sources</em>, <code translate="no">d1-compter-les-ecomusees/logic.js</code> : posez un point d’arrêt sur la ligne <strong>10</strong>, celle du <code translate="no">if</code>.</p></li>
+<li><p>Rechargez la page (<kbd title="mac: Cmd+R, windows: F5" aria-hidden="true" data-mac="Cmd+R" data-windows="F5"></kbd><span class="visually-hidden"></span>) : le calcul se fait au chargement, la page s’arrête.</p></li>
+<li><p>Appuyez trois fois sur F8 : au quatrième arrêt, survolez <code translate="no">museum.Nom_officiel</code> dans le code, ou dépliez <code translate="no">museum</code> dans <em>Scope</em>. <strong>Vous devez voir</strong> : <code translate="no">'écomusée de la Bintinais'</code>, qui commence par un <strong>é minuscule</strong> ; le code cherche <code translate="no">'Écomusée'</code>, avec un É majuscule.</p></li>
+<li><p>Dans <code translate="no">REPONSE.md</code>, remplacez les <code translate="no">?</code> : <code translate="no">Ligne : 10</code>, et <code translate="no">Valeur lue :</code> suivi de ce que vous avez vu.</p></li>
+<li><p>Enlevez le point d’arrêt, F8. Dans VS Code, remplacez la ligne du <code translate="no">if</code> par ces deux lignes :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/d1-compter-les-ecomusees/logic.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s12-exercices/d1-compter-les-ecomusees/logic.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Dans les données, le nom commence par une minuscule</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (museum<span class="op">.</span><span class="at">Nom_officiel</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">'écomusée'</span>)) {</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Depuis <code translate="no">s12-exercices</code>, lancez <code translate="no">npx vitest run d1-compter-les-ecomusees.test.js</code>, puis rechargez la page.</p></li>
+<li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : pourquoi le programme n’affichait-il aucune erreur ? Pourquoi le point d’arrêt sur la ligne <code translate="no">count = count + 1</code> ne se serait-il jamais arrêté ?</p></li>
+<li><p>Rituel : un commit (<code translate="no">git add d1-compter-les-ecomusees</code>, <code translate="no">git commit -m "Corrige le compte des ecomusees"</code>).</p></li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run d1-compter-les-ecomusees.test.js</code> affiche <code translate="no">Tests  3 passed</code>, la page affiche « 7 écomusées en Bretagne », et vous savez répondre aux deux questions de l’étape 8.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/d1-compter-les-ecomusees-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 375 px, une fois corrigé"><img src="img/resultats/d1-compter-les-ecomusees-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 375 pixels, une fois le bug corrigé : le titre « Combien d'écomusées en Bretagne ? », puis « 7 écomusées en Bretagne » en gras." width="375"></a></p>
+<figcaption>À 375 px, une fois corrigé</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/d1-compter-les-ecomusees-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 1280 px"><img src="img/resultats/d1-compter-les-ecomusees-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 1280 pixels : la même page centrée, avec « 7 écomusées en Bretagne »."></a></p>
+<figcaption>À 1280 px</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html#apport-debogueur">Lundi après-midi, « Le débogueur »</a> ; le pas à pas, étapes 1 et 2.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez pourquoi <code translate="no">'É'</code> et <code translate="no">'é'</code> sont différents pour JavaScript, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith">String.prototype.startsWith()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="apport-some-every" class="level3">
+<h3 class="anchored" data-anchor-id="apport-some-every">Vrai ou faux sur tout un tableau : <code translate="no">some</code> et <code translate="no">every</code> (5 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : répondre par oui ou non sur tout un tableau.</li>
+<li><code translate="no">some</code> : <code translate="no">true</code> si <strong>au moins un</strong> élément passe le test.</li>
+<li><code translate="no">every</code> : <code translate="no">true</code> si <strong>chaque</strong> élément passe le test.</li>
+<li>Même forme que <code translate="no">find</code> et <code translate="no">filter</code> (semaine 7) : un callback.</li>
+</ul>
+<p><strong>Pourquoi.</strong> « Y a-t-il au moins un musée gratuit ? », « Tous les champs du formulaire sont-ils remplis ? » : des questions dont la réponse est oui ou non, sur tout un tableau. Avec une boucle, il faut une variable, un <code translate="no">for</code> et un <code translate="no">if</code>. Deux méthodes le font en une ligne.</p>
+<p><strong>Définition.</strong> <a href="../../ressources/lexique.html#t-some"><code translate="no">some</code></a> renvoie <code translate="no">true</code> si <strong>au moins un</strong> élément du tableau passe le test du callback <span class="citation" data-cites="mdn-some">(<a href="#ref-mdn-some" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-b</a>)</span> ; <a href="../../ressources/lexique.html#t-every"><code translate="no">every</code></a> renvoie <code translate="no">true</code> si <strong>chaque</strong> élément le passe <span class="citation" data-cites="mdn-every">(<a href="#ref-mdn-every" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-a</a>)</span>. Le callback a la même forme qu’avec <code translate="no">find</code> et <code translate="no">filter</code> (<a href="../../semaines/s07-js-avance/mardi-matin.html">semaine 7</a>) : il reçoit un élément et renvoie vrai ou faux.</p>
+</section>
+<section id="some-et-every-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="some-et-every-en-image"><code translate="no">some</code> et <code translate="no">every</code>, en image</h3>
+<div class="schema-diapo" style="--h: 500px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-some-every.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Quatre musées, le troisième sans adresse : some répond true, every répond false."><img src="img/s12-some-every.svg" class="img-fluid figure-img" alt="Quatre musées et le test « a une adresse ? » : oui, oui, non, oui. some demande : au moins un oui ? true. every demande : que des oui ? false, à cause du musée 3."></a></p>
+<figcaption>Quatre musées, le troisième sans adresse : some répond true, every répond false.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : quatre musées passent le test « a une adresse ? » : oui, oui, non, oui. <code translate="no">some</code> demande s’il y a au moins un « oui » : <code translate="no">true</code>. <code translate="no">every</code> demande s’il n’y a que des « oui » : <code translate="no">false</code>, à cause du troisième musée.</p>
+</section>
+<section id="some-et-every-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="some-et-every-lexemple-minimal"><code translate="no">some</code> et <code translate="no">every</code>, l’exemple minimal</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> prices <span class="op">=</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">// some : au moins un prix vaut 0 ? true</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(prices<span class="op">.</span><span class="fu">some</span>((price) <span class="kw">=&gt;</span> price <span class="op">===</span> <span class="dv">0</span>))<span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">// every : tous les prix sont plus grands que 0 ? false</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(prices<span class="op">.</span><span class="fu">every</span>((price) <span class="kw">=&gt;</span> price <span class="op">&gt;</span> <span class="dv">0</span>))<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code translate="no">every</code> répond toujours <code translate="no">false</code> (ou <code translate="no">some</code> toujours <code translate="no">false</code>), alors que les données sont bonnes : le callback a des accolades, mais pas de <code translate="no">return</code>. Il renvoie <code translate="no">undefined</code>, compté comme faux. Écrivez <code translate="no">(price) =&gt; price &gt;= 0</code>, sans accolades, ou ajoutez <code translate="no">return</code> : la même erreur qu’avec <code translate="no">filter</code> en semaine 7.</p>
+</div>
+</div>
+<p><strong>Vérifiez</strong> : que renvoient <code translate="no">[2, 4, 7].some((n) =&gt; n &gt; 5)</code> et <code translate="no">[2, 4, 7].every((n) =&gt; n &gt; 5)</code> ? Vous vous servez d’<code translate="no">every</code> tout de suite, dans l’entraînement <code translate="no">d1c</code>.</p>
+</section>
+<section id="palier-1-entraînement" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement">Palier 1 : entraînement</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
+<li><code translate="no">d1b</code> (le point d’arrêt indiqué), puis <code translate="no">d1c</code> (consigne seule).</li>
+<li>Exercices complets : un peu de HTML, de CSS et de JavaScript.</li>
+<li><strong>Réussi si</strong> : leurs tests au vert, le bon résultat affiché.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction : 2 × 10 min. Même méthode que <code translate="no">d1-compter-les-ecomusees</code>. L’aide diminue : <code translate="no">d1b</code> dit où poser le point d’arrêt et quoi lire, <code translate="no">d1c</code> donne la consigne seule.</p>
+<p>Ce sont des exercices <strong>complets</strong> : une fois le bug corrigé, vous ajoutez un élément à la page. La consigne est en commentaire en haut de <code translate="no">logic.js</code>, puis <code translate="no">TODO</code> marque les endroits à compléter dans <code translate="no">index.html</code>, <code translate="no">style.css</code> et <code translate="no">app.js</code>.</p>
+<ol type="1">
+<li><p><strong><code translate="no">d1b-musees-d-une-ville</code></strong> : la page n’affiche aucun musée à Dinan ; il y en a un.</p>
+<ul>
+<li>Le bug : posez un point d’arrêt sur la ligne <strong>11</strong> (le <code translate="no">if</code>), rechargez, et lisez la valeur de <code translate="no">i</code> au premier arrêt. Notez-la dans <code translate="no">REPONSE.md</code>, puis corrigez la ligne de la boucle.</li>
+<li>La page : ajoutez le bouton « Voir Rennes » (<code translate="no">id="rennes"</code>) dans <code translate="no">index.html</code>, un peu d’espace au-dessus dans <code translate="no">style.css</code>, et, dans <code translate="no">app.js</code>, au clic : le titre « Les musées de Rennes » et la liste de Rennes.</li>
+</ul>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run d1b-musees-d-une-ville.test.js</code> affiche <code translate="no">Tests  2 passed</code>, la page affiche « musée de Dinan », puis, après un clic sur « Voir Rennes », les trois musées de Rennes.</p></li>
+<li><p><strong><code translate="no">d1c-le-plus-long-nom</code></strong> (la consigne seule) : la page devrait afficher le nom de musée le plus long ; elle affiche un nombre. Trouvez le bug avec le débogueur, notez-le dans <code translate="no">REPONSE.md</code>, corrigez. Puis, dans <code translate="no">logic.js</code>, écrivez et exportez <code translate="no">allHaveAnAddress(museums)</code>, avec <code translate="no">every</code> : <code translate="no">true</code> si chaque musée a une adresse (champ <code translate="no">Adresse</code> ni <code translate="no">null</code> ni vide), sinon <code translate="no">false</code>. Enfin, ajoutez le paragraphe <code translate="no">id="adresses"</code>, de classe <code translate="no">controle</code> (petit, gris), qui affiche « Tous les musées ont une adresse : oui » ou « … : non ».</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run d1c-le-plus-long-nom.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et la page affiche « musée d’histoire de la ville et d’ethnographie du pays malouin », puis « Tous les musées ont une adresse : non » (deux musées sur 34 n’en ont pas).</p></li>
+<li><p>Rituel : un commit par exercice réussi (<code translate="no">git add d1b-musees-d-une-ville</code>, <code translate="no">git commit -m "Corrige la boucle de d1b"</code>).</p></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/d1b-musees-d-une-ville-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="d1b-musees-d-une-ville, à 375 px, après un clic sur « Voir Rennes »"><img src="img/resultats/d1b-musees-d-une-ville-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1b à 375 pixels, après un clic sur « Voir Rennes » : le titre « Les musées de Rennes », trois lignes : écomusée de la Bintinais, musée des beaux-arts, musée de Bretagne, puis le bouton « Voir Rennes »." width="375"></a></p>
+<figcaption>d1b-musees-d-une-ville, à 375 px, après un clic sur « Voir Rennes »</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/d1c-le-plus-long-nom-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="d1c-le-plus-long-nom, à 375 px"><img src="img/resultats/d1c-le-plus-long-nom-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1c à 375 pixels : le titre « Le musée au plus long nom », le nom « musée d'histoire de la ville et d'ethnographie du pays malouin » en gras, puis « Tous les musées ont une adresse : non » en petit et en gris." width="375"></a></p>
+<figcaption>d1c-le-plus-long-nom, à 375 px</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html#apport-debogueur">Lundi après-midi, « Le débogueur »</a> ; l’encadré « Attention » (l’arrêt a lieu <strong>avant</strong> la ligne).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : décrivez la valeur que vous lisez dans <em>Scope</em> et demandez ce qu’elle veut dire, pas la correction.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/for">for</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/every">Array.prototype.every()</a> (pour <code translate="no">d1c</code>, avec l’apport <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html#apport-some-every">« <code translate="no">some</code> et <code translate="no">every</code> »</a>).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-la-moyenne-des-domaines" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-la-moyenne-des-domaines">Palier 2 — La moyenne des domaines</h3>
+<ol type="1">
+<li><code translate="no">d2-la-moyenne-des-domaines</code> : <code translate="no">NaN</code>, <strong>deux</strong> bugs.</li>
+<li>Un point d’arrêt dans la boucle ; notez les deux dans <code translate="no">REPONSE.md</code>.</li>
+<li>Corrigez, puis ajoutez le cas du tableau vide (0).</li>
+<li><strong>Réussi si</strong> : les quatre tests au vert, « 3.7 domaines par musée ».</li>
+</ol>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée indicative : 25 min ; ce qui n’est pas fini se termine mercredi, dans le parcours d’autonomie. <code translate="no">averageDomains(museums)</code> renvoie le nombre moyen de domaines par musée, arrondi au dixième : <code translate="no">'Archéologie;Histoire'</code> compte pour 2 domaines. La page affiche <code translate="no">NaN</code>.</p>
+<ol type="1">
+<li>Ouvrez la page dans le navigateur, F12, et posez un point d’arrêt dans la boucle de <code translate="no">d2-la-moyenne-des-domaines/logic.js</code>.</li>
+<li>Rechargez, lisez les variables au premier arrêt, avancez avec F10 : trouvez les <strong>deux</strong> bugs.</li>
+<li>Dans <code translate="no">REPONSE.md</code>, remplissez les deux blocs (<code translate="no">## Bug 1</code>, <code translate="no">## Bug 2</code>).</li>
+<li>Corrigez les deux bugs dans VS Code.</li>
+<li>Ajoutez le cas d’un tableau vide : <code translate="no">averageDomains([])</code> renvoie 0 (sans ce cas, la division par 0 donne <code translate="no">NaN</code>).</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run d2-la-moyenne-des-domaines.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et la page affiche « 3.7 domaines par musée, en moyenne ».</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, une fois corrigé"><img src="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d2-la-moyenne-des-domaines à 375 pixels : le titre « Combien de domaines par musée ? », puis « 3.7 domaines par musée, en moyenne » en gras." width="375"></a></p>
+<figcaption>À 375 px, une fois corrigé</figcaption>
+</figure>
+</div>
+<p><strong>Trois indices pour <code translate="no">d2-la-moyenne-des-domaines</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Posez le point d’arrêt sur la ligne <code translate="no">total = total + domains.length;</code>. Au premier arrêt, regardez <strong>deux</strong> valeurs dans <em>Scope</em> : <code translate="no">total</code> (que vaut-il, avant toute addition ?) et <code translate="no">domains</code> (combien d’éléments, pour le musée de Dinan, qui a quatre domaines ?).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// averageDomains(museums)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">//   si le tableau est vide : renvoyer 0</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">//   total commence à un nombre (pas à undefined)</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">//   pour chaque musée :</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">//     couper le texte des domaines au bon séparateur (regardez les données)</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">//     ajouter le nombre de domaines au total</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">//   renvoyer la moyenne, arrondie au dixième (ligne déjà écrite)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">averageDomains</span>(museums) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (museums<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> total <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> museum <span class="kw">of</span> museums) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Il manque une ligne : celle qui coupe les domaines.</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> domains<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>((total <span class="op">/</span> museums<span class="op">.</span><span class="at">length</span>) <span class="op">*</span> <span class="dv">10</span>) <span class="op">/</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html#apport-debogueur">Lundi après-midi, « Le débogueur »</a> ; le pas à pas, étapes 1 et 2.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez pourquoi <code translate="no">undefined + 4</code> donne <code translate="no">NaN</code>, pas la correction.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/split">String.prototype.split()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-le-classement-des-départements" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-le-classement-des-départements">Palier 3 — Le classement des départements</h3>
+<ul>
+<li><code translate="no">d3-le-classement</code> : <strong>trois</strong> bugs, une liste numérotée fausse.</li>
+<li>À chercher dans la documentation : le point d’arrêt conditionnel.</li>
+<li>Et <code translate="no">Object.entries</code>, dans le code fourni : que renvoie-t-il ?</li>
+<li><strong>Réussi si</strong> : <code translate="no">d3-le-classement.defi.test.js</code> au vert.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée indicative : 30 min ; ce qui n’est pas fini se termine mercredi dans le parcours d’autonomie.</p>
+<p>La page devrait classer les quatre départements, du plus riche en musées au moins riche : « 1. Finistère : 13 musées », puis Morbihan, Ille-et-Vilaine et Côtes-d’Armor. Elle affiche des <code translate="no">NaN</code>, dans le mauvais ordre, numérotés à partir de 0. <code translate="no">logic.js</code> contient <strong>trois</strong> bugs, dans deux fonctions. Trouvez-les avec le débogueur, notez-les dans <code translate="no">REPONSE.md</code> (trois blocs), puis corrigez. Pour le premier, la boucle passe 34 fois : cherchez dans la documentation de Chrome comment poser un <strong>point d’arrêt conditionnel</strong>, qui ne s’arrête que pour un département choisi <span class="citation" data-cites="chrome-devtools-breakpoints">(<a href="#ref-chrome-devtools-breakpoints" role="doc-biblioref">Google, s.&nbsp;d.-b</a>)</span>. Le code fourni utilise aussi <code translate="no">Object.entries</code>, jamais vu en cours : lisez sa page MDN pour savoir ce que contient <code translate="no">ranking</code> avant de poser vos points d’arrêt <span class="citation" data-cites="mdn-object-entries">(<a href="#ref-mdn-object-entries" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-d</a>)</span>. Avant le commit, aucune ligne <code translate="no">debugger;</code> ne doit rester : un test le vérifie.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run d3-le-classement.defi.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et la page affiche les quatre lignes, de « 1. Finistère : 13 musées » à « 4. Côtes-d’Armor : 3 musées ».</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html#apport-debogueur">Lundi après-midi, « Le débogueur »</a>.</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez à quoi sert un point d’arrêt conditionnel, pas la correction.</li>
+<li><strong>Documentation</strong> : <a href="https://developer.chrome.com/docs/devtools/javascript/breakpoints">Pause your code with breakpoints</a>, Chrome DevTools, en anglais (la partie <em>Conditional line-of-code breakpoints</em>) ; MDN : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted">Array.prototype.toSorted()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/entries">Object.entries()</a>.</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel, depuis <code translate="no">s12-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m "…"</code>, puis <code translate="no">git push</code> (le push de fin de demi-journée). Vérifiez avant : aucune ligne <code translate="no">debugger;</code> dans vos fichiers.</p>
+</section>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Un point d’arrêt</strong> (un clic sur le numéro de la ligne, onglet <em>Sources</em>) arrête le programme <strong>avant</strong> cette ligne ; le panneau <em>Scope</em> montre alors la valeur de chaque variable.</li>
+<li><strong>F10</strong> exécute une seule ligne (une ligne sautée montre ce que le <code translate="no">if</code> a décidé) ; <strong>F8</strong> reprend jusqu’au prochain arrêt.</li>
+<li><strong>On corrige dans VS Code</strong>, puis on enlève les points d’arrêt et tout <code translate="no">debugger;</code> avant le commit.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-ressource" title="Ressource">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ressource
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong><a href="https://developer.chrome.com/docs/devtools/javascript/breakpoints">Pause your code with breakpoints</a></strong> — Chrome DevTools, en anglais <span class="citation" data-cites="chrome-devtools-breakpoints">(<a href="#ref-chrome-devtools-breakpoints" role="doc-biblioref">Google, s.&nbsp;d.-b</a>)</span></p>
+<ul>
+<li><strong>Pourquoi</strong> : retrouver dans la documentation officielle ce que vous venez de faire, et voir les autres sortes de points d’arrêt.</li>
+<li><strong>Quoi</strong> : la première partie, la liste des types de points d’arrêt (<em>Overview of when to use each breakpoint type</em>), puis la partie <em>Line-of-code breakpoints</em>.</li>
+<li><strong>Durée</strong> : 10 min · <strong>Langue</strong> : anglais · <strong>Niveau</strong> : débutant.</li>
+<li><strong>Mission</strong> : dans la liste des types, trouvez celui que vous avez utilisé cet après-midi, et celui qui sert au palier 3. Écrivez leurs deux noms anglais à la fin de <code translate="no">pas-a-pas-debogueur/REPONSE.md</code>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>Le débogueur sur votre projet n° 1 : suivre une fonction de <code translate="no">logic.js</code>.</li>
+<li>Les paliers 2 et 3 non terminés.</li>
+<li>Le <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
+</ul>
+<p><strong>Le débogueur sur le projet n° 1</strong> (dépôt <code translate="no">explorateur-musees</code>). Ouvrez votre site avec Live Preview, puis dans le navigateur, F12, <em>Sources</em>. Posez un point d’arrêt dans la fonction de <code translate="no">logic.js</code> qui filtre les musées (ou celle qui affiche la liste), puis déclenchez-la dans la page (une recherche, un clic). <strong>Réussi si</strong> : vous savez dire, à voix haute ou par écrit, la valeur des paramètres de cette fonction au moment de l’arrêt. Aucun commit : on n’a rien modifié.</p>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Que montre le débogueur, que <code translate="no">console.log</code> ne montre pas ?</li>
+<li>Le programme ne s’arrête pas sur votre ligne : pourquoi ?</li>
+</ul>
+<p><strong>Ticket de sortie (2 min).</strong> Sur une feuille : 1. arrêté sur la ligne <code translate="no">const total = a + b;</code>, <em>Scope</em> affiche <code translate="no">total: undefined</code> : est-ce un bug ? Que faites-vous ? ; 2. cochez : « je sais le faire seul », « avec de l’aide » ou « pas encore ».</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chrome-devtools-debug" class="csl-entry" role="listitem">
+Google. s.&nbsp;d.-a. <span>«&nbsp;Debug JavaScript - Chrome DevTools&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.chrome.com/docs/devtools/javascript">https://developer.chrome.com/docs/devtools/javascript</a>.
+</div>
+<div id="ref-chrome-devtools-breakpoints" class="csl-entry" role="listitem">
+Google. s.&nbsp;d.-b. <span>«&nbsp;Pause your code with breakpoints - Chrome DevTools&nbsp;»</span>. Consulté le 6 décembre 2026. <a href="https://developer.chrome.com/docs/devtools/javascript/breakpoints">https://developer.chrome.com/docs/devtools/javascript/breakpoints</a>.
+</div>
+<div id="ref-mdn-every" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;Array : méthode every() - JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/every">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/every</a>.
+</div>
+<div id="ref-mdn-some" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-b. <span>«&nbsp;Array : méthode some() - JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/some">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/some</a>.
+</div>
+<div id="ref-mdn-debugger" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-c. <span>«&nbsp;debugger&nbsp;»</span>. Consulté le 6 décembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger</a>.
+</div>
+<div id="ref-mdn-object-entries" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-d. <span>«&nbsp;Object : méthode statique entries()&nbsp;»</span>. Consulté le 4 octobre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/entries">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/entries</a>.
+</div>
+<div id="ref-datagouv-museofile" class="csl-entry" role="listitem">
+Ministère de la Culture. s.&nbsp;d. <span>«&nbsp;Répertoire des Musées de France : base Muséofile&nbsp;»</span>. Consulté le 12 novembre 2026. <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile">https://www.data.gouv.fr/datasets/musees-de-france-base-museofile</a>.
+</div>
+<div id="ref-firefox-debugger" class="csl-entry" role="listitem">
+Mozilla. s.&nbsp;d. <span>«&nbsp;The Firefox JavaScript Debugger&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://firefox-source-docs.mozilla.org/devtools-user/debugger/">https://firefox-source-docs.mozilla.org/devtools-user/debugger/</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="pagination-link" aria-label="Lundi 04/01, matin — Les modules ES : export, import et JSDoc">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="pagination-link" aria-label="Mardi 05/01, matin — Vitest : écrire ses tests">
+        <span class="nav-page-text">Mardi 05/01, matin — Vitest : écrire ses tests</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

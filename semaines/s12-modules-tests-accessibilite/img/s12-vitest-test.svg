@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" role="img" aria-labelledby="s12-vitest-test-t s12-vitest-test-d">
+  <title id="s12-vitest-test-t">Un test Vitest : obtenu et attendu</title>
+  <desc id="s12-vitest-test-d">À gauche en haut, le fichier musees.spec.js, écrit par le stagiaire : un test it, qui contient expect(museumLabel(m)).toBe('musée de Dinan - Dinan'). En dessous, logic.js, la fonction testée. Étape 1 : Vitest appelle la fonction. Étape 2 : Vitest compare la valeur obtenue (dans expect) et la valeur attendue (dans toBe). Si elles sont égales, le test est vert : 1 passed. Si elles sont différentes, il est rouge : 1 failed, et Vitest affiche Expected, l'attendu, et Received, l'obtenu.</desc>
+  <defs><marker id="v-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1e21"/></marker><marker id="v-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="v-ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="1200" height="550" fill="#ffffff"/>
+<rect x="30" y="30" width="660" height="210" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text x="55" y="75" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">musees.spec.js (vous l’écrivez)</text>
+<text x="55" y="125" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">it('donne le nom...', () =&gt; {</text>
+<text x="75" y="170" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">expect(museumLabel(m))</text>
+<text x="95" y="215" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">.toBe('musée de Dinan - Dinan');</text>
+<rect x="30" y="300" width="660" height="120" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="55" y="345" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#525860" text-anchor="start">logic.js (la fonction testée)</text>
+<text x="55" y="395" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">museumLabel(m) calcule le texte</text>
+<path d="M360 245 L360 292" stroke="#1c1e21" stroke-width="4" marker-end="url(#v-n)"/>
+<text x="375" y="277" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">1. Vitest appelle la fonction</text>
+<path d="M695 360 C 760 360, 760 200, 790 200" stroke="#1c1e21" stroke-width="4" fill="none" marker-end="url(#v-n)"/>
+<rect x="795" y="110" width="380" height="180" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text x="985" y="155" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">2. Vitest compare</text>
+<text x="985" y="200" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="middle">obtenu (expect)</text>
+<text x="985" y="240" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="middle">et attendu (toBe)</text>
+<path d="M900 295 L860 360" stroke="#17703a" stroke-width="4" marker-end="url(#v-ok)"/>
+<path d="M1070 295 L1110 360" stroke="#b91c1c" stroke-width="4" marker-end="url(#v-ko)"/>
+<rect x="720" y="370" width="240" height="110" rx="10" fill="#e8f5ec" stroke="#17703a" stroke-width="3"/>
+<text x="840" y="415" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">égaux : vert</text>
+<text x="840" y="455" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">✓ 1 passed</text>
+<rect x="975" y="370" width="210" height="110" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="3"/>
+<text x="1080" y="410" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">différents :</text>
+<text x="1080" y="440" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">rouge</text>
+<text x="1080" y="470" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#b91c1c" text-anchor="middle">× 1 failed</text>
+<text x="30" y="520" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="start">Rouge : Vitest affiche Expected (l’attendu) et Received (l’obtenu).</text>
+</svg>

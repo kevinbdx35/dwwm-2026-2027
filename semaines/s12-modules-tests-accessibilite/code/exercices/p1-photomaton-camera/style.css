@@ -1,0 +1,156 @@
+/* Le style de la page : déjà écrit, vous n'y touchez pas. */
+:root {
+  --couleur-texte: #1d2433;
+  --couleur-fond: #f6f4ef;
+  --couleur-accent: #0b5c7a;
+  --couleur-cadre: #23201c;
+  --couleur-erreur: #a32020;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: var(--espace-moyen);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+.titre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 var(--espace-moyen);
+}
+
+.sous-titre {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: var(--espace-moyen) 0 var(--espace-petit);
+}
+
+/* Le cadre noir du photomaton : la caméra ou l'image s'y affiche */
+.cadre {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  background: var(--couleur-cadre);
+  overflow: hidden;
+}
+
+.ecran {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vide {
+  margin: 0;
+  padding: var(--espace-moyen);
+  color: #f6f4ef;
+  text-align: center;
+}
+
+/* L'aperçu en sépia : le filtre CSS ne change que l'affichage */
+.cadre.sepia .ecran {
+  filter: sepia(1);
+}
+
+/* Le compte à rebours, en grand, au milieu du cadre */
+.compte {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 6rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-petit);
+  margin: var(--espace-moyen) 0;
+}
+
+.bouton {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--couleur-accent);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--couleur-accent);
+  cursor: pointer;
+}
+
+.bouton-second {
+  color: var(--couleur-accent);
+  background: #fff;
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bouton:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e0a100;
+  outline-offset: 2px;
+}
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-petit);
+}
+
+.message {
+  min-height: 1.5em;
+  font-weight: 600;
+  color: var(--couleur-erreur);
+}
+
+.repli {
+  padding: var(--espace-moyen);
+  border: 1px dashed #8a8579;
+  border-radius: 0.5rem;
+}
+
+.repli label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--espace-petit);
+}
+
+.aide {
+  margin: var(--espace-petit) 0 0;
+  font-size: 0.9rem;
+}
+
+.resultat canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bouton {
+    transition: background-color 150ms ease-out, transform 100ms ease-out;
+  }
+
+  .bouton:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="s12-test-de-controle-t s12-test-de-controle-d">
+  <title id="s12-test-de-controle-t">Le test de contrôle : vos tests contre la bonne fonction et trois défauts</title>
+  <desc id="s12-test-de-controle-d">En haut, vos tests, le fichier musees.spec.js. Le test de contrôle les lance quatre fois : sur la bonne fonction, logic.js, où le résultat attendu est tout vert ; puis sur trois versions fautives, bugs/logic-1.js, bugs/logic-2.js et bugs/logic-3.js, où le résultat attendu est au moins un test rouge. Un bon fichier de tests est vert sur la bonne fonction, et rouge sur chaque version fautive : il attrape le défaut.</desc>
+  <defs><marker id="c-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1e21"/></marker><marker id="c-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="c-ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="1200" height="540" fill="#ffffff"/>
+<rect x="430" y="25" width="340" height="90" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text x="600" y="62" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">vos tests</text>
+<text x="600" y="98" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">musees.spec.js</text>
+<path d="M600 120 L150 195" stroke="#1c1e21" stroke-width="3" marker-end="url(#c-n)"/>
+<rect x="20" y="200" width="260" height="105" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="150" y="240" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">la bonne</text>
+<text x="150" y="280" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">logic.js</text>
+<path d="M150 310 L150 352" stroke="#17703a" stroke-width="4" marker-end="url(#c-ok)"/>
+<rect x="20" y="360" width="260" height="70" rx="10" fill="#e8f5ec" stroke="#17703a" stroke-width="3"/>
+<text x="150" y="405" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">tout vert</text>
+<path d="M600 120 L450 195" stroke="#1c1e21" stroke-width="3" marker-end="url(#c-n)"/>
+<rect x="320" y="200" width="260" height="105" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="450" y="240" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">défaut 1</text>
+<text x="450" y="280" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">bugs/logic-1.js</text>
+<path d="M450 310 L450 352" stroke="#b91c1c" stroke-width="4" marker-end="url(#c-ko)"/>
+<rect x="320" y="360" width="260" height="70" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="3"/>
+<text x="450" y="405" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">un rouge</text>
+<path d="M600 120 L750 195" stroke="#1c1e21" stroke-width="3" marker-end="url(#c-n)"/>
+<rect x="620" y="200" width="260" height="105" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="750" y="240" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">défaut 2</text>
+<text x="750" y="280" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">bugs/logic-2.js</text>
+<path d="M750 310 L750 352" stroke="#b91c1c" stroke-width="4" marker-end="url(#c-ko)"/>
+<rect x="620" y="360" width="260" height="70" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="3"/>
+<text x="750" y="405" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">un rouge</text>
+<path d="M600 120 L1050 195" stroke="#1c1e21" stroke-width="3" marker-end="url(#c-n)"/>
+<rect x="920" y="200" width="260" height="105" rx="10" fill="#f4f4f5" stroke="#525860" stroke-width="3"/>
+<text x="1050" y="240" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">défaut 3</text>
+<text x="1050" y="280" font-size="26" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">bugs/logic-3.js</text>
+<path d="M1050 310 L1050 352" stroke="#b91c1c" stroke-width="4" marker-end="url(#c-ko)"/>
+<rect x="920" y="360" width="260" height="70" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="3"/>
+<text x="1050" y="405" font-size="28" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">un rouge</text>
+<text x="600" y="480" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Un bon fichier de tests est vert sur la bonne fonction,</text>
+<text x="600" y="515" font-size="26" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">et rouge sur chaque version fautive : il « attrape » le défaut.</text>
+</svg>

@@ -1,0 +1,32 @@
+// Tests for v1b-tests-a-trous — run them with: npx vitest run v1b-tests-a-trous.test.js
+// They run YOUR file v1b-tests-a-trous/musees.spec.js (with essais.js): first on the right logic.js, then on wrong
+// versions of it (v1b-tests-a-trous/bugs/). A good test file is green on the first one, red on each wrong one.
+import { test } from 'vitest';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { catches, runSpec } from './essais.js';
+
+// Your folder (or, for the trainer, the solution folder given in EXERCISES_DIR).
+const dir = process.env.EXERCISES_DIR || import.meta.dirname;
+const folder = path.join(dir, 'v1b-tests-a-trous');
+const spec = 'musees.spec.js';
+// The wrong versions are always taken from the exercises folder.
+const bug = (n) => path.join(import.meta.dirname, 'v1b-tests-a-trous', 'bugs', `logic-${n}.js`);
+
+test('votre fichier a au moins 3 tests, tous verts sur la bonne fonction', () => {
+  const result = runSpec({ folder, spec });
+  assert.ok(result.tests >= 3, `${result.tests} test(s) in ${spec}, at least 3 expected`);
+  assert.equal(result.passed, true, 'your tests are not all green on the right logic.js');
+});
+
+test("défaut 1 attrapé : elle renvoie les villes au lieu des noms", () => {
+  assert.equal(catches({ folder, spec, logic: bug(1) }), true, "bug 1 not caught: elle renvoie les villes au lieu des noms (or your file is not green yet on the right logic.js)");
+});
+
+test("défaut 2 attrapé : elle renvoie undefined pour un tableau vide", () => {
+  assert.equal(catches({ folder, spec, logic: bug(2) }), true, "bug 2 not caught: elle renvoie undefined pour un tableau vide (or your file is not green yet on the right logic.js)");
+});
+
+test("défaut 3 attrapé : elle vide le tableau reçu", () => {
+  assert.equal(catches({ folder, spec, logic: bug(3) }), true, "bug 3 not caught: elle vide le tableau reçu (or your file is not green yet on the right logic.js)");
+});

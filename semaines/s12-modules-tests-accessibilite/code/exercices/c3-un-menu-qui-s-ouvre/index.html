@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+  Palier 3 - Un menu qui s'ouvre, pour tous (jeudi après-midi, autonome).
+  À la souris, le menu s'ouvre et se ferme. Au clavier et au lecteur d'écran, non : voir la consigne.
+  Tests (depuis s12-exercices) : npx vitest run c3-un-menu-qui-s-ouvre.defi.test.js
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Le musée de la pêche - Musées de Bretagne</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 class="titre">Le musée de la pêche</h1>
+      <span class="bouton" id="ouvrir">Menu</span>
+      <ul class="menu" id="menu" hidden>
+        <li><a class="lien" href="#horaires">Les horaires</a></li>
+        <li><a class="lien" href="#tarifs">Les tarifs</a></li>
+        <li><a class="lien" href="#acces">Venir au musée</a></li>
+      </ul>
+      <p>Bienvenue au musée de la pêche, à Concarneau.</p>
+    </main>
+  </body>
+</html>

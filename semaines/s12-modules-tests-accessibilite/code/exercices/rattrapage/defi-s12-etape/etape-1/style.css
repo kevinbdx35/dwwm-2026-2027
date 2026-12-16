@@ -1,0 +1,58 @@
+/* Défi de la semaine 12 - Orion, trains de nuit : la feuille de style. */
+
+/* Fourni : la police des titres, rangée dans le dossier fonts */
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/BricolageGrotesque-Variable-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Fourni : la police du texte */
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/NunitoSans-Variable-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* Fourni : les couleurs, les espaces et les coins du guide de style */
+:root {
+  --couleur-cobalt: #1c2f8f;
+  --couleur-encre: #0d1640;
+  --couleur-soleil: #ffc93c;
+  --couleur-clair: #d4dcf7;
+  --couleur-discret: #4a5480;
+  --couleur-bord: #c9cfe3;
+  --couleur-gris: #eceef5;
+  --couleur-erreur: #b3261e;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --rayon-carte: 20px;
+  --rayon-champ: 12px;
+  --rayon-arche: 20rem;
+}
+
+/* Fourni : l'appui sur un bouton, qui s'enfonce un peu */
+button.cabine-bouton:active {
+  transform: scale(0.97);
+}
+
+/* Fourni : le bouton inactif (attribut disabled), en gris */
+/* button.cabine-bouton : plus fort que :hover (étape 7) */
+button.cabine-bouton:disabled {
+  color: var(--couleur-discret);
+  background: var(--couleur-gris);
+  border-color: var(--couleur-bord);
+  cursor: not-allowed;
+}
+
+/* Fourni : sans mouvement, si le visiteur l'a demandé */
+@media (prefers-reduced-motion: reduce) {
+  button.cabine-bouton:active {
+    transform: none;
+  }
+}
+
+/* Palier 1 : écrivez vos règles sous cette ligne, une étape à la fois. */

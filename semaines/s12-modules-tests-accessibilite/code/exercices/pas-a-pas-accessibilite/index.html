@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Pas à pas ensemble - L'accessibilité d'une page (jeudi matin).
+  Cette page s'affiche bien, mais un lecteur d'écran la lit mal. Le formateur montre chaque étape,
+  vous tapez en même temps, avec les commentaires. Le détail est sur la page du cours.
+-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="titre">Le musée de Dinan</div>
+      <img class="photo" src="facade.svg">
+      <p>Le musée raconte l'histoire de la ville, du Moyen Âge à nos jours.</p>
+      <img class="decor" src="vague.svg">
+      <div class="sous-titre">Venir au musée</div>
+      <p>Le musée est ouvert tous les jours, de 10 h à 18 h.</p>
+      <input id="ville" type="text" placeholder="Votre ville">
+      <div class="bouton" id="favori">Ajouter aux favoris</div>
+      <p class="message" id="message"></p>
+    </main>
+  </body>
+</html>

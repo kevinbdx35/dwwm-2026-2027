@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+  Palier 2 - Compléter : réserver pour un groupe (jeudi après-midi).
+  index.html et style.css sont fournis et justes. Vous écrivez logic.js, puis app.js : voir la consigne.
+  Tests (depuis s12-exercices) : npx vitest run c2-reserver-pour-un-groupe.test.js
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Réserver pour un groupe - Musées de Bretagne</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 class="titre">Réserver une visite pour un groupe</h1>
+      <p>Les groupes de 1 à 30 personnes sont accueillis le mardi et le jeudi.</p>
+      <form id="reservation" novalidate>
+        <div class="champ">
+          <label for="groupe">Le nom du groupe</label>
+          <input id="groupe" type="text" aria-describedby="erreur-groupe">
+          <p class="erreur" id="erreur-groupe"></p>
+        </div>
+        <div class="champ">
+          <label for="nombre">Le nombre de personnes</label>
+          <input id="nombre" type="text" inputmode="numeric" aria-describedby="erreur-nombre">
+          <p class="erreur" id="erreur-nombre"></p>
+        </div>
+        <button class="bouton" type="submit">Réserver</button>
+      </form>
+      <p class="message" id="message" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

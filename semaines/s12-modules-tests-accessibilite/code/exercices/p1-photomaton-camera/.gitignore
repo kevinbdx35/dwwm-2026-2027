@@ -1,0 +1,9 @@
+# Vos photos restent sur votre ordinateur : jamais dans le dépôt.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic
+# Sauf l'image d'exemple, fournie avec l'exercice.
+!exemple.webp

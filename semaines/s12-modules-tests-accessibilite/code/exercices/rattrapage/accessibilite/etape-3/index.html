@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- La langue de la page : le lecteur lit en français -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Le titre de l'onglet : ce que contient la page -->
+    <title>Le musée de Dinan - Musées de Bretagne</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <!-- Le titre principal : un seul h1 par page -->
+      <h1 class="titre">Le musée de Dinan</h1>
+      <!-- Une image qui informe : alt dit ce qu'elle montre -->
+      <img class="photo" src="facade.svg"
+        alt="La façade du musée de Dinan, avec sa porte bleue">
+      <p>Le musée raconte l'histoire de la ville, du Moyen Âge à nos jours.</p>
+      <!-- Image décorative : alt vide, le lecteur la saute -->
+      <img class="decor" src="vague.svg" alt="">
+      <!-- Un titre de section, de niveau 2 -->
+      <h2 class="sous-titre">Venir au musée</h2>
+      <p>Le musée est ouvert tous les jours, de 10 h à 18 h.</p>
+      <input id="ville" type="text" placeholder="Votre ville">
+      <div class="bouton" id="favori">Ajouter aux favoris</div>
+      <p class="message" id="message"></p>
+    </main>
+  </body>
+</html>
