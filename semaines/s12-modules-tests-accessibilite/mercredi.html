@@ -982,9 +982,12 @@ div.csl-indent {
   </ul></li>
   <li><a href="#apres-midi" id="toc-apres-midi" class="nav-link" data-scroll-target="#apres-midi">Après-midi — Autonomie : RGPD, mentions légales, licences et éco-conception</a>
   <ul>
-  <li><a href="#fiche" id="toc-fiche" class="nav-link" data-scroll-target="#fiche">La fiche : quatre règles pour publier un site (30 min)</a></li>
+  <li><a href="#fiche" id="toc-fiche" class="nav-link" data-scroll-target="#fiche">La fiche : quatre règles pour publier un site (25 min)</a></li>
+  <li><a href="#cas-pratiques" id="toc-cas-pratiques" class="nav-link" data-scroll-target="#cas-pratiques">Cas pratiques : a-t-on le droit ? (20 min)</a></li>
   <li><a href="#mentions-legales" id="toc-mentions-legales" class="nav-link" data-scroll-target="#mentions-legales">La page « mentions légales » du projet n° 1 (1 h 30)</a></li>
-  <li><a href="#le-point-de-14-h-05-et-le-rendu-de-16-h" id="toc-le-point-de-14-h-05-et-le-rendu-de-16-h" class="nav-link" data-scroll-target="#le-point-de-14-h-05-et-le-rendu-de-16-h">Le point de 14 h 05 et le rendu de 16 h</a></li>
+  <li><a href="#audit-page-perso" id="toc-audit-page-perso" class="nav-link" data-scroll-target="#audit-page-perso">L’audit de ma page perso (45 min)</a></li>
+  <li><a href="#le-point-de-14-h-05-et-le-rendu-de-16-h-30" id="toc-le-point-de-14-h-05-et-le-rendu-de-16-h-30" class="nav-link" data-scroll-target="#le-point-de-14-h-05-et-le-rendu-de-16-h-30">Le point de 14 h 05 et le rendu de 16 h 30</a></li>
+  <li><a href="#cas-plus-loin" id="toc-cas-plus-loin" class="nav-link" data-scroll-target="#cas-plus-loin">Pour aller plus loin : quatre situations de plus</a></li>
   </ul></li>
   <li><a href="#parcours-dautonomie-de-la-semaine" id="toc-parcours-dautonomie-de-la-semaine" class="nav-link" data-scroll-target="#parcours-dautonomie-de-la-semaine">Parcours d’autonomie de la semaine</a></li>
   <li><a href="#photomaton" id="toc-photomaton" class="nav-link" data-scroll-target="#photomaton">En plus — Le photomaton du musée</a>
@@ -1038,7 +1041,7 @@ div.csl-indent {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Matin</strong> : le <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html">soutien</a>, ou le <a href="#parcours-dautonomie-de-la-semaine">parcours</a>.<br> <strong>Après-midi</strong> : la <a href="#fiche">fiche</a>, puis les mentions légales.<br> <strong>Rendez-vous</strong> : objectif le matin, 14 h 05, 16 h.<br> <strong>À déposer</strong> : <code translate="no">objectif.md</code>, la Pull Request du projet.</p>
+<p><strong>Matin</strong> : le <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html">soutien</a>, ou le <a href="#parcours-dautonomie-de-la-semaine">parcours</a>.<br> <strong>Après-midi</strong> : la <a href="#fiche">fiche</a>, les <a href="#cas-pratiques">cas pratiques</a>, les mentions légales, l’<a href="#audit-page-perso">audit de ma page perso</a>.<br> <strong>Rendez-vous</strong> : objectif le matin, 14 h 05, 16 h 30.<br> <strong>À déposer</strong> : <code translate="no">objectif.md</code>, <code translate="no">cas-pratiques.md</code>, <code translate="no">audit-page-perso.md</code>, la Pull Request du projet.</p>
 </div>
 </div>
 </div>
@@ -1068,7 +1071,7 @@ div.csl-indent {
 <ol type="1">
 <li>Créez <code translate="no">s12-exercices/mercredi/objectif.md</code>.</li>
 <li>Le matin : trois exercices du parcours, dans l’ordre.</li>
-<li>L’après-midi : la fiche, puis la page « mentions légales ».</li>
+<li>L’après-midi : la fiche, les cas, les mentions légales, l’audit.</li>
 <li>Commit et push : « Ecrit l’objectif du mercredi ».</li>
 </ol>
 <p><strong>Le modèle</strong> à recopier dans <code translate="no">objectif.md</code> :</p>
@@ -1088,7 +1091,7 @@ div.csl-indent {
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>En cours : ...</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Ce qui me bloque : ...</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rendu de 16 h</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rendu de 16 h 30</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Fait : ...</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Lien de ma Pull Request : ...</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1099,15 +1102,16 @@ div.csl-indent {
 <section id="apres-midi" class="level2">
 <h2 class="anchored" data-anchor-id="apres-midi">Après-midi — Autonomie : RGPD, mentions légales, licences et éco-conception</h2>
 <ul>
-<li><strong>12 h 45</strong> : la fiche, à lire seul (30 min).</li>
-<li><strong>13 h 15</strong> : la page « mentions légales » du projet n° 1.</li>
+<li><strong>12 h 45</strong> : la fiche (25 min), puis les cas pratiques (20 min).</li>
+<li><strong>13 h 30</strong> : la page « mentions légales » du projet n° 1.</li>
 <li><strong>14 h 05</strong> : le point écrit, puis <code translate="no">git push</code>.</li>
-<li><strong>16 h</strong> : le rendu, avec le lien de la Pull Request.</li>
-<li><strong>Sans formateur</strong> : la méthode « Si l’on bloque », en bas de page.</li>
+<li><strong>15 h 05</strong> : l’audit de ma page perso (45 min).</li>
+<li><strong>16 h 30</strong> : le rendu, avec le lien de la Pull Request.</li>
+<li><strong>Sans formateur</strong> : « Si l’on bloque », en bas de page.</li>
 </ul>
-<p>Cet après-midi, pas d’apport ni de démonstration : une fiche à lire, puis une page à écrire pour votre projet. Le projet n° 1 est en ligne depuis la semaine 11, à une adresse publique : il doit dire qui l’édite, qui l’héberge, d’où viennent ses données et ce qu’il fait des vôtres.</p>
+<p>Cet après-midi, pas d’apport ni de démonstration : une fiche à lire, six situations à juger, une page à écrire pour votre projet, puis l’audit de votre page perso. Le projet n° 1 est en ligne depuis la semaine 11, à une adresse publique : il doit dire qui l’édite, qui l’héberge, d’où viennent ses données et ce qu’il fait des vôtres.</p>
 <section id="fiche" class="level3">
-<h3 class="anchored" data-anchor-id="fiche">La fiche : quatre règles pour publier un site (30 min)</h3>
+<h3 class="anchored" data-anchor-id="fiche">La fiche : quatre règles pour publier un site (25 min)</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1144,20 +1148,63 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>Lisez la fiche seul, dans l’ordre, puis répondez aux cinq questions « Vérifiez » sur une feuille. Ce sont des règles à savoir <strong>expliquer</strong>, pas du code.</p>
-<p><strong>1. Les mentions légales.</strong> Tout site web doit permettre d’identifier son responsable (l’éditeur) et son hébergeur <span class="citation" data-cites="cnil-mentions-legales">(<a href="#ref-cnil-mentions-legales" role="doc-biblioref">CNIL, s.&nbsp;d.-e</a>)</span>. Un site édité à titre <strong>non professionnel</strong>, comme votre projet, peut rester anonyme : la loi permet de ne publier que le nom, l’adresse et le téléphone de l’hébergeur, à condition de lui avoir donné votre identité, ce que fait votre compte GitHub <span class="citation" data-cites="lcen-art-1-1">(<a href="#ref-lcen-art-1-1" role="doc-biblioref">Légifrance, s.&nbsp;d.</a>)</span>. Votre page peut donc dire « Site personnel, édité à titre non professionnel », avec votre pseudonyme, comme sur votre page personnelle de la semaine 5. Un site professionnel, lui, doit nommer son éditeur. Votre hébergeur est GitHub, Inc., dont l’adresse est donnée dans sa déclaration de confidentialité <span class="citation" data-cites="github-privacy-statement">(<a href="#ref-github-privacy-statement" role="doc-biblioref">GitHub Docs, s.&nbsp;d.</a>)</span>.</p>
-<p><strong>2. Le RGPD.</strong> Le règlement européen protège les <strong>données personnelles</strong> : tout ce qui permet d’identifier une personne (un nom, une adresse e-mail, une adresse IP…) <span class="citation" data-cites="cnil-rgpd">(<a href="#ref-cnil-rgpd" role="doc-biblioref">CNIL, s.&nbsp;d.-d</a>)</span>. Un site qui en collecte doit dire lesquelles, pourquoi, combien de temps il les garde, et comment les faire effacer ; le guide de la CNIL pour les développeurs explique comment en collecter le moins possible, dès la conception <span class="citation" data-cites="cnil-guide-rgpd-dev">(<a href="#ref-cnil-guide-rgpd-dev" role="doc-biblioref">CNIL, s.&nbsp;d.-c</a>)</span>. Votre projet ne collecte rien : il n’a ni formulaire envoyé à un serveur, ni mesure d’audience. Les favoris, enregistrés dans <code translate="no">localStorage</code> en semaine 11, restent dans le navigateur du visiteur et ne sont envoyés à personne ; la CNIL range ce type de stockage parmi les « traceurs » et le dispense de consentement quand il sert seulement au service demandé par le visiteur, mais elle recommande de l’en informer <span class="citation" data-cites="cnil-cookies-loi cnil-recommandation-2020">(<a href="#ref-cnil-cookies-loi" role="doc-biblioref">CNIL, s.&nbsp;d.-a</a>, <a href="#ref-cnil-recommandation-2020" role="doc-biblioref">s.&nbsp;d.-b</a>)</span>. Votre page le dit, en une phrase.</p>
-<p><strong>3. Les licences.</strong> Les données de Muséofile sont sous <strong>Licence Ouverte</strong> : vous pouvez les réutiliser, à condition de citer la source et la date de leur dernière mise à jour <span class="citation" data-cites="licence-ouverte">(<a href="#ref-licence-ouverte" role="doc-biblioref">Etalab, s.&nbsp;d.</a>)</span>. Un code publié <strong>sans licence</strong> reste protégé par le droit d’auteur : personne n’a le droit de le copier <span class="citation" data-cites="choosealicense">(<a href="#ref-choosealicense" role="doc-biblioref">GitHub, s.&nbsp;d.-a</a>)</span>. La licence <strong>MIT</strong> permet tout, à condition de garder la mention de copyright et le texte de la licence <span class="citation" data-cites="choosealicense-mit">(<a href="#ref-choosealicense-mit" role="doc-biblioref">GitHub, s.&nbsp;d.-b</a>)</span>. Une image sous <strong>CC BY</strong> se réutilise en citant son auteur et la licence <span class="citation" data-cites="cc-by-4">(<a href="#ref-cc-by-4" role="doc-biblioref">Creative Commons, s.&nbsp;d.</a>)</span>.</p>
+<p>Lisez la fiche seul, dans l’ordre, puis répondez aux trois questions « Vérifiez » sur une feuille. Ce sont des règles à savoir <strong>expliquer</strong>, pas du code.</p>
+<p><strong>1. Les mentions légales.</strong> Tout site web doit permettre d’identifier son responsable (l’éditeur) et son hébergeur <span class="citation" data-cites="cnil-mentions-legales">(<a href="#ref-cnil-mentions-legales" role="doc-biblioref">CNIL, s.&nbsp;d.-g</a>)</span>. Un site édité à titre <strong>non professionnel</strong>, comme votre projet, peut rester anonyme : la loi permet de ne publier que le nom (ou la dénomination) et l’adresse de l’hébergeur, à condition de lui avoir donné votre identité, ce que fait votre compte GitHub <span class="citation" data-cites="lcen-art-1-1">(<a href="#ref-lcen-art-1-1" role="doc-biblioref">Légifrance, s.&nbsp;d.</a>)</span>. Votre page peut donc dire « Site personnel, édité à titre non professionnel », avec votre pseudonyme, comme sur votre page personnelle de la semaine 5. Un site professionnel, lui, doit nommer son éditeur et donner aussi le téléphone de l’hébergeur. Votre hébergeur est GitHub, Inc., dont l’adresse est donnée dans sa déclaration de confidentialité <span class="citation" data-cites="github-privacy-statement">(<a href="#ref-github-privacy-statement" role="doc-biblioref">GitHub Docs, s.&nbsp;d.</a>)</span>.</p>
+<p><strong>2. Le RGPD.</strong> Le règlement européen protège les <strong>données personnelles</strong> : tout ce qui permet d’identifier une personne (un nom, une adresse e-mail, une adresse IP…) <span class="citation" data-cites="cnil-rgpd">(<a href="#ref-cnil-rgpd" role="doc-biblioref">CNIL, s.&nbsp;d.-f</a>)</span>. Un site qui en collecte doit dire lesquelles, pourquoi, combien de temps il les garde, et comment les faire effacer ; le guide de la CNIL pour les développeurs explique comment en collecter le moins possible, dès la conception <span class="citation" data-cites="cnil-guide-rgpd-dev">(<a href="#ref-cnil-guide-rgpd-dev" role="doc-biblioref">CNIL, s.&nbsp;d.-e</a>)</span>. Votre projet ne collecte rien : il n’a ni formulaire envoyé à un serveur, ni mesure d’audience. Les favoris, enregistrés dans <code translate="no">localStorage</code> en semaine 11, restent dans le navigateur du visiteur et ne sont envoyés à personne ; la CNIL range ce type de stockage parmi les « traceurs » et le dispense de consentement quand il sert seulement au service demandé par le visiteur, mais elle recommande de l’en informer <span class="citation" data-cites="cnil-cookies-loi cnil-recommandation-2020">(<a href="#ref-cnil-cookies-loi" role="doc-biblioref">CNIL, s.&nbsp;d.-a</a>, <a href="#ref-cnil-recommandation-2020" role="doc-biblioref">s.&nbsp;d.-b</a>)</span>. Votre page le dit, en une phrase.</p>
+<p><strong>3. Les licences.</strong> Les données de Muséofile sont sous <strong>Licence Ouverte</strong> : vous pouvez les réutiliser, à condition de citer la source et la date de leur dernière mise à jour <span class="citation" data-cites="licence-ouverte">(<a href="#ref-licence-ouverte" role="doc-biblioref">Etalab, s.&nbsp;d.</a>)</span>. Un code publié <strong>sans licence</strong> reste protégé par le droit d’auteur : personne n’a le droit de le copier <span class="citation" data-cites="choosealicense">(<a href="#ref-choosealicense" role="doc-biblioref">GitHub, s.&nbsp;d.-a</a>)</span>. La licence <strong>MIT</strong> permet tout, à condition de garder la mention de copyright et le texte de la licence <span class="citation" data-cites="choosealicense-mit">(<a href="#ref-choosealicense-mit" role="doc-biblioref">GitHub, s.&nbsp;d.-c</a>)</span>. Une image sous <strong>CC BY</strong> se réutilise en citant son auteur et la licence <span class="citation" data-cites="cc-by-4">(<a href="#ref-cc-by-4" role="doc-biblioref">Creative Commons, s.&nbsp;d.</a>)</span>.</p>
 <p><strong>4. L’éco-conception.</strong> Chaque page chargée consomme de l’énergie : sur le réseau, dans les serveurs et dans l’appareil du visiteur ; l’étude de l’ADEME et de l’Arcep montre que la fabrication des appareils pèse le plus lourd dans l’empreinte du numérique <span class="citation" data-cites="arcep-ademe-empreinte-numerique">(<a href="#ref-arcep-ademe-empreinte-numerique" role="doc-biblioref">Arcep et ADEME, s.&nbsp;d.</a>)</span>. Une page sobre aide donc à garder les appareils plus longtemps : moins d’images et des images plus légères, moins de requêtes, pas de vidéo qui se lance seule. Le référentiel de l’État, le RGESN, en donne la liste <span class="citation" data-cites="rgesn-2024">(<a href="#ref-rgesn-2024" role="doc-biblioref">Mission interministérielle numérique responsable, s.&nbsp;d.</a>)</span> ; <a href="../../ressources/lexique.html#t-ecoindex">EcoIndex</a> donne une note à une page, à partir du nombre d’éléments, du poids et des requêtes <span class="citation" data-cites="ecoindex">(<a href="#ref-ecoindex" role="doc-biblioref">EcoIndex, s.&nbsp;d.</a>)</span>.</p>
 <p><strong>Vérifiez</strong>, sur une feuille, sans IA :</p>
 <ol type="1">
-<li>Votre projet est un site non professionnel : quelles informations devez-vous publier à coup sûr ?</li>
-<li>Un dépôt GitHub n’a pas de fichier <code translate="no">LICENSE</code> : pouvez-vous copier sa fonction de tri dans votre projet ?</li>
 <li>Que demande la Licence Ouverte quand vous affichez les musées de Muséofile ?</li>
 <li>Les favoris sont dans <code translate="no">localStorage</code> : sont-ils envoyés à un serveur ? Que dit votre page ?</li>
 <li>Citez deux choix qui rendent une page plus sobre.</li>
 </ol>
-<p><strong>Réussi si</strong> : vos cinq réponses sont écrites, chacune avec la règle de la fiche qui la justifie. La correction est projetée vendredi, au début de la consolidation de l’après-midi (groupe B), et donnée dans les notes du formateur.</p>
+<p><strong>Réussi si</strong> : vos trois réponses sont écrites, chacune avec la règle de la fiche qui la justifie. La correction est projetée vendredi après-midi (groupe B), ou mardi 12/01 après-midi, avant la pause (groupe A).</p>
+</section>
+<section id="cas-pratiques" class="level3">
+<h3 class="anchored" data-anchor-id="cas-pratiques">Cas pratiques : a-t-on le droit ? (20 min)</h3>
+<ol type="1">
+<li>Créez <code translate="no">s12-exercices/mercredi/cas-pratiques.md</code>.</li>
+<li>Six situations courtes, trois minutes chacune.</li>
+<li>Pour chacune : oui ou non, la règle, la correction.</li>
+<li>Seul d’abord ; sans IA.</li>
+</ol>
+<p>Les marques et les personnes sont inventées. Depuis <code translate="no">s12-exercices</code> : <code translate="no">touch mercredi/cas-pratiques.md</code>. Pour chaque situation, écrivez trois lignes courtes :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s12-exercices/mercredi/cas-pratiques.md</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="s12-exercices/mercredi/cas-pratiques.md" translate="no"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation 1</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Permis ou pas : ...</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>La regle : ...</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ce que je corrige : ...</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li><strong>La photo du pain.</strong> Nadia refait le site de la boulangerie « Pétrin de Lune ». Elle trouve une belle photo dans Google Images, l’enregistre et la met en page d’accueil. Son collègue Ilan en prend une autre sur Unsplash, sous la licence Unsplash ordinaire, sans écrire le nom du photographe. Qui est en règle ?</li>
+<li><strong>Le formulaire de la lettre d’information.</strong> Le magasin de vélos « Roue Cardinale » propose de recevoir une lettre par e-mail. Le formulaire rend obligatoires : nom, prénom, date de naissance, adresse postale, téléphone et e-mail. Que gardez-vous ? Que faut-il écrire près du bouton ?</li>
+<li><strong>Le bandeau de cookies.</strong> Le site de voyage « Cap Brindille » affiche un bandeau avec deux boutons : « Tout accepter » et « Paramétrer ». Pour refuser, il faut trois clics. Que manque-t-il ?</li>
+<li><strong>La page de contact.</strong> Sur sa page personnelle publique, Joris écrit son numéro de téléphone et son adresse e-mail. Dans la liste de ses projets, il donne aussi le numéro de Salomé, sa binôme, sans le lui dire. Que change-t-il ?</li>
+<li><strong>Deux sites, deux pages de mentions légales.</strong> La société « Atelier Volubile » vend des lampes en ligne ; Maëlle tient un blog de randonnée, sans rien vendre, sous le pseudonyme « Sentier42 ». Les deux pages disent seulement : « Site hébergé par Nuage Tilleul », avec l’adresse de cet hébergeur. Laquelle suffit ?</li>
+<li><strong>La clé de la météo.</strong> Youri pousse <code translate="no">app.js</code> dans un dépôt public, avec une clé d’API payante écrite dans le code. Dix minutes plus tard, il supprime la ligne, puis refait un commit et un push. Est-ce réglé ?</li>
+</ol>
+<p><strong>Réussi si</strong> : chaque situation faite a ses trois lignes, avec la règle qui justifie la réponse, pas seulement « oui » ou « non ». Puis, dans <code translate="no">s12-exercices</code> : <code translate="no">git add mercredi/cas-pratiques.md</code>, <code translate="no">git commit -m "Repond aux cas pratiques"</code>, <code translate="no">git push</code>. Les réponses sont données par le formateur, pas sur cette page.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : la <a href="#fiche">fiche</a>, parties 1, 2 et 3.</li>
+<li><strong>L’IA</strong> : aucune pour les cas pratiques : c’est votre raisonnement qui compte.</li>
+<li><strong>Les textes officiels</strong> : <a href="https://www.cnil.fr/fr/minimiser-les-donnees-collectees">minimiser les données collectées</a> <span class="citation" data-cites="cnil-minimiser">(<a href="#ref-cnil-minimiser" role="doc-biblioref">CNIL, s.&nbsp;d.-h</a>)</span>, <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ">cookies, questions et réponses</a> <span class="citation" data-cites="cnil-cookies-faq">(<a href="#ref-cnil-cookies-faq" role="doc-biblioref">CNIL, s.&nbsp;d.-i</a>)</span> et <a href="https://www.cnil.fr/fr/gerer-son-code-source">gérer son code source</a> <span class="citation" data-cites="cnil-code-source">(<a href="#ref-cnil-code-source" role="doc-biblioref">CNIL, s.&nbsp;d.-d</a>)</span>, de la CNIL ; <a href="https://unsplash.com/license">la licence Unsplash</a> <span class="citation" data-cites="unsplash-licence">(<a href="#ref-unsplash-licence" role="doc-biblioref">Unsplash, s.&nbsp;d.</a>)</span>, <a href="https://choosealicense.com/no-permission/">l’absence de licence</a> <span class="citation" data-cites="choosealicense-no-permission">(<a href="#ref-choosealicense-no-permission" role="doc-biblioref">GitHub, s.&nbsp;d.-d</a>)</span>, <a href="https://choosealicense.com/licenses/cc-by-sa-4.0/">CC BY-SA 4.0</a> <span class="citation" data-cites="choosealicense-cc-by-sa">(<a href="#ref-choosealicense-cc-by-sa" role="doc-biblioref">GitHub, s.&nbsp;d.-b</a>)</span> et <a href="https://choosealicense.com/non-software/">les licences des polices et des images</a> <span class="citation" data-cites="choosealicense-non-software">(<a href="#ref-choosealicense-non-software" role="doc-biblioref">GitHub, s.&nbsp;d.-e</a>)</span>, en anglais.</li>
+</ul>
+</div>
+</div>
 </section>
 <section id="mentions-legales" class="level3">
 <h3 class="anchored" data-anchor-id="mentions-legales">La page « mentions légales » du projet n° 1 (1 h 30)</h3>
@@ -1168,7 +1215,7 @@ div.csl-indent {
 <li>Un fichier <code translate="no">LICENSE</code> (MIT), si le dépôt n’en a pas.</li>
 <li>Pull Request relue par votre binôme, puis fusionnée.</li>
 </ol>
-<p>Chacun écrit la page sur <strong>son</strong> dépôt, seul ; votre binôme relit votre Pull Request, vous relisez la sienne. Durée indicative : 1 h 30, avec le point de 14 h 05.</p>
+<p>Chacun écrit la page sur <strong>son</strong> dépôt, seul ; votre binôme relit votre Pull Request, vous relisez la sienne. Durée indicative : 1 h 30, de 13 h 30 à 15 h 05, avec le point de 14 h 05.</p>
 <ol type="1">
 <li><strong>La branche</strong> (5 min). Dans le terminal, depuis <code translate="no">~/dwwm/explorateur-musees</code> : <code translate="no">git switch main</code>, <code translate="no">git pull</code>, puis <code translate="no">git switch -c mentions-legales</code>. <strong>Vous devez voir</strong> : <code translate="no">Switched to a new branch 'mentions-legales'</code>.</li>
 <li><strong>Le fichier</strong> (5 min). <code translate="no">touch mentions-legales.html</code>, puis ouvrez-le dans VS Code. Reprenez la structure de <code translate="no">index.html</code> : le même <code translate="no">head</code> (avec un <code translate="no">title</code> propre à la page : « Mentions légales - Explorateur des musées »), le même <code translate="no">header</code> et la même feuille de style.</li>
@@ -1205,21 +1252,139 @@ div.csl-indent {
 </div>
 </div>
 </section>
-<section id="le-point-de-14-h-05-et-le-rendu-de-16-h" class="level3">
-<h3 class="anchored" data-anchor-id="le-point-de-14-h-05-et-le-rendu-de-16-h">Le point de 14 h 05 et le rendu de 16 h</h3>
+<section id="audit-page-perso" class="level3">
+<h3 class="anchored" data-anchor-id="audit-page-perso">L’audit de ma page perso (45 min)</h3>
+<ol type="1">
+<li>Créez <code translate="no">mercredi/audit-page-perso.md</code>, dans <code translate="no">dwwm-tp</code>.</li>
+<li>Remplissez la grille de 10 points, page en ligne ouverte (20 min).</li>
+<li>Corrigez, en commençant par les points 1 et 10 (20 min).</li>
+<li>Push dans <code translate="no">page-perso</code>, puis dans <code translate="no">dwwm-tp</code> (5 min).</li>
+</ol>
+<p>Vous avez jugé les sites des autres ; maintenant, le vôtre. Avant les vacances, la liste « GitHub propre » (<a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html">semaine 11, vendredi matin</a>) vérifiait la propreté de vos dépôts et le contenu de votre page perso (son point 10). Cet audit ne la refait pas : il regarde <strong>ce que votre page a le droit de publier</strong>. La colonne « Semaine 11 » dit quel point de la liste il prolonge.</p>
+<p><strong>La grille.</strong> Depuis <code translate="no">s12-exercices</code> : <code translate="no">touch mercredi/audit-page-perso.md</code>. Pour chaque numéro, écrivez « oui », « non » ou « pas concerné », puis la preuve (ce que vous avez regardé).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 68%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>À vérifier sur <code translate="no">page-perso</code></th>
+<th>Semaine 11</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ni adresse, ni téléphone, ni e-mail, dans la page et le <code translate="no">README.md</code></td>
+<td>Point 6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Les captures et les photos ne montrent ni personne, ni nom, ni e-mail</td>
+<td>Point 10</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Le formulaire ne demande que le nécessaire ; s’il n’envoie rien, la page le dit</td>
+<td>Nouveau</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Chaque image est de vous, ou a une licence connue et un crédit</td>
+<td>Point 10</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Chaque police a une licence connue, et son fichier de licence est dans le dépôt</td>
+<td>Nouveau</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Un code repris ailleurs a son adresse et sa licence en commentaire</td>
+<td>Nouveau</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Le dépôt a un fichier <code translate="no">LICENSE</code> : vous avez choisi ce que les autres peuvent faire</td>
+<td>Nouveau</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Aucun cookie : outils du navigateur, onglet <em>Application</em>, <em>Cookies</em></td>
+<td>Nouveau</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Des mentions légales : site non professionnel, pseudonyme, hébergeur</td>
+<td>Nouveau</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Ni clé, ni mot de passe, ni <code translate="no">.env</code> dans le dépôt</td>
+<td>Points 2 et 9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comment vérifier le point 10.</strong> Dans <code translate="no">~/dwwm/page-perso</code> : <code translate="no">git ls-files | grep -i -e "env" -e "key" -e "secret"</code>. <strong>Vous devez voir</strong> : rien. Cette commande ne lit que les noms des fichiers : relisez aussi votre code.</p>
+<p><strong>Les corrections</strong>, dans cet ordre :</p>
+<ol type="1">
+<li><strong>Points 1, 2 et 10 d’abord</strong> : ils touchent des personnes ou un accès. Une clé publiée se <strong>révoque</strong> tout de suite chez le fournisseur ; la supprimer du code ne suffit pas. Une donnée personnelle retirée de la page reste dans l’historique du dépôt : notez-le dans <code translate="no">objectif.md</code>, pour le formateur.</li>
+<li><strong>Point 9</strong> : reprenez la page que vous venez d’écrire pour le projet n° 1 (éditeur, hébergeur, données personnelles, licence et crédits), adaptez-la, et ajoutez le lien dans le <code translate="no">footer</code>.</li>
+<li><strong>Points 4 à 7</strong> : un crédit sous l’image ou en bas de page ; le fichier <code translate="no">LICENSE</code>, comme pour le projet n° 1. Une image ou une police dont vous ne trouvez pas la licence se remplace.</li>
+<li><strong>Points 3 et 8</strong> : retirez les champs inutiles, et ce qui dépose un cookie.</li>
+</ol>
+<p>Vous travaillez dans <code translate="no">dwwm-tp/semaine-05/page-perso</code>, puis vous copiez, comme en semaine 5 ? Corrigez là, puis refaites la copie (<code translate="no">cp</code>) vers <code translate="no">~/dwwm/page-perso</code>.</p>
+<p><strong>Envoyer.</strong> Dans <code translate="no">~/dwwm/page-perso</code> : <code translate="no">git status</code>, <code translate="no">git add</code> suivi des fichiers corrigés, <code translate="no">git commit -m "Corrige la page apres l'audit"</code>, <code translate="no">git push</code>. Puis la grille, depuis <code translate="no">s12-exercices</code> : <code translate="no">git add mercredi/audit-page-perso.md</code>, <code translate="no">git commit -m "Ajoute l'audit de ma page perso"</code>, <code translate="no">git push</code>. La grille reste dans <code translate="no">dwwm-tp</code>, qui est privé : elle dit ce qui n’allait pas.</p>
+<p><strong>Réussi si</strong> : les dix points ont une réponse et une preuve ; les points 1, 2, 9 et 10 sont à « oui » ; après deux minutes, la page en ligne montre vos corrections. Un autre point encore à « non » a une ligne « À faire », pour la suite du parcours.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : la <a href="#fiche">fiche</a> ; vos <a href="#cas-pratiques">cas pratiques</a> ; <a href="../../semaines/s05-html-css/jeudi.html#publier">Publier sur GitHub Pages</a> (semaine 5).</li>
+<li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez ce que veut dire une condition d’une licence, pas si votre page est en règle. N’y collez aucune donnée personnelle.</li>
+<li><strong>Les textes officiels</strong> : <a href="https://www.cnil.fr/fr/definition/donnee-personnelle">Donnée personnelle</a> (CNIL) <span class="citation" data-cites="cnil-donnee-personnelle">(<a href="#ref-cnil-donnee-personnelle" role="doc-biblioref">CNIL, s.&nbsp;d.-c</a>)</span> ; <a href="https://choosealicense.com/">Choose a license</a> (en anglais) <span class="citation" data-cites="choosealicense">(<a href="#ref-choosealicense" role="doc-biblioref">GitHub, s.&nbsp;d.-a</a>)</span>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="le-point-de-14-h-05-et-le-rendu-de-16-h-30" class="level3">
+<h3 class="anchored" data-anchor-id="le-point-de-14-h-05-et-le-rendu-de-16-h-30">Le point de 14 h 05 et le rendu de 16 h 30</h3>
 <ol type="1">
 <li><strong>14 h 00</strong> : ancrage, une pause de 5 minutes.</li>
 <li><strong>14 h 05</strong> : dans <code translate="no">objectif.md</code>, « Point de 14 h 05 », puis push.</li>
-<li><strong>16 h 00</strong> : « Rendu de 16 h », avec le lien de la Pull Request.</li>
-<li><strong>16 h 05 – 17 h</strong> : la suite du parcours d’autonomie.</li>
+<li><strong>15 h 15</strong> : pause de 15 minutes.</li>
+<li><strong>16 h 05</strong> : le parcours d’autonomie.</li>
+<li><strong>16 h 30</strong> : « Rendu de 16 h 30 », avec le lien de la Pull Request.</li>
+<li><strong>16 h 35 – 17 h</strong> : la suite du parcours d’autonomie.</li>
 </ol>
-<p>Au point de 14 h 05 : ce qui est fait, ce qui est en cours, ce qui vous bloque (le message exact, s’il y en a un), puis <code translate="no">git add</code>, <code translate="no">git commit -m "Point de 14h05"</code>, <code translate="no">git push</code> dans <code translate="no">dwwm-tp</code>. Au rendu de 16 h : la partie « Rendu de 16 h », avec le lien de votre Pull Request, puis <code translate="no">git commit -m "Rendu du mercredi"</code> et <code translate="no">git push</code>. Page finie avant 16 h ? Reprenez le <a href="#parcours-dautonomie-de-la-semaine">parcours</a>, là où vous en êtes.</p>
-<p><strong>Réussi si</strong> : à 16 h 05, <code translate="no">objectif.md</code> contient vos trois parties et le lien de la Pull Request.</p>
+<p>Au point de 14 h 05 : ce qui est fait, ce qui est en cours, ce qui vous bloque (le message exact, s’il y en a un), puis <code translate="no">git add</code>, <code translate="no">git commit -m "Point de 14h05"</code>, <code translate="no">git push</code> dans <code translate="no">dwwm-tp</code>. Au rendu de 16 h 30 : la partie « Rendu de 16 h 30 », avec le lien de votre Pull Request, puis <code translate="no">git commit -m "Rendu du mercredi"</code> et <code translate="no">git push</code>. Audit fini ? Reprenez le <a href="#parcours-dautonomie-de-la-semaine">parcours</a>, là où vous en êtes ; les <a href="#cas-plus-loin">quatre situations de plus</a> sont pour ceux qui avancent.</p>
+<p><strong>Réussi si</strong> : à 16 h 35, <code translate="no">objectif.md</code> contient vos trois parties et le lien de la Pull Request.</p>
+</section>
+<section id="cas-plus-loin" class="level3">
+<h3 class="anchored" data-anchor-id="cas-plus-loin">Pour aller plus loin : quatre situations de plus</h3>
+<p>Pour ceux qui ont fini l’audit : les licences du code et des polices. Même travail, même fichier <code translate="no">cas-pratiques.md</code>, trois minutes par situation. Les règles sont dans la <a href="#fiche">fiche</a>, partie 3, et dans les aides des <a href="#cas-pratiques">cas pratiques</a>.</p>
+<ol start="7" type="1">
+<li><strong>Le dépôt sans licence.</strong> Inès trouve sur GitHub un dépôt public qui contient exactement le calendrier qu’elle cherche. Il n’y a pas de fichier <code translate="no">LICENSE</code>. Elle copie le code dans son projet et cite l’auteur dans le <code translate="no">README.md</code>. Est-ce permis ?</li>
+<li><strong>La bibliothèque MIT.</strong> L’agence « Trois Merles » copie une petite bibliothèque sous licence MIT dans le site d’un client payant. Pour alléger, elle supprime le commentaire du haut, avec le copyright et le texte de la licence. Que peut-elle faire, et que doit-elle remettre ?</li>
+<li><strong>La réponse du forum.</strong> Sur Stack Overflow, Karim trouve une fonction de quinze lignes. Sous la réponse, la licence affichée est CC BY-SA 4.0. Il la copie dans son projet, la modifie un peu, et n’écrit rien. Que doit-il ajouter ? Que demandent les lettres « SA » ?</li>
+<li><strong>La police du logo.</strong> Pour le festival « Les Nuits Claires », Awa télécharge une police sur un site de partage. Dans l’archive : un fichier <code translate="no">.ttf</code>, aucun texte de licence. Peut-elle la mettre en ligne avec le site ? Comment en choisir une autre ?</li>
+</ol>
+<p><strong>Réussi si</strong> : chaque situation faite a ses trois lignes, avec la règle qui justifie la réponse.</p>
 </section>
 </section>
 <section id="parcours-dautonomie-de-la-semaine" class="level2">
 <h2 class="anchored" data-anchor-id="parcours-dautonomie-de-la-semaine">Parcours d’autonomie de la semaine</h2>
-<p>Le mercredi matin pour ceux qui n’ont pas de soutien, puis après la page « mentions légales » ; ensuite le vendredi après-midi (groupe B), ou pendant le soutien pair à pair du mardi (15 h 30 – 17 h). Les exercices sont dans <code translate="no">s12-exercices</code> ; leur consigne complète est dans la page de leur demi-journée. Faites-les dans l’ordre : un palier 1 non réussi passe avant tout le reste. Pour les exercices de mardi, vous écrivez un fichier <code translate="no">*.spec.js</code>, puis vous lancez le test de contrôle donné.</p>
+<p>Le mercredi matin pour ceux qui n’ont pas de soutien, puis après l’audit de la page perso ; ensuite le vendredi après-midi (groupe B), ou pendant le soutien pair à pair du mardi (15 h 30 – 17 h). Les exercices sont dans <code translate="no">s12-exercices</code> ; leur consigne complète est dans la page de leur demi-journée. Faites-les dans l’ordre : un palier 1 non réussi passe avant tout le reste. Pour les exercices de mardi, vous écrivez un fichier <code translate="no">*.spec.js</code>, puis vous lancez le test de contrôle donné.</p>
 <ol type="1">
 <li><strong>Palier 1 — Un module de plus</strong> (<code translate="no">m1-un-module-de-plus</code>, 15 min, <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html">lundi matin</a>) — <strong>Réussi si</strong> : <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la page affiche « 13 musées » et les villes du Finistère. Puis l’entraînement : <code translate="no">m1b-les-domaines</code>, <code translate="no">m1c-le-telephone</code>.</li>
 <li><strong>Palier 1 — Compter les écomusées</strong> (<code translate="no">d1-compter-les-ecomusees</code>, 15 min, <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html">lundi après-midi</a>) — <strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, la page affiche « 7 écomusées en Bretagne », et <code translate="no">REPONSE.md</code> est rempli. Puis l’entraînement : <code translate="no">d1b-musees-d-une-ville</code>, <code translate="no">d1c-le-plus-long-nom</code>.</li>
@@ -1253,7 +1418,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1262,7 +1427,7 @@ div.csl-indent {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Lisez le message d’erreur en entier.</li>
@@ -1306,24 +1471,24 @@ div.csl-indent {
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p1-photomaton-camera/logic.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="s12-exercices/p1-photomaton-camera/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le visiteur a cliqué sur Bloquer</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotAllowedError'</span>) {</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Vous avez refusé la caméra. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'ordinateur n'a pas de caméra</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotFoundError'</span>) {</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Aucune caméra trouvée. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un autre logiciel garde la caméra</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotReadableError'</span>) {</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'La caméra est déjà utilisée par un autre logiciel. Fermez-le, puis réessayez.'</span><span class="op">;</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">// La page est ouverte par un double-clic (file://)</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NoMediaDevices'</span>) {</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Ouvrez la page avec Live Preview, dans le navigateur, pas par un double-clic.'</span><span class="op">;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Tous les autres cas : un message général</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">'La caméra ne démarre pas. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s12-exercices/p1-photomaton-camera/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le visiteur a cliqué sur Bloquer</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotAllowedError'</span>) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Vous avez refusé la caméra. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'ordinateur n'a pas de caméra</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotFoundError'</span>) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Aucune caméra trouvée. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un autre logiciel garde la caméra</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NotReadableError'</span>) {</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'La caméra est déjà utilisée par un autre logiciel. Fermez-le, puis réessayez.'</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">// La page est ouverte par un double-clic (file://)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errorName <span class="op">===</span> <span class="st">'NoMediaDevices'</span>) {</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Ouvrez la page avec Live Preview, dans le navigateur, pas par un double-clic.'</span><span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Tous les autres cas : un message général</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">'La caméra ne démarre pas. Vous pouvez choisir une image à la place.'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Depuis <code translate="no">s12-exercices</code>, lancez <code translate="no">npx vitest run p1-photomaton-camera.test.js</code>. <strong>Vous devez voir</strong> : <code translate="no">Tests  5 passed (5)</code>.</p></li>
 <li><p><strong>Le bouton « Activer la caméra »</strong> (10 min). Dans <code translate="no">p1-photomaton-camera/app.js</code>, sous le commentaire <code translate="no">// Etape 2</code>, tapez :</p>
@@ -1331,57 +1496,57 @@ div.csl-indent {
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p1-photomaton-camera/app.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Clic sur "Activer la camera"</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>activate<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On efface le message precedent</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// try : on essaie, catch : si une erreur arrive</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// On attend l'accord du visiteur, puis la camera</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">startCamera</span>(video)<span class="op">;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">// La camera marche : on montre la video</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">show</span>(video)<span class="op">;</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le bouton "Eteindre" remplace le bouton "Activer"</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Refus, pas de camera... : un message clair</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="fu">cameraMessage</span>(error<span class="op">.</span><span class="at">name</span>)<span class="op">;</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Clic sur "Activer la camera"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>activate<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On efface le message precedent</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">''</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// try : on essaie, catch : si une erreur arrive</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// On attend l'accord du visiteur, puis la camera</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">startCamera</span>(video)<span class="op">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">// La camera marche : on montre la video</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">show</span>(video)<span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le bouton "Eteindre" remplace le bouton "Activer"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Refus, pas de camera... : un message clair</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    message<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="fu">cameraMessage</span>(error<span class="op">.</span><span class="at">name</span>)<span class="op">;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div></li>
 <li><p><strong>Le bouton « Éteindre la caméra »</strong> (5 min). Sous <code translate="no">// Etape 3</code> :</p>
 <div class="code-with-filename" translate="no">
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p1-photomaton-camera/app.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Clic sur "Eteindre la camera" : le voyant s'eteint</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>turnOff<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopCamera</span>(video)<span class="op">;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show</span>(empty)<span class="op">;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Clic sur "Eteindre la camera" : le voyant s'eteint</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>turnOff<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopCamera</span>(video)<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show</span>(empty)<span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div></li>
 <li><p><strong>Le repli : une image choisie</strong> (5 min). Sous <code translate="no">// Etape 4</code> :</p>
 <div class="code-with-filename" translate="no">
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p1-photomaton-camera/app.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le repli : une image choisie dans l'ordinateur</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>file<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'change'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// files[0] : le premier fichier choisi</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chosen <span class="op">=</span> file<span class="op">.</span><span class="at">files</span>[<span class="dv">0</span>]<span class="op">;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (chosen <span class="op">===</span> <span class="kw">undefined</span>) {</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Une image remplace la camera : on l'eteint</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopCamera</span>(video)<span class="op">;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> <span class="fu">showFile</span>(chosen<span class="op">,</span> image)<span class="op">;</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show</span>(image)<span class="op">;</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s12-exercices/p1-photomaton-camera/app.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le repli : une image choisie dans l'ordinateur</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>file<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'change'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// files[0] : le premier fichier choisi</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chosen <span class="op">=</span> file<span class="op">.</span><span class="at">files</span>[<span class="dv">0</span>]<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (chosen <span class="op">===</span> <span class="kw">undefined</span>) {</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Une image remplace la camera : on l'eteint</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopCamera</span>(video)<span class="op">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  turnOff<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  activate<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> <span class="fu">showFile</span>(chosen<span class="op">,</span> image)<span class="op">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show</span>(image)<span class="op">;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div></li>
 <li><p><strong>Essayez les trois cas</strong> (10 min). Ouvrez <code translate="no">index.html</code> avec Live Preview, puis <em>Ouvrir dans le navigateur</em>.</p>
 <ul>
@@ -1449,7 +1614,7 @@ Lancez <code translate="no">npx vitest run p2-photomaton-photo.test.js</code>. <
 <li>Rituel : <code translate="no">git status</code> (aucune photo dans la liste), <code translate="no">git add p2-photomaton-photo</code>, <code translate="no">git commit -m "Ajoute le photomaton, palier 2"</code>, <code translate="no">git push</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1458,14 +1623,14 @@ Lancez <code translate="no">npx vitest run p2-photomaton-photo.test.js</code>. <
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><code translate="no">countdownSteps</code> : une boucle <code translate="no">for</code> qui part de <code translate="no">start</code> et descend jusqu’à 1, et qui ajoute <code translate="no">String(second)</code> dans un tableau. Le compte à rebours de <code translate="no">app.js</code> : une boucle <code translate="no">for...of</code> sur ce tableau, avec <code translate="no">await</code> dedans.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1474,25 +1639,25 @@ Lancez <code translate="no">npx vitest run p2-photomaton-photo.test.js</code>. <
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-with-filename" translate="no">
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p2-photomaton-photo/logic.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s12-exercices/p2-photomaton-photo/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countdownSteps</span>(start) {</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// si start n'est pas un entier, ou s'il est plus petit que 1 : []</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// un tableau vide, steps</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// une boucle de start jusqu'a 1, en descendant :</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">//   ajouter le nombre, en chaine, dans steps</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// renvoyer steps</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s12-exercices/p2-photomaton-photo/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countdownSteps</span>(start) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// si start n'est pas un entier, ou s'il est plus petit que 1 : []</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// un tableau vide, steps</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// une boucle de start jusqu'a 1, en descendant :</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">//   ajouter le nombre, en chaine, dans steps</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// renvoyer steps</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1501,22 +1666,22 @@ Lancez <code translate="no">npx vitest run p2-photomaton-photo.test.js</code>. <
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-with-filename" translate="no">
 <div class="code-with-filename-file">
 <pre><strong>s12-exercices/p2-photomaton-photo/logic.js</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s12-exercices/p2-photomaton-photo/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countdownSteps</span>(start) {</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span><span class="bu">Number</span><span class="op">.</span><span class="fu">isInteger</span>(start) <span class="op">||</span> start <span class="op">&lt;</span> <span class="dv">1</span>) {</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> []<span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> steps <span class="op">=</span> []<span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> second <span class="op">=</span> start<span class="op">;</span> second <span class="op">&gt;=</span> <span class="dv">1</span><span class="op">;</span> second<span class="op">--</span>) {</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// la ligne qui manque : ajouter String(second) dans steps</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> steps<span class="op">;</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="s12-exercices/p2-photomaton-photo/logic.js" translate="no"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">countdownSteps</span>(start) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span><span class="bu">Number</span><span class="op">.</span><span class="fu">isInteger</span>(start) <span class="op">||</span> start <span class="op">&lt;</span> <span class="dv">1</span>) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> []<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> steps <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> second <span class="op">=</span> start<span class="op">;</span> second <span class="op">&gt;=</span> <span class="dv">1</span><span class="op">;</span> second<span class="op">--</span>) {</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// la ligne qui manque : ajouter String(second) dans steps</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> steps<span class="op">;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1610,14 +1775,26 @@ CNIL. s.&nbsp;d.-a. <span>«&nbsp;Cookies et traceurs : que dit la loi ?&nbsp;»
 <div id="ref-cnil-recommandation-2020" class="csl-entry" role="listitem">
 CNIL. s.&nbsp;d.-b. <span>«&nbsp;Délibération n° 2020-092 du 17 septembre 2020 portant adoption d’une recommandation proposant des modalités pratiques de mise en conformité en cas de recours aux « cookies et autres traceurs »&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://www.cnil.fr/sites/cnil/files/atoms/files/recommandation-cookies-et-autres-traceurs.pdf">https://www.cnil.fr/sites/cnil/files/atoms/files/recommandation-cookies-et-autres-traceurs.pdf</a>.
 </div>
+<div id="ref-cnil-donnee-personnelle" class="csl-entry" role="listitem">
+CNIL. s.&nbsp;d.-c. <span>«&nbsp;Donnée personnelle&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://www.cnil.fr/fr/definition/donnee-personnelle">https://www.cnil.fr/fr/definition/donnee-personnelle</a>.
+</div>
+<div id="ref-cnil-code-source" class="csl-entry" role="listitem">
+CNIL. s.&nbsp;d.-d. <span>«&nbsp;Gérer son code source&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://www.cnil.fr/fr/gerer-son-code-source">https://www.cnil.fr/fr/gerer-son-code-source</a>.
+</div>
 <div id="ref-cnil-guide-rgpd-dev" class="csl-entry" role="listitem">
-CNIL. s.&nbsp;d.-c. <span>«&nbsp;Guide RGPD du développeur&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://www.cnil.fr/fr/guide-rgpd-du-developpeur">https://www.cnil.fr/fr/guide-rgpd-du-developpeur</a>.
+CNIL. s.&nbsp;d.-e. <span>«&nbsp;Guide RGPD du développeur&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://www.cnil.fr/fr/guide-rgpd-du-developpeur">https://www.cnil.fr/fr/guide-rgpd-du-developpeur</a>.
 </div>
 <div id="ref-cnil-rgpd" class="csl-entry" role="listitem">
-CNIL. s.&nbsp;d.-d. <span>«&nbsp;Le règlement général sur la protection des données (RGPD)&nbsp;»</span>. Consulté le 1 octobre 2026. <a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees">https://www.cnil.fr/fr/reglement-europeen-protection-donnees</a>.
+CNIL. s.&nbsp;d.-f. <span>«&nbsp;Le règlement général sur la protection des données (RGPD)&nbsp;»</span>. Consulté le 1 octobre 2026. <a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees">https://www.cnil.fr/fr/reglement-europeen-protection-donnees</a>.
 </div>
 <div id="ref-cnil-mentions-legales" class="csl-entry" role="listitem">
-CNIL. s.&nbsp;d.-e. <span>«&nbsp;Les mentions légales sur un site web, est-ce obligatoire ?&nbsp;»</span> Consulté le 27 septembre 2026. <a href="https://www.cnil.fr/fr/cnil-direct/question/les-mentions-legales-sur-un-site-web-est-ce-obligatoire">https://www.cnil.fr/fr/cnil-direct/question/les-mentions-legales-sur-un-site-web-est-ce-obligatoire</a>.
+CNIL. s.&nbsp;d.-g. <span>«&nbsp;Les mentions légales sur un site web, est-ce obligatoire ?&nbsp;»</span> Consulté le 27 septembre 2026. <a href="https://www.cnil.fr/fr/cnil-direct/question/les-mentions-legales-sur-un-site-web-est-ce-obligatoire">https://www.cnil.fr/fr/cnil-direct/question/les-mentions-legales-sur-un-site-web-est-ce-obligatoire</a>.
+</div>
+<div id="ref-cnil-minimiser" class="csl-entry" role="listitem">
+CNIL. s.&nbsp;d.-h. <span>«&nbsp;Minimiser les données collectées&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://www.cnil.fr/fr/minimiser-les-donnees-collectees">https://www.cnil.fr/fr/minimiser-les-donnees-collectees</a>.
+</div>
+<div id="ref-cnil-cookies-faq" class="csl-entry" role="listitem">
+CNIL. s.&nbsp;d.-i. <span>«&nbsp;Questions-réponses sur les lignes directrices modificatives et la recommandation « cookies et autres traceurs » de la CNIL&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ">https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ</a>.
 </div>
 <div id="ref-cc-by-4" class="csl-entry" role="listitem">
 Creative Commons. s.&nbsp;d. <span>«&nbsp;Attribution 4.0 International (CC BY 4.0)&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">https://creativecommons.org/licenses/by/4.0/deed.fr</a>.
@@ -1631,8 +1808,17 @@ Etalab. s.&nbsp;d. <span>«&nbsp;Licence Ouverte / Open Licence&nbsp;»</span>. 
 <div id="ref-choosealicense" class="csl-entry" role="listitem">
 GitHub. s.&nbsp;d.-a. <span>«&nbsp;Choose an open source license&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://choosealicense.com/">https://choosealicense.com/</a>.
 </div>
+<div id="ref-choosealicense-cc-by-sa" class="csl-entry" role="listitem">
+GitHub. s.&nbsp;d.-b. <span>«&nbsp;Creative Commons Attribution Share Alike 4.0 International - Choose a License&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://choosealicense.com/licenses/cc-by-sa-4.0/">https://choosealicense.com/licenses/cc-by-sa-4.0/</a>.
+</div>
 <div id="ref-choosealicense-mit" class="csl-entry" role="listitem">
-GitHub. s.&nbsp;d.-b. <span>«&nbsp;MIT License - Choose a License&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://choosealicense.com/licenses/mit/">https://choosealicense.com/licenses/mit/</a>.
+GitHub. s.&nbsp;d.-c. <span>«&nbsp;MIT License - Choose a License&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://choosealicense.com/licenses/mit/">https://choosealicense.com/licenses/mit/</a>.
+</div>
+<div id="ref-choosealicense-no-permission" class="csl-entry" role="listitem">
+GitHub. s.&nbsp;d.-d. <span>«&nbsp;No License - Choose a License&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://choosealicense.com/no-permission/">https://choosealicense.com/no-permission/</a>.
+</div>
+<div id="ref-choosealicense-non-software" class="csl-entry" role="listitem">
+GitHub. s.&nbsp;d.-e. <span>«&nbsp;Non-Software Licenses - Choose a License&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://choosealicense.com/non-software/">https://choosealicense.com/non-software/</a>.
 </div>
 <div id="ref-github-privacy-statement" class="csl-entry" role="listitem">
 GitHub Docs. s.&nbsp;d. <span>«&nbsp;GitHub General Privacy Statement&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>.
@@ -1651,6 +1837,9 @@ Ministère de la Culture. s.&nbsp;d. <span>«&nbsp;Répertoire des Musées de Fr
 </div>
 <div id="ref-rgesn-2024" class="csl-entry" role="listitem">
 Mission interministérielle numérique responsable. s.&nbsp;d. <span>«&nbsp;Référentiel général d’écoconception de services numériques (RGESN) - 2024&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/">https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/</a>.
+</div>
+<div id="ref-unsplash-licence" class="csl-entry" role="listitem">
+Unsplash. s.&nbsp;d. <span>«&nbsp;License&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://unsplash.com/license">https://unsplash.com/license</a>.
 </div>
 <div id="ref-w3c-validateur" class="csl-entry" role="listitem">
 W3C. s.&nbsp;d. <span>«&nbsp;The W3C Markup Validation Service&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://validator.w3.org/">https://validator.w3.org/</a>.

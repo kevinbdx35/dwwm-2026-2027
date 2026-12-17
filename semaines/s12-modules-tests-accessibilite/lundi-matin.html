@@ -995,6 +995,7 @@ div.csl-indent {
   <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
   <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
   </ul></li>
+  <li><a href="#générer-la-documentation-avec-jsdoc" id="toc-générer-la-documentation-avec-jsdoc" class="nav-link" data-scroll-target="#générer-la-documentation-avec-jsdoc">Générer la documentation avec JSDoc</a></li>
   </ul></li>
   <li><a href="#exercices-les-modules-et-la-jsdoc" id="toc-exercices-les-modules-et-la-jsdoc" class="nav-link" data-scroll-target="#exercices-les-modules-et-la-jsdoc">Exercices — les modules et la JSDoc</a>
   <ul>
@@ -1008,6 +1009,7 @@ div.csl-indent {
   </ul></li>
   <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
   <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#jsdoc-mon-fichier" id="toc-jsdoc-mon-fichier" class="nav-link" data-scroll-target="#jsdoc-mon-fichier">Pour aller plus loin</a></li>
   <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
   <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   </ul></li>
@@ -1083,7 +1085,7 @@ div.csl-indent {
 <li>Découper un fichier trop long en plusieurs modules, avec <code translate="no">export</code> et <code translate="no">import</code>.</li>
 <li>Documenter une fonction en anglais avec JSDoc, et lire cette documentation dans VS Code.</li>
 </ul>
-<p><strong>Comment se passe la matinée.</strong> Vous tapez <code translate="no">export</code> et <code translate="no">import</code> depuis la semaine 8 : <code translate="no">app.js</code> importait les fonctions de <code translate="no">logic.js</code>, déjà découpées pour vous. Ce matin, c’est vous qui découpez. Un programme qui grandit ne tient plus dans un seul fichier : on le range en <strong>modules</strong>, un fichier par sujet, et on écrit au-dessus de chaque fonction ce qu’elle reçoit et ce qu’elle renvoie. C’est ce que le jury regardera dans votre code, jeudi.</p>
+<p><strong>Comment se passe la matinée.</strong> Vous tapez <code translate="no">export</code> et <code translate="no">import</code> depuis la semaine 8 : <code translate="no">app.js</code> importait les fonctions de <code translate="no">logic.js</code>, déjà découpées pour vous. Ce matin, c’est vous qui découpez. Un programme qui grandit ne tient plus dans un seul fichier : on le range en <strong>modules</strong>, un fichier par sujet, et on écrit au-dessus de chaque fonction ce qu’elle reçoit et ce qu’elle renvoie. C’est ce que le jury regardera dans votre code, la semaine du 11/01 (S13).</p>
 </section>
 <section id="matin-les-modules-es-export-import-et-jsdoc" class="level2">
 <h2 class="anchored" data-anchor-id="matin-les-modules-es-export-import-et-jsdoc">Matin — Les modules ES : export, import et JSDoc</h2>
@@ -1253,7 +1255,7 @@ div.csl-indent {
 <li>Écrite en anglais ; VS Code l’affiche au survol.</li>
 </ul>
 <p><strong>Pourquoi.</strong> Dans un module, on n’a pas le code de la fonction sous les yeux : on a son nom, dans la ligne <code translate="no">import</code>. Pour savoir ce qu’elle attend et ce qu’elle renvoie, sans ouvrir son fichier, on écrit une <a href="../../ressources/lexique.html#t-jsdoc">JSDoc</a> au-dessus d’elle.</p>
-<p><strong>Définition.</strong> Une JSDoc est un commentaire qui commence par <code translate="no">/**</code> (deux étoiles), placé juste au-dessus de la fonction. Une phrase dit ce que fait la fonction ; une ligne <code translate="no">@param {type} nom - description</code> par paramètre ; une ligne <code translate="no">@returns {type} description</code> pour le résultat <span class="citation" data-cites="jsdoc jsdoc-param jsdoc-returns">(<a href="#ref-jsdoc" role="doc-biblioref">JSDoc, s.&nbsp;d.-c</a>, <a href="#ref-jsdoc-param" role="doc-biblioref">s.&nbsp;d.-a</a>, <a href="#ref-jsdoc-returns" role="doc-biblioref">s.&nbsp;d.-b</a>)</span>. Les types les plus courants : <code translate="no">{string}</code>, <code translate="no">{number}</code>, <code translate="no">{boolean}</code>, <code translate="no">{object}</code>, <code translate="no">{object[]}</code> (un tableau d’objets), <code translate="no">{string[]}</code>. Comme tout le code du cours, elle s’écrit <strong>en anglais</strong>. VS Code la lit : survolez le nom de la fonction, même dans un autre fichier, et elle s’affiche.</p>
+<p><strong>Définition.</strong> Une JSDoc est un commentaire qui commence par <code translate="no">/**</code> (deux étoiles), placé juste au-dessus de la fonction. Une phrase dit ce que fait la fonction ; une ligne <code translate="no">@param {type} nom - description</code> par paramètre ; une ligne <code translate="no">@returns {type} description</code> pour le résultat <span class="citation" data-cites="jsdoc jsdoc-param jsdoc-returns">(<a href="#ref-jsdoc" role="doc-biblioref">JSDoc, s.&nbsp;d.-e</a>, <a href="#ref-jsdoc-param" role="doc-biblioref">s.&nbsp;d.-c</a>, <a href="#ref-jsdoc-returns" role="doc-biblioref">s.&nbsp;d.-d</a>)</span>. Les types les plus courants : <code translate="no">{string}</code>, <code translate="no">{number}</code>, <code translate="no">{boolean}</code>, <code translate="no">{object}</code>, <code translate="no">{object[]}</code> (un tableau d’objets), <code translate="no">{string[]}</code>. Comme tout le code du cours, elle s’écrit <strong>en anglais</strong>. VS Code la lit : survolez le nom de la fonction, même dans un autre fichier, et elle s’affiche.</p>
 </section>
 <section id="la-jsdoc-lexemple" class="level3">
 <h3 class="anchored" data-anchor-id="la-jsdoc-lexemple">La JSDoc, l’exemple</h3>
@@ -1458,6 +1460,32 @@ div.csl-indent {
 <p>Pour ceux qui ont validé l’étape avant les autres. Dans <code translate="no">filters.js</code>, ajoutez et exportez <code translate="no">inCity(museums, city)</code> (les musées d’une ville), avec sa JSDoc. Dans <code translate="no">app.js</code>, importez-la depuis <code translate="no">./filters.js</code> (dans la ligne <code translate="no">import</code> qui existe déjà), puis affichez les musées de <code translate="no">'Rennes'</code> à la place de ceux du Morbihan, et changez le titre de la page. <strong>Réussi si</strong> : la page affiche « 3 musées », puis « Écomusée de la Bintinais - Rennes », « Musée des beaux-arts - Rennes » et « Musée de Bretagne - Rennes ».</p>
 </section>
 </section>
+<section id="générer-la-documentation-avec-jsdoc" class="level3">
+<h3 class="anchored" data-anchor-id="générer-la-documentation-avec-jsdoc">Générer la documentation avec JSDoc</h3>
+<ul>
+<li>10 minutes : regardez le formateur, sans taper.</li>
+<li><code translate="no">npx jsdoc pas-a-pas-modules -r -d documentation</code></li>
+<li>Puis il ouvre <code translate="no">documentation/index.html</code>.</li>
+<li>Le site montre les mêmes informations que l’infobulle.</li>
+<li>TypeDoc fait la même chose pour TypeScript, on le verra en S24.</li>
+</ul>
+<p>L’infobulle de VS Code aide la personne qui a le code ouvert. L’outil JSDoc lit les mêmes commentaires et en fait un petit site, à lire dans le navigateur <span class="citation" data-cites="jsdoc-getting-started">(<a href="#ref-jsdoc-getting-started" role="doc-biblioref">JSDoc, s.&nbsp;d.-b</a>)</span>. La commande, lancée depuis <code translate="no">s12-exercices</code> <span class="citation" data-cites="jsdoc-commandline">(<a href="#ref-jsdoc-commandline" role="doc-biblioref">JSDoc, s.&nbsp;d.-a</a>)</span> :</p>
+<ul>
+<li><code translate="no">npx jsdoc</code> : télécharge l’outil, puis le lance, sans l’ajouter à <code translate="no">package.json</code> ;</li>
+<li><code translate="no">pas-a-pas-modules</code> : le dossier à lire ; <code translate="no">-r</code> : ses sous-dossiers aussi ;</li>
+<li><code translate="no">-d documentation</code> : le dossier où écrire le site.</li>
+</ul>
+<p>La page d’accueil, <code translate="no">documentation/index.html</code>, est presque vide : la liste des fonctions est dans le menu, à droite. Un clic sur <code translate="no">inDepartment</code> affiche ceci :</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-jsdoc-site-2x.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="La fonction inDepartment, dans le site généré : la phrase, les paramètres et le résultat de sa JSDoc."><img src="img/s12-jsdoc-site-2x.webp" class="img-fluid figure-img" alt="Page du site généré par JSDoc. En titre : inDepartment(museums, department), puis une flèche et le type du résultat, un tableau d'objets. Dessous, la phrase « Returns the museums of one department, in a new array. », un tableau des deux paramètres avec leur nom, leur type et leur description, le lien vers filters.js, puis le résultat : « the museums of this department »."></a></p>
+<figcaption>La fonction inDepartment, dans le site généré : la phrase, les paramètres et le résultat de sa JSDoc.</figcaption>
+</figure>
+</div>
+<p><code translate="no">Array.&lt;object&gt;</code> est l’écriture de l’outil pour <code translate="no">object[]</code> : un tableau d’objets. Le site se refait avec la même commande : le dossier <code translate="no">documentation/</code> ne va donc pas sur GitHub, sa place est dans le <code translate="no">.gitignore</code>.</p>
+<p>TypeDoc fait la même chose pour TypeScript <span class="citation" data-cites="typedoc">(<a href="#ref-typedoc" role="doc-biblioref">TypeDoc, s.&nbsp;d.</a>)</span>, on le verra en S24.</p>
+<p>Vous voulez l’essayer sur votre fichier ? C’est dans <a href="#jsdoc-mon-fichier">« Pour aller plus loin »</a>, en bas de la page.</p>
+</section>
 </section>
 <section id="exercices-les-modules-et-la-jsdoc" class="level2">
 <h2 class="anchored" data-anchor-id="exercices-les-modules-et-la-jsdoc">Exercices — les modules et la JSDoc</h2>
@@ -1518,13 +1546,13 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> affiche <code translate="no">Tests  3 passed</code>, la page affiche « 13 musées », puis treize lignes, de « Concarneau (Finistère) » à la dernière, sans erreur dans la console, et vous savez répondre aux trois questions de l’étape 6.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1-un-module-de-plus-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 375 px"><img src="img/resultats/m1-un-module-de-plus-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 375 pixels : le titre « Les villes des musées du Finistère », « 13 musées » en gras, puis la liste : Concarneau (Finistère), Quimper (Finistère), Ouessant (Finistère)…" width="375"></a></p>
+<p><a href="img/resultats/m1-un-module-de-plus-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px"><img src="img/resultats/m1-un-module-de-plus-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 375 pixels : le titre « Les villes des musées du Finistère », « 13 musées » en gras, puis la liste : Concarneau (Finistère), Quimper (Finistère), Ouessant (Finistère)…" width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1-un-module-de-plus-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 1280 px"><img src="img/resultats/m1-un-module-de-plus-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 1280 pixels : la même page centrée, avec la liste des treize villes du Finistère."></a></p>
+<p><a href="img/resultats/m1-un-module-de-plus-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 1280 px"><img src="img/resultats/m1-un-module-de-plus-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 1280 pixels : la même page centrée, avec la liste des treize villes du Finistère."></a></p>
 <figcaption>À 1280 px</figcaption>
 </figure>
 </div>
@@ -1571,13 +1599,13 @@ div.csl-indent {
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1b-les-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="m1b-les-domaines, à 375 px"><img src="img/resultats/m1b-les-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1b à 375 pixels : le titre « Les domaines du musée de Dinan », « musée de Dinan », puis quatre lignes sans puces, avec un trait bleu à gauche : Archéologie, Beaux-Arts, Ethnologie, Histoire." width="375"></a></p>
+<p><a href="img/resultats/m1b-les-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="m1b-les-domaines, à 375 px"><img src="img/resultats/m1b-les-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1b à 375 pixels : le titre « Les domaines du musée de Dinan », « musée de Dinan », puis quatre lignes sans puces, avec un trait bleu à gauche : Archéologie, Beaux-Arts, Ethnologie, Histoire." width="375"></a></p>
 <figcaption>m1b-les-domaines, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1c-le-telephone-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="m1c-le-telephone, à 375 px"><img src="img/resultats/m1c-le-telephone-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1c à 375 pixels : le titre « Appeler le musée de Dinan », « musée de Dinan », puis « Tél. 02 96 39 45 20 » en gras et en bleu." width="375"></a></p>
+<p><a href="img/resultats/m1c-le-telephone-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="m1c-le-telephone, à 375 px"><img src="img/resultats/m1c-le-telephone-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1c à 375 pixels : le titre « Appeler le musée de Dinan », « musée de Dinan », puis « Tél. 02 96 39 45 20 » en gras et en bleu." width="375"></a></p>
 <figcaption>m1c-le-telephone, à 375 px</figcaption>
 </figure>
 </div>
@@ -1618,7 +1646,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2-ranger-les-filtres.test.js</code> affiche <code translate="no">Tests  4 passed</code>, <code translate="no">app.js</code> ne contient plus aucune fonction de filtre, et la page affiche « 3 musées à Rennes », puis « 2 musées de Rennes avec le domaine Histoire ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m2-ranger-les-filtres-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px"><img src="img/resultats/m2-ranger-les-filtres-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2-ranger-les-filtres à 375 pixels : le titre « Les musées de Rennes », puis deux lignes en gras : « 3 musées à Rennes » et « 2 musées de Rennes avec le domaine Histoire »." width="375"></a></p>
+<p><a href="img/resultats/m2-ranger-les-filtres-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px"><img src="img/resultats/m2-ranger-les-filtres-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2-ranger-les-filtres à 375 pixels : le titre « Les musées de Rennes », puis deux lignes en gras : « 3 musées à Rennes » et « 2 musées de Rennes avec le domaine Histoire »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1725,7 +1753,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2b-un-departement.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et choisir « Morbihan » affiche « Morbihan : 10 musées ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m2b-un-departement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, Morbihan choisi"><img src="img/resultats/m2b-un-departement-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2b-un-departement à 375 pixels : le titre « Combien de musées par département ? », le label « Département » au-dessus de la liste déroulante sur « Morbihan », puis « Morbihan : 10 musées » en gras." width="375"></a></p>
+<p><a href="img/resultats/m2b-un-departement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px, Morbihan choisi"><img src="img/resultats/m2b-un-departement-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2b-un-departement à 375 pixels : le titre « Combien de musées par département ? », le label « Département » au-dessus de la liste déroulante sur « Morbihan », puis « Morbihan : 10 musées » en gras." width="375"></a></p>
 <figcaption>À 375 px, Morbihan choisi</figcaption>
 </figure>
 </div>
@@ -1844,7 +1872,7 @@ div.csl-indent {
 <li>Les paliers 2 et 3 non terminés.</li>
 <li>Le <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
 </ul>
-<p><strong>La JSDoc du projet n° 1</strong> (dépôt <code translate="no">explorateur-musees</code>). Elle vous servira jeudi, pour présenter votre code.</p>
+<p><strong>La JSDoc du projet n° 1</strong> (dépôt <code translate="no">explorateur-musees</code>). Elle vous servira la semaine du 11/01 (S13), pour présenter votre code.</p>
 <ol type="1">
 <li>Ouvrez votre dépôt <code translate="no">explorateur-musees</code> dans VS Code, puis <code translate="no">logic.js</code>.</li>
 <li>Au-dessus de chaque fonction exportée, écrivez sa JSDoc en anglais : une phrase, un <code translate="no">@param</code> par paramètre, un <code translate="no">@returns</code>.</li>
@@ -1853,6 +1881,20 @@ div.csl-indent {
 <li>Commit et push : <code translate="no">git commit -m "Ajoute la JSDoc des fonctions de logic.js"</code>.</li>
 </ol>
 <p><strong>Réussi si</strong> : chaque fonction exportée de <code translate="no">logic.js</code> a sa JSDoc, et l’infobulle de VS Code l’affiche dans <code translate="no">app.js</code>.</p>
+</section>
+<section id="jsdoc-mon-fichier" class="level3">
+<h3 class="anchored" data-anchor-id="jsdoc-mon-fichier">Pour aller plus loin</h3>
+<p><strong>Générer la documentation de votre fichier</strong> (10 min), comme dans la démonstration.</p>
+<ol type="1">
+<li>Ouvrez le <code translate="no">.gitignore</code> de <code translate="no">dwwm-tp</code> dans VS Code. Ajoutez une ligne à la fin : <code translate="no">documentation/</code>. Enregistrez.</li>
+<li>Depuis <code translate="no">s12-exercices</code>, lancez <code translate="no">npx jsdoc m1-un-module-de-plus/format.js -d documentation</code>. Pas de <code translate="no">-r</code> : vous donnez un seul fichier.</li>
+<li>Si le terminal demande <code translate="no">Ok to proceed? (y)</code>, tapez <code translate="no">y</code>, puis Entrée.</li>
+<li>Ouvrez <code translate="no">documentation/index.html</code> avec Live Preview, puis cliquez sur <code translate="no">placeLabel</code> dans le menu.</li>
+<li>Lancez <code translate="no">git status</code> : <code translate="no">documentation/</code> ne doit pas apparaître.</li>
+<li>Envoyez le <code translate="no">.gitignore</code> : <code translate="no">git add ../.gitignore</code>, <code translate="no">git commit -m "Ignore la documentation generee"</code>, <code translate="no">git push</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : le site affiche la phrase, le paramètre et le résultat que vous avez écrits au-dessus de <code translate="no">placeLabel</code>, et <code translate="no">git status</code> ne montre pas <code translate="no">documentation/</code>.</p>
+<p>Une fonction manque dans le menu ? Elle n’a pas de JSDoc, ou son commentaire ne commence pas par <code translate="no">/**</code>.</p>
 </section>
 <section id="débrief" class="level3">
 <h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
@@ -1865,14 +1907,20 @@ div.csl-indent {
 <section id="sources" class="level3">
 <h3 class="anchored" data-anchor-id="sources">Sources</h3>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-jsdoc-commandline" class="csl-entry" role="listitem">
+JSDoc. s.&nbsp;d.-a. <span>«&nbsp;Command-line arguments to JSDoc&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://jsdoc.app/about-commandline">https://jsdoc.app/about-commandline</a>.
+</div>
+<div id="ref-jsdoc-getting-started" class="csl-entry" role="listitem">
+JSDoc. s.&nbsp;d.-b. <span>«&nbsp;Getting Started with JSDoc 3&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://jsdoc.app/about-getting-started">https://jsdoc.app/about-getting-started</a>.
+</div>
 <div id="ref-jsdoc-param" class="csl-entry" role="listitem">
-JSDoc. s.&nbsp;d.-a. <span>«&nbsp;@param&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-param">https://jsdoc.app/tags-param</a>.
+JSDoc. s.&nbsp;d.-c. <span>«&nbsp;@param&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-param">https://jsdoc.app/tags-param</a>.
 </div>
 <div id="ref-jsdoc-returns" class="csl-entry" role="listitem">
-JSDoc. s.&nbsp;d.-b. <span>«&nbsp;@returns&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-returns">https://jsdoc.app/tags-returns</a>.
+JSDoc. s.&nbsp;d.-d. <span>«&nbsp;@returns&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/tags-returns">https://jsdoc.app/tags-returns</a>.
 </div>
 <div id="ref-jsdoc" class="csl-entry" role="listitem">
-JSDoc. s.&nbsp;d.-c. <span>«&nbsp;Use JSDoc: Index&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/">https://jsdoc.app/</a>.
+JSDoc. s.&nbsp;d.-e. <span>«&nbsp;Use JSDoc: Index&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://jsdoc.app/">https://jsdoc.app/</a>.
 </div>
 <div id="ref-mdn-export" class="csl-entry" role="listitem">
 MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;export - JavaScript&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export</a>.
@@ -1885,6 +1933,9 @@ MDN Web Docs. s.&nbsp;d.-c. <span>«&nbsp;Les modules JavaScript&nbsp;»</span>.
 </div>
 <div id="ref-datagouv-museofile" class="csl-entry" role="listitem">
 Ministère de la Culture. s.&nbsp;d. <span>«&nbsp;Répertoire des Musées de France : base Muséofile&nbsp;»</span>. Consulté le 12 novembre 2026. <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile">https://www.data.gouv.fr/datasets/musees-de-france-base-museofile</a>.
+</div>
+<div id="ref-typedoc" class="csl-entry" role="listitem">
+TypeDoc. s.&nbsp;d. <span>«&nbsp;TypeDoc&nbsp;»</span>. Consulté le 16 décembre 2026. <a href="https://typedoc.org/">https://typedoc.org/</a>.
 </div>
 </div>
 
