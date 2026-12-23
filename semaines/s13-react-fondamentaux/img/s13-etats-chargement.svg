@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">Les états d&#x27;un chargement</title>
+<desc id="d">L&#x27;état commence à loading : la page affiche « Chargement... ». Quand la promesse est tenue (.then), l&#x27;état passe à success et la page affiche la liste des musées, ou « Aucun musée. » si la liste est vide. Quand elle est rompue (.catch), l&#x27;état passe à error et la page affiche « Impossible de charger les musées. ». Le nettoyage met ignore à true : une réponse arrivée trop tard est jetée. Un seul état, qui a toujours une seule de ces formes.</desc>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
+<rect width="1200" height="610" fill="#ffffff"/>
+<rect x="40" y="200" width="300" height="160" rx="14" fill="#faf7f2" stroke="#1d4ed8" stroke-width="3"/>
+<text x="190.0" y="272" font-size="30" text-anchor="middle" fill="#1d2430">loading</text>
+<text x="190.0" y="309" font-size="30" text-anchor="middle" fill="#1d2430">« Chargement... »</text>
+<rect x="480" y="40" width="330" height="150" rx="14" fill="#faf7f2" stroke="#1f6f3a" stroke-width="3"/>
+<text x="645.0" y="107" font-size="30" text-anchor="middle" fill="#1d2430">success</text>
+<text x="645.0" y="144" font-size="30" text-anchor="middle" fill="#1d2430">la liste des musées</text>
+<rect x="480" y="370" width="330" height="150" rx="14" fill="#faf7f2" stroke="#9b1c1c" stroke-width="3"/>
+<text x="645.0" y="418" font-size="30" text-anchor="middle" fill="#1d2430">error</text>
+<text x="645.0" y="456" font-size="30" text-anchor="middle" fill="#1d2430">« Impossible de</text>
+<text x="645.0" y="493" font-size="30" text-anchor="middle" fill="#1d2430">charger... »</text>
+<rect x="900" y="40" width="260" height="150" rx="14" fill="#faf7f2" stroke="#1d2430" stroke-width="3"/>
+<text x="1030.0" y="107" font-size="30" text-anchor="middle" fill="#1d2430">liste vide</text>
+<text x="1030.0" y="144" font-size="30" text-anchor="middle" fill="#1d2430">« Aucun musée. »</text>
+<line x1="340" y1="250" x2="478" y2="130" stroke="#1f6f3a" stroke-width="3" marker-end="url(#f)"/>
+<text x="380" y="165" font-size="28" text-anchor="middle" fill="#1f6f3a">.then</text>
+<line x1="340" y1="310" x2="478" y2="430" stroke="#9b1c1c" stroke-width="3" marker-end="url(#f)"/>
+<text x="380" y="410" font-size="28" text-anchor="middle" fill="#9b1c1c">.catch</text>
+<line x1="810" y1="115" x2="898" y2="115" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<text x="855" y="100" font-size="26" text-anchor="middle" fill="#1d2430">[ ]</text>
+<rect x="860" y="300" width="300" height="150" rx="14" fill="#faf7f2" stroke="#8a3b12" stroke-width="3"/>
+<text x="1010.0" y="367" font-size="30" text-anchor="middle" fill="#1d2430">nettoyage :</text>
+<text x="1010.0" y="404" font-size="30" text-anchor="middle" fill="#1d2430">ignore = true</text>
+<text x="1010" y="490" font-size="26" text-anchor="middle" fill="#8a3b12">une réponse tardive</text>
+<text x="1010" y="522" font-size="26" text-anchor="middle" fill="#8a3b12">est jetée</text>
+<text x="600" y="585" font-size="28" text-anchor="middle" fill="#1d2430">Un seul état, qui a toujours une seule de ces formes.</text>
+
+</svg>

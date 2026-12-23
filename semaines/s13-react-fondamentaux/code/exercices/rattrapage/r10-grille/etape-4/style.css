@@ -1,0 +1,114 @@
+/* R10 — La grille d'un magazine. Déjà écrit : la page, les couleurs, les boîtes.
+   Vous écrivez À LA FIN du fichier, sous la dernière ligne. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1d2433;
+  background: #f4f1ea;
+}
+
+.magazine,
+.mosaique {
+  max-width: 64rem;
+  margin: 0 auto 2rem;
+}
+
+.titre {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.photo {
+  margin: 0;
+}
+
+.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 14rem;
+  color: #ffffff;
+  background: #2d4a7a;
+}
+
+.texte,
+.infos {
+  margin: 0;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.infos h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.vignette {
+  padding: 1rem;
+  font-weight: 700;
+  color: #1d2433;
+  background: #e3b448;
+}
+
+.vignette-une {
+  color: #ffffff;
+  background: #a23b2a;
+}
+
+/* display grid : la page du magazine devient une grille */
+.magazine {
+  display: grid;
+  /* gap : 1rem entre les cases */
+  gap: 1rem;
+}
+
+/* Sur grand écran seulement : la mise en page du magazine */
+@media (min-width: 64rem) {
+  .magazine {
+    /* Deux colonnes : la gauche deux fois plus large */
+    grid-template-columns: 2fr 1fr;
+    /* Les zones, rangée par rangée, avec leurs noms */
+    grid-template-areas:
+      "titre titre"
+      "photo texte"
+      "photo infos";
+  }
+}
+
+/* Chaque case choisit sa zone (grand écran seulement) */
+@media (min-width: 64rem) {
+  /* grid-area : le titre va dans la zone titre */
+  .titre {
+    grid-area: titre;
+  }
+  /* La photo occupe la zone photo, sur deux rangées */
+  .photo {
+    grid-area: photo;
+  }
+  /* Le texte, en haut à droite */
+  .texte {
+    grid-area: texte;
+  }
+  /* Les infos, en bas à droite */
+  .infos {
+    grid-area: infos;
+  }
+}
+
+/* La mosaïque : une grille de trois colonnes */
+.mosaique {
+  display: grid;
+  /* Trois colonnes de même largeur */
+  grid-template-columns: repeat(3, 1fr);
+  /* grid-template-rows : deux rangées de 8rem */
+  grid-template-rows: repeat(2, 8rem);
+  /* 0.5rem entre les vignettes */
+  gap: 0.5rem;
+}

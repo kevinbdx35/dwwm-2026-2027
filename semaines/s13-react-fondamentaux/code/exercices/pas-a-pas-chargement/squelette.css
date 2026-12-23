@@ -1,0 +1,61 @@
+/* Look of the loading skeleton (variante « Un squelette »): provided, do not change. */
+
+/* Hidden on the screen, still read by screen readers */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One grey bar per line, as high as a line of the real list: nothing moves when the data arrives */
+.squelette {
+  list-style: none;
+}
+
+.squelette li {
+  display: flex;
+  align-items: center;
+  height: 1.5em;
+}
+
+.squelette li::before {
+  content: '';
+  width: 9rem;
+  height: 0.75em;
+  border-radius: 0.25rem;
+  background: #c9c1b2;
+}
+
+.squelette li:nth-child(2) {
+  opacity: 0.8;
+}
+
+.squelette li:nth-child(2)::before {
+  width: 7rem;
+}
+
+.squelette li:nth-child(3) {
+  opacity: 0.6;
+}
+
+.squelette li:nth-child(3)::before {
+  width: 10rem;
+}
+
+/* The bars breathe, only for those who accept animations */
+@media (prefers-reduced-motion: no-preference) {
+  .squelette li::before {
+    animation: squelette-respire 900ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes squelette-respire {
+  to {
+    opacity: 0.45;
+  }
+}

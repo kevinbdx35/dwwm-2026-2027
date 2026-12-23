@@ -1,0 +1,10 @@
+/* A card: white, with a blue line on the left */
+.carte {
+  /* White background */
+  background: #ffffff;
+  /* The blue line on the left */
+  border-left: 4px solid #0b5394;
+  /* Space inside and between the cards */
+  padding: 1rem;
+  margin-block: 1rem;
+}

@@ -1,0 +1,44 @@
+/* Les polices du guide de style, dans public/fonts */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../..fonts/EBGaramond-Variable-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* EB Garamond en italique : la légende, le nom du magazine */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../..fonts/EBGaramond-MediumItalic-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../../../../../..fonts/Manrope-Variable-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Les couleurs, les espaces et les polices du guide de style */
+:root {
+  --couleur-encre: #15171a;
+  --couleur-discret: #595e66;
+  --couleur-papier: #fcfcfa;
+  --couleur-blanc: #ffffff;
+  --couleur-tomate: #c8371f;
+  --couleur-feuille: #2c6a37;
+  --couleur-feuille-fonce: #173a22;
+  --couleur-sur-feuille: #f4f6f1;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --espace-tres-grand: 4rem;
+  --police-titre: "EB Garamond", Georgia, serif;
+  --police-texte: "Manrope", Arial, sans-serif;
+}
+
+/* Palier 1 : écrivez vos règles sous cette ligne */

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img" aria-labelledby="s13-props-t s13-props-d">
+  <title id="s13-props-t">Les props : le parent donne les valeurs, le composant les affiche</title>
+  <desc id="s13-props-d">En haut, App.jsx, le parent, utilise trois fois MuseumCard avec des props différentes : name="musée de Dinan" city="Dinan" ; name="Maison des marées" city="Concarneau" ; name="musée de Bretagne" city="Rennes". Trois flèches descendent vers trois cartes affichées : musée de Dinan, Ville : Dinan ; Maison des marées, Ville : Concarneau ; musée de Bretagne, Ville : Rennes. En dessous : un seul composant, MuseumCard({ name, city }), trois cartes.</desc>
+  <defs><marker id="s13-props-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker></defs>
+  <rect x="0" y="0" width="1000" height="525" fill="#ffffff"/>
+  <rect x="20" y="20" width="960" height="190" rx="12" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+  <text xml:space="preserve" x="500" y="62" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">App.jsx (le parent)</text>
+  <text xml:space="preserve" x="40" y="110" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">&lt;MuseumCard name="musée de Dinan" city="Dinan" /&gt;</text>
+  <text xml:space="preserve" x="40" y="148" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">&lt;MuseumCard name="Maison des marées" city="Concarneau" /&gt;</text>
+  <text xml:space="preserve" x="40" y="186" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">&lt;MuseumCard name="musée de Bretagne" city="Rennes" /&gt;</text>
+  <line x1="170" y1="214" x2="170" y2="262" stroke="#17703a" stroke-width="4" marker-end="url(#s13-props-arrow)"/>
+  <rect x="20" y="270" width="300" height="190" rx="12" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+  <text xml:space="preserve" x="170" y="318" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">musée</text>
+  <text xml:space="preserve" x="170" y="356" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">de Dinan</text>
+  <text xml:space="preserve" x="170" y="410" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">Ville : Dinan</text>
+  <line x1="500" y1="214" x2="500" y2="262" stroke="#17703a" stroke-width="4" marker-end="url(#s13-props-arrow)"/>
+  <rect x="350" y="270" width="300" height="190" rx="12" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+  <text xml:space="preserve" x="500" y="318" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">musée</text>
+  <text xml:space="preserve" x="500" y="356" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">de la pêche</text>
+  <text xml:space="preserve" x="500" y="410" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">Ville : Concarneau</text>
+  <line x1="830" y1="214" x2="830" y2="262" stroke="#17703a" stroke-width="4" marker-end="url(#s13-props-arrow)"/>
+  <rect x="680" y="270" width="300" height="190" rx="12" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+  <text xml:space="preserve" x="830" y="318" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">musée</text>
+  <text xml:space="preserve" x="830" y="356" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1d2433" text-anchor="middle">de Bretagne</text>
+  <text xml:space="preserve" x="830" y="410" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">Ville : Rennes</text>
+  <text xml:space="preserve" x="500" y="505" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">Un seul composant, MuseumCard({ name, city }) : trois cartes.</text>
+</svg>

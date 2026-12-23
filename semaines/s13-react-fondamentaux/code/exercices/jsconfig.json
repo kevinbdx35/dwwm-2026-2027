@@ -1,0 +1,16 @@
+{
+  // Settings for VS Code: files that start with // @ts-check are checked with the types of their JSDoc.
+  // Nothing to install or run: the check happens in the editor. The tests check the behaviour.
+  "compilerOptions": {
+    "checkJs": false,
+    "target": "es2024",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": [],
+    "skipLibCheck": true
+  },
+  "include": ["**/*.js", "**/*.jsx"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-labelledby="s13-jsx-composant-t s13-jsx-composant-d">
+  <title id="s13-jsx-composant-t">Un composant : une fonction qui renvoie du JSX, que React change en HTML</title>
+  <desc id="s13-jsx-composant-d">À gauche, le fichier MuseumCard.jsx : function MuseumCard, qui renvoie un article de className carte, avec un titre h2 qui contient l'expression museum.name entre accolades. Une flèche va vers la droite : dans la page, un élément article de class carte, avec le titre h2 « musée de Dinan ». className devient class ; l'expression entre accolades devient sa valeur. En dessous : App.jsx écrit &lt;MuseumCard /&gt; : React appelle la fonction et place son HTML dans la page.</desc>
+  <defs><marker id="s13-jsx-composant-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker></defs>
+  <rect x="0" y="0" width="1000" height="530" fill="#ffffff"/>
+  <rect x="20" y="30" width="470" height="390" rx="12" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+  <text xml:space="preserve" x="255" y="75" font-size="28" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#1f5fbf" text-anchor="middle">MuseumCard.jsx</text>
+  <text xml:space="preserve" x="40" y="120" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">function MuseumCard() {</text>
+  <text xml:space="preserve" x="40" y="157" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">  return (</text>
+  <text xml:space="preserve" x="40" y="194" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">  &lt;article</text>
+  <text xml:space="preserve" x="40" y="231" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">   className="carte"&gt;</text>
+  <text xml:space="preserve" x="40" y="268" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">   &lt;h2&gt;{museum.name}&lt;/h2&gt;</text>
+  <text xml:space="preserve" x="40" y="305" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">  &lt;/article&gt;</text>
+  <text xml:space="preserve" x="40" y="342" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">  );</text>
+  <text xml:space="preserve" x="40" y="379" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">}</text>
+  <rect x="510" y="30" width="470" height="390" rx="12" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+  <text xml:space="preserve" x="745" y="75" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">Dans la page</text>
+  <text xml:space="preserve" x="530" y="120" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">&lt;article</text>
+  <text xml:space="preserve" x="530" y="157" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start"> class="carte"&gt;</text>
+  <text xml:space="preserve" x="530" y="194" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start"> &lt;h2&gt;</text>
+  <text xml:space="preserve" x="530" y="231" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">  musée de Dinan</text>
+  <text xml:space="preserve" x="530" y="268" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start"> &lt;/h2&gt;</text>
+  <text xml:space="preserve" x="530" y="305" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1d2433" text-anchor="start">&lt;/article&gt;</text>
+  <line x1="470" y1="230" x2="528" y2="230" stroke="#17703a" stroke-width="4" marker-end="url(#s13-jsx-composant-arrow)"/>
+  <text xml:space="preserve" x="500" y="470" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">App.jsx écrit &lt;MuseumCard /&gt; : React appelle la fonction</text>
+  <text xml:space="preserve" x="500" y="510" font-size="26" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">et place son HTML dans la page.</text>
+</svg>

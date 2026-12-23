@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">Des données incomplètes : ?. et ??</title>
+<desc id="d">Trois cas, de gauche à droite : les données reçues, le code, ce que montre la page. Premier cas : contact est présent, avec un téléphone ; museum.contact?.phone donne 02 96 39 45 20, affiché dans la page. Deuxième cas : contact est absent ; ?. s'arrête et donne undefined, puis ?? remplace undefined par le texte de secours « Téléphone non communiqué ». Troisième cas : contact est absent et le code écrit contact.phone, sans ?. ; JavaScript lève une TypeError et la page plante.</desc>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="190" y="34" font-size="26" text-anchor="middle" fill="#4a5363">les données</text>
+<text x="600" y="34" font-size="26" text-anchor="middle" fill="#4a5363">le code</text>
+<text x="1010" y="34" font-size="26" text-anchor="middle" fill="#4a5363">la page</text>
+<rect x="30" y="55" width="320" height="130" rx="14" fill="#faf7f2" stroke="#1f6f3a" stroke-width="3"/>
+<text x="190" y="110" font-size="28" text-anchor="middle" fill="#1d2430">contact présent</text>
+<text x="190" y="148" font-size="28" text-anchor="middle" fill="#1d2430">02 96 39 45 20</text>
+<line x1="355" y1="120" x2="840" y2="120" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<text x="600" y="104" font-size="28" text-anchor="middle" fill="#1d2430" font-family="ui-monospace, monospace">contact?.phone</text>
+<rect x="850" y="55" width="320" height="130" rx="14" fill="#faf7f2" stroke="#1f6f3a" stroke-width="3"/>
+<text x="1010" y="130" font-size="28" text-anchor="middle" fill="#1d2430">02 96 39 45 20</text>
+<rect x="30" y="215" width="320" height="130" rx="14" fill="#faf7f2" stroke="#1d4ed8" stroke-width="3"/>
+<text x="190" y="270" font-size="28" text-anchor="middle" fill="#1d2430">contact absent</text>
+<text x="190" y="308" font-size="28" text-anchor="middle" fill="#1d2430">(undefined)</text>
+<line x1="355" y1="280" x2="840" y2="280" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<text x="600" y="264" font-size="28" text-anchor="middle" fill="#1d2430">?. s'arrête : undefined</text>
+<text x="600" y="318" font-size="28" text-anchor="middle" fill="#1d2430">?? : le texte de secours</text>
+<rect x="850" y="215" width="320" height="130" rx="14" fill="#faf7f2" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1010" y="270" font-size="28" text-anchor="middle" fill="#1d2430">Téléphone</text>
+<text x="1010" y="308" font-size="28" text-anchor="middle" fill="#1d2430">non communiqué</text>
+<rect x="30" y="375" width="320" height="130" rx="14" fill="#faf7f2" stroke="#b91c1c" stroke-width="3"/>
+<text x="190" y="430" font-size="28" text-anchor="middle" fill="#1d2430">contact absent</text>
+<text x="190" y="468" font-size="28" text-anchor="middle" fill="#1d2430">(undefined)</text>
+<line x1="355" y1="440" x2="840" y2="440" stroke="#b91c1c" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#f)"/>
+<text x="600" y="424" font-size="28" text-anchor="middle" fill="#1d2430">contact.phone, sans ?.</text>
+<rect x="850" y="375" width="320" height="130" rx="14" fill="#fdf0f0" stroke="#b91c1c" stroke-width="3"/>
+<text x="1010" y="430" font-size="28" text-anchor="middle" fill="#1d2430">TypeError :</text>
+<text x="1010" y="468" font-size="28" text-anchor="middle" fill="#1d2430">la page plante</text>
+<text x="600" y="545" font-size="26" text-anchor="middle" fill="#4a5363">?. lit sans planter ; ?? remplace null ou undefined par une valeur de secours</text>
+</svg>

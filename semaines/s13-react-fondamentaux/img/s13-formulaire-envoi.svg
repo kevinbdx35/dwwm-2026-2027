@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">Le formulaire contrôlé et sa soumission</title>
+<desc id="d">En haut, la saisie : le visiteur tape ; onChange met l&#x27;état name à jour ; le champ affiche value, la valeur de l&#x27;état. En bas, l&#x27;envoi : onSubmit appelle handleSubmit, qui commence par preventDefault ; un nom vide affiche le message relié au champ et s&#x27;arrête. Sinon, status passe à sending : le bouton est désactivé pendant await bookVisit. Ensuite, deux issues : success, un message role status ; error, un message role alert.</desc>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
+<rect width="1200" height="660" fill="#ffffff"/>
+<text x="40" y="44" font-size="28" font-weight="bold" fill="#8a3b12">1. La saisie</text>
+<rect x="40" y="70" width="340" height="140" rx="14" fill="#faf7f2" stroke="#1d2430" stroke-width="3"/>
+<text x="210.0" y="132.6" font-size="27" text-anchor="middle" fill="#1d2430">Le visiteur</text>
+<text x="210.0" y="166.3" font-size="27" text-anchor="middle" fill="#1d2430">tape « Camille »</text>
+<rect x="430" y="70" width="340" height="140" rx="14" fill="#faf7f2" stroke="#1d2430" stroke-width="3"/>
+<text x="600.0" y="132.6" font-size="27" text-anchor="middle" fill="#1d2430">onChange :</text>
+<text x="600.0" y="166.3" font-size="27" text-anchor="middle" fill="#1d2430">setName(…)</text>
+<rect x="820" y="70" width="340" height="140" rx="14" fill="#faf7f2" stroke="#1d2430" stroke-width="3"/>
+<text x="990.0" y="132.8" font-size="26" text-anchor="middle" fill="#1d2430">value={name} :</text>
+<text x="990.0" y="165.3" font-size="26" text-anchor="middle" fill="#1d2430">le champ affiche l’état</text>
+<line x1="380" y1="140" x2="428" y2="140" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<line x1="770" y1="140" x2="818" y2="140" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<path d="M990 210 L990 250 L210 250 L210 214" fill="none" stroke="#1d2430" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#f)"/>
+<text x="600" y="240" font-size="26" text-anchor="middle" fill="#1d2430">à chaque frappe, React redessine</text>
+<text x="40" y="318" font-size="28" font-weight="bold" fill="#8a3b12">2. L’envoi</text>
+<rect x="40" y="340" width="340" height="190" rx="14" fill="#faf7f2" stroke="#8a3b12" stroke-width="3"/>
+<text x="210.0" y="396.9" font-size="26" text-anchor="middle" fill="#1d2430">onSubmit :</text>
+<text x="210.0" y="428.1" font-size="26" text-anchor="middle" fill="#1d2430">preventDefault()</text>
+<text x="210.0" y="459.4" font-size="26" text-anchor="middle" fill="#1d2430">nom vide : message</text>
+<text x="210.0" y="490.6" font-size="26" text-anchor="middle" fill="#1d2430">relié, on s’arrête</text>
+<rect x="430" y="340" width="340" height="190" rx="14" fill="#faf7f2" stroke="#8a3b12" stroke-width="3"/>
+<text x="600.0" y="411.6" font-size="26" text-anchor="middle" fill="#1d2430">status = sending</text>
+<text x="600.0" y="444.1" font-size="26" text-anchor="middle" fill="#1d2430">bouton désactivé</text>
+<text x="600.0" y="476.6" font-size="26" text-anchor="middle" fill="#1d2430">await bookVisit()</text>
+<rect x="820" y="330" width="340" height="120" rx="14" fill="#faf7f2" stroke="#1f6f3f" stroke-width="3"/>
+<text x="990.0" y="382.9" font-size="26" text-anchor="middle" fill="#1d2430">success :</text>
+<text x="990.0" y="415.4" font-size="26" text-anchor="middle" fill="#1d2430">role=&quot;status&quot;</text>
+<rect x="820" y="480" width="340" height="120" rx="14" fill="#faf7f2" stroke="#9b1c1c" stroke-width="3"/>
+<text x="990.0" y="532.9" font-size="26" text-anchor="middle" fill="#1d2430">error :</text>
+<text x="990.0" y="565.4" font-size="26" text-anchor="middle" fill="#1d2430">role=&quot;alert&quot;</text>
+<line x1="380" y1="435" x2="428" y2="435" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<line x1="770" y1="410" x2="818" y2="395" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+<line x1="770" y1="460" x2="818" y2="535" stroke="#1d2430" stroke-width="3" marker-end="url(#f)"/>
+</svg>

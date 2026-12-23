@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-labelledby="s13-loupe-methode-t s13-loupe-methode-d">
+  <title id="s13-loupe-methode-t">Lire, prouver, corriger : la méthode pour un code généré</title>
+  <desc id="s13-loupe-methode-d">Trois étapes, de gauche à droite. 1. Lire : la spécification, puis la grille de critique. 2. Prouver : écrire un test qui échoue, rouge. 3. Corriger : modifier le code, puis relancer les tests, tout au vert. En dessous, en rouge, l'exemple du matin : escapeHtml('&lt;') renvoie '&amp;amp;lt;'. Le code est plausible : il tourne, sans erreur, et il est faux. Le test le prouve.</desc>
+  <defs><marker id="s13-loupe-methode-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker></defs>
+  <rect x="0" y="0" width="1000" height="480" fill="#ffffff"/>
+  <rect x="20" y="30" width="300" height="210" rx="12" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+  <text xml:space="preserve" x="170" y="85" font-size="32" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">1. Lire</text>
+  <text xml:space="preserve" x="170" y="145" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">la spécification,</text>
+  <text xml:space="preserve" x="170" y="190" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">puis la grille</text>
+  <rect x="350" y="30" width="300" height="210" rx="12" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+  <text xml:space="preserve" x="500" y="85" font-size="32" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">2. Prouver</text>
+  <text xml:space="preserve" x="500" y="145" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">un test qui</text>
+  <text xml:space="preserve" x="500" y="190" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">échoue (rouge)</text>
+  <rect x="680" y="30" width="300" height="210" rx="12" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+  <text xml:space="preserve" x="830" y="85" font-size="32" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">3. Corriger</text>
+  <text xml:space="preserve" x="830" y="145" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">relancer :</text>
+  <text xml:space="preserve" x="830" y="190" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">tout au vert</text>
+  <line x1="322" y1="135" x2="346" y2="135" stroke="#17703a" stroke-width="4" marker-end="url(#s13-loupe-methode-arrow)"/>
+  <line x1="652" y1="135" x2="676" y2="135" stroke="#17703a" stroke-width="4" marker-end="url(#s13-loupe-methode-arrow)"/>
+  <rect x="20" y="290" width="960" height="170" rx="12" fill="#fdf0f0" stroke="#a4262c" stroke-width="3"/>
+  <text xml:space="preserve" x="500" y="345" font-size="28" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#a4262c" text-anchor="middle">escapeHtml('&lt;') renvoie '&amp;amp;lt;'</text>
+  <text xml:space="preserve" x="500" y="395" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">plausible : il tourne, sans erreur...</text>
+  <text xml:space="preserve" x="500" y="440" font-size="28" font-family="Atkinson Hyperlegible, DejaVu Sans, Arial, sans-serif" fill="#1d2433" text-anchor="middle">... et il est faux. Le test le prouve.</text>
+</svg>

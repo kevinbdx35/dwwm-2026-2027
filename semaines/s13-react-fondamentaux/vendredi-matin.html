@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Vendredi 15/01, matin — Veille · charger des données (chargement, erreur) – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s13-react-fondamentaux/vendredi-apres-midi.html" rel="next">
+<link href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s11-ecf-periode-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — C4 - ECF de la période 1 · projet #1 en ligne · JSON et localStorage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, matin — Page blanche · projet n° 1 : finaliser (US-1 à US-4, README, captures)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, après-midi — Projet n° 1 : en ligne sur GitHub Pages · révisions de l’ECF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 15/12 — ECF : épreuve écrite et live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 16/12 — Soutien : erreurs fréquentes de l’ECF · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, matin — JSON et localStorage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, après-midi — Projet n° 1 : les favoris, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, matin — Veille · favoris, démo · bilan de la période 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, après-midi — Pas de cours : défi des vacances</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, matin — Vitest : écrire ses tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, après-midi — Vitest : consolidation · le jeu d’essai</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 06/01 — Soutien post-ECF · autonomie : RGPD, mentions légales, licences et éco-conception</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, matin — L’accessibilité (RGAA, lecteur d’écran, WAVE, axe)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, après-midi — Accessibilité : consolidation · audit du projet n° 1, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, matin — Veille · référencement : être trouvé (title, description, titres)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s13-react-fondamentaux/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — C4 - React (fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 11/01, matin — Lire, tester et critiquer du code généré</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 11/01, après-midi — Vite, puis composants et JSX (1/2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, matin — Consolidation du JSX, puis les props</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, après-midi — Les props, suite : le morpion de react.dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 13/01 — useState, rendu conditionnel, listes et clés · autonomie : R10 et parcours</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 14/01, matin — Le formulaire contrôlé et sa soumission</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 15/01, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#veille-les-paquets-inventés-par-lia-30-min" id="toc-veille-les-paquets-inventés-par-lia-30-min" class="nav-link" data-scroll-target="#veille-les-paquets-inventés-par-lia-30-min">Veille — Les paquets inventés par l’IA (30 min)</a>
+  <ul>
+  <li><a href="#en-groupe-15-min" id="toc-en-groupe-15-min" class="nav-link" data-scroll-target="#en-groupe-15-min">En groupe (15 min)</a></li>
+  <li><a href="#mise-en-commun-et-journal-de-veille-15-min" id="toc-mise-en-commun-et-journal-de-veille-15-min" class="nav-link" data-scroll-target="#mise-en-commun-et-journal-de-veille-15-min">Mise en commun et journal de veille (15 min)</a></li>
+  </ul></li>
+  <li><a href="#matin-charger-des-données" id="toc-matin-charger-des-données" class="nav-link" data-scroll-target="#matin-charger-des-données">Matin — charger des données</a>
+  <ul>
+  <li><a href="#rappel-5-min" id="toc-rappel-5-min" class="nav-link" data-scroll-target="#rappel-5-min">Rappel (5 min)</a></li>
+  <li><a href="#page-blanche" id="toc-page-blanche" class="nav-link" data-scroll-target="#page-blanche">Page blanche (10 min, puis 5 min de correction)</a></li>
+  <li><a href="#apport-charger" id="toc-apport-charger" class="nav-link" data-scroll-target="#apport-charger">Charger des données dans un effet (15 min)</a></li>
+  <li><a href="#un-chargement-en-image" id="toc-un-chargement-en-image" class="nav-link" data-scroll-target="#un-chargement-en-image">Un chargement, en image</a></li>
+  <li><a href="#charger-lexemple-minimal" id="toc-charger-lexemple-minimal" class="nav-link" data-scroll-target="#charger-lexemple-minimal">Charger — l’exemple minimal</a></li>
+  <li><a href="#charger-attention-et-vérification" id="toc-charger-attention-et-vérification" class="nav-link" data-scroll-target="#charger-attention-et-vérification">Charger — attention et vérification</a></li>
+  <li><a href="#pas-a-pas" id="toc-pas-a-pas" class="nav-link" data-scroll-target="#pas-a-pas">Pas à pas ensemble — Les musées, chargés (30 min)</a>
+  <ul class="collapse">
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#apport-chainage-optionnel" id="toc-apport-chainage-optionnel" class="nav-link" data-scroll-target="#apport-chainage-optionnel">Des données incomplètes : <code translate="no">?.</code> (5 min)</a></li>
+  <li><a href="#et-en-image" id="toc-et-en-image" class="nav-link" data-scroll-target="#et-en-image"><code translate="no">?.</code> et <code translate="no">??</code>, en image</a></li>
+  <li><a href="#lexemple-minimal" id="toc-lexemple-minimal" class="nav-link" data-scroll-target="#lexemple-minimal"><code translate="no">?.</code>, l’exemple minimal</a></li>
+  </ul></li>
+  <li><a href="#exercices-charger-des-données" id="toc-exercices-charger-des-données" class="nav-link" data-scroll-target="#exercices-charger-des-données">Exercices — charger des données</a>
+  <ul>
+  <li><a href="#palier-1-f1" id="toc-palier-1-f1" class="nav-link" data-scroll-target="#palier-1-f1">Palier 1 — La fiche d’un musée (15 min)</a></li>
+  <li><a href="#palier-1-entraînement-charger" id="toc-palier-1-entraînement-charger" class="nav-link" data-scroll-target="#palier-1-entraînement-charger">Palier 1 : entraînement — charger</a></li>
+  <li><a href="#palier-2-les-stages-du-club-avec-réessayer" id="toc-palier-2-les-stages-du-club-avec-réessayer" class="nav-link" data-scroll-target="#palier-2-les-stages-du-club-avec-réessayer">Palier 2 — Les stages du club, avec « Réessayer »</a></li>
+  <li><a href="#palier-3-la-réponse-périmée" id="toc-palier-3-la-réponse-périmée" class="nav-link" data-scroll-target="#palier-3-la-réponse-périmée">Palier 3 — La réponse périmée</a></li>
+  <li><a href="#palier-3-améliorer-le-compteur-des-musées" id="toc-palier-3-améliorer-le-compteur-des-musées" class="nav-link" data-scroll-target="#palier-3-améliorer-le-compteur-des-musées">Palier 3 — Améliorer : le compteur des musées</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="vendredi-matin.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="vendredi-matin.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">vendredi 15 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · résolution de problème · apprendre en continu (veille, anglais)<br> <strong>Livrable</strong> : l’entrée du jour dans votre journal de veille ; la page blanche faite seul ; le pas à pas <code translate="no">pas-a-pas-chargement</code> envoyé sur GitHub ; <code translate="no">npx vitest run f1-fiche-d-un-musee.test.jsx</code> au vert.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>La veille du vendredi, consignée dans votre journal.</li>
+<li>Le pas à pas « Les musées, chargés », fait avec le groupe, jusqu’à l’étape 5.</li>
+<li>Le palier 1 : <code translate="no">npx vitest run f1-fiche-d-un-musee.test.jsx</code> au vert.</li>
+</ul>
+<p>Les paliers 2 et 3, puis la rubrique « Si le temps le permet », sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Vérifier qu’un paquet proposé par une IA existe, avant de l’installer.</li>
+<li>Charger des données dans un effet, et afficher chaque état : chargement, erreur, vide, liste.</li>
+<li>Ignorer une réponse qui arrive trop tard, avec le drapeau <code translate="no">ignore</code>.</li>
+<li>Afficher une donnée parfois absente sans faire planter la page, avec <code translate="no">?.</code> et <code translate="no">??</code>.</li>
+</ul>
+<p><strong>Comment se passe la matinée.</strong> D’abord la veille, puis la page blanche. Puis une notion, simple : <strong>charger des données</strong> dans un composant React. <code translate="no">fetch</code>, les promesses et les états d’un chargement datent de la semaine 10 ; l’effet, d’hier. Ce matin, on les assemble. La réponse qui arrive trop tard (la « réponse périmée ») est au palier 3. Juste avant le palier 1, un apport de 5 minutes : <code translate="no">?.</code>, pour les données incomplètes.</p>
+</section>
+<section id="veille-les-paquets-inventés-par-lia-30-min" class="level2">
+<h2 class="anchored" data-anchor-id="veille-les-paquets-inventés-par-lia-30-min">Veille — Les paquets inventés par l’IA (30 min)</h2>
+<section id="en-groupe-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="en-groupe-15-min">En groupe (15 min)</h3>
+<ol type="1">
+<li><strong>Groupe 1</strong> : une étude de 2025 : combien de paquets inventés ?</li>
+<li><strong>Groupe 2</strong> : OWASP A03:2025 et la page de npm sur les menaces.</li>
+<li>Groupe 2 : le <em>typosquatting</em>, et comment s’en protéger.</li>
+<li>Dans chaque groupe : un lecteur, un secrétaire, un porte-parole.</li>
+</ol>
+<p>Un assistant de code comme Copilot propose parfois <code translate="no">npm install</code> d’un <a href="../../ressources/lexique.html#t-paquet">paquet</a> qui n’existe pas : le nom est plausible, mais inventé. Un attaquant qui repère ces noms peut publier un paquet malveillant sous ce nom, et attendre qu’on l’installe : c’est une forme de <a href="../../ressources/lexique.html#t-typosquatting"><em>typosquatting</em></a>.</p>
+<ul>
+<li><strong>Groupe 1</strong> : lisez le résumé (<em>Abstract</em>) de <em>We Have a Package for You!</em> <span class="citation" data-cites="spracklen-2025-package-hallucinations">(<a href="#ref-spracklen-2025-package-hallucinations" role="doc-biblioref">Spracklen et al. 2025</a>)</span>. Relevez : combien d’échantillons de code, combien de modèles, quel taux de paquets inventés pour les modèles commerciaux et pour les modèles ouverts, combien de noms inventés différents.</li>
+<li><strong>Groupe 2</strong> : lisez la page A03:2025 <em>Software Supply Chain Failures</em> de l’OWASP <span class="citation" data-cites="owasp-top10-2025-a03">(<a href="#ref-owasp-top10-2025-a03" role="doc-biblioref">OWASP Foundation 2025</a>)</span>, puis la section sur le <em>typosquatting</em> de la page <em>Threats and Mitigations</em> de <a href="../../ressources/lexique.html#t-npm">npm</a> <span class="citation" data-cites="npm-threats-mitigations">(<a href="#ref-npm-threats-mitigations" role="doc-biblioref"><span class="nocase">npm</span>, s.&nbsp;d.</a>)</span>. Relevez deux mesures de protection applicables à vos projets.</li>
+</ul>
+<p>Pour ceux qui préfèrent travailler seuls : la même lecture, en silence, puis votre fiche déposée au porte-parole du groupe.</p>
+</section>
+<section id="mise-en-commun-et-journal-de-veille-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="mise-en-commun-et-journal-de-veille-15-min">Mise en commun et journal de veille (15 min)</h3>
+<ol type="1">
+<li>Chaque porte-parole présente ce que son groupe a trouvé (3 min).</li>
+<li>Ensemble : la liste de vérification avant un <code translate="no">npm install</code>.</li>
+<li>Seul : ajoutez l’entrée du jour à votre journal de veille.</li>
+</ol>
+<p>Question du jour, pour le journal : <em>avant d’installer un paquet proposé par une IA, que vérifiez-vous ?</em> Idées : le paquet existe-t-il sur npmjs.com, sous ce nom exact ? Qui le publie, depuis quand, combien de téléchargements par semaine ? A-t-il un dépôt de code lié ? En a-t-on vraiment besoin, ou quelques lignes suffisent-elles ?</p>
+</section>
+</section>
+<section id="matin-charger-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="matin-charger-des-données">Matin — charger des données</h2>
+<section id="rappel-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="rappel-5-min">Rappel (5 min)</h3>
+<ol type="1">
+<li>Que doit renvoyer un effet qui démarre une minuterie ?</li>
+<li>Quels sont les quatre états d’un chargement (semaine 10) ?</li>
+<li>Que fait <code translate="no">.catch</code> au bout d’une chaîne de promesses ?</li>
+</ol>
+<p>Trois questions courtes, sans regarder vos notes : hier, la semaine 10, puis la semaine 10 encore. Répondez sur une feuille ; la correction suit, à l’oral.</p>
+</section>
+<section id="page-blanche" class="level3">
+<h3 class="anchored" data-anchor-id="page-blanche">Page blanche (10 min, puis 5 min de correction)</h3>
+<ul>
+<li>Seul, sans notes, sans IA, sans vos anciens exercices.</li>
+<li>Le dossier <code translate="no">page-blanche-vendredi/</code> ne contient que la consigne.</li>
+<li>Vous créez <code translate="no">telephone.js</code> : <code translate="no">phoneOf(id, loadMuseum)</code>, avec <code translate="no">await</code>.</li>
+<li>Puis : <code translate="no">npx vitest run page-blanche-vendredi.test.js</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Page blanche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Page blanche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>L’exercice</strong> : <code translate="no">page-blanche-vendredi</code>, « Le téléphone d’un musée » : la fonction du palier 1 de la <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html">semaine 10, mardi après-midi</a>, refaite de mémoire, avec une différence : la fonction qui charge un musée est donnée en paramètre. 10 minutes, seul.</p>
+</div>
+</div>
+<ol type="1">
+<li>Dans le terminal, allez dans le dossier : <code translate="no">cd page-blanche-vendredi</code>.</li>
+<li>Lisez <code translate="no">CONSIGNE.md</code>, puis créez le fichier : <code translate="no">touch telephone.js</code>.</li>
+<li>Dans <code translate="no">telephone.js</code>, écrivez et exportez la fonction <code translate="no">async</code> <code translate="no">phoneOf(id, loadMuseum)</code> : elle attend le musée (<code translate="no">await loadMuseum(id)</code>) et renvoie le texte « nom : téléphone », à partir des champs <code translate="no">Nom_officiel</code> et <code translate="no">Telephone</code>. Ce sont les champs de la base Muséofile du ministère de la Culture <span class="citation" data-cites="datagouv-museofile">(<a href="#ref-datagouv-museofile" role="doc-biblioref">Ministère de la Culture, s.&nbsp;d.</a>)</span>, sous Licence Ouverte 2.0 <span class="citation" data-cites="licence-ouverte-2">(<a href="#ref-licence-ouverte-2" role="doc-biblioref">Etalab, s.&nbsp;d.</a>)</span>.</li>
+<li>Revenez dans <code translate="no">s13-exercices</code> (<code translate="no">cd ..</code>), puis lancez <code translate="no">npx vitest run page-blanche-vendredi.test.js</code>.</li>
+<li>À 10 minutes, arrêtez-vous, même si ce n’est pas fini. Écrivez sur une feuille la ligne qui vous a manqué.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed</code>, sans avoir rien ouvert d’autre. Sinon, la ligne qui vous a manqué est ce qu’on regarde à la correction.</p>
+<p><strong>La correction (5 min)</strong> : le formateur lance les tests, puis projette la solution et la commente ligne par ligne. Ensuite : <code translate="no">git add page-blanche-vendredi</code>, <code translate="no">git commit -m "Refait de memoire le telephone d un musee"</code>, <code translate="no">git push</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pendant les 10 minutes : aucune aide. C’est voulu : on mesure ce que vous savez refaire seul.</p>
+<p>Après la correction seulement :</p>
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html">semaine 10, mardi après-midi</a>, le palier 1 « Le téléphone d’un musée ».</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez pourquoi votre version ne marchait pas, pas une autre solution.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function">async function</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/await">await</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="apport-charger" class="level3">
+<h3 class="anchored" data-anchor-id="apport-charger">Charger des données dans un effet (15 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : afficher des données venues du réseau, état par état.</li>
+<li>Un effet lance le chargement ; <strong>un seul état</strong> dit où il en est.</li>
+<li><code translate="no">.then</code> : succès ; <code translate="no">.catch</code> : erreur ; le nettoyage : <code translate="no">ignore</code>.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Le projet n° 2 affichera des données venues d’une API. Le composant doit lancer le chargement à son apparition, puis afficher le chargement, l’erreur, une liste vide ou la liste.</p>
+<p><strong>Définition.</strong> Charger des données dans un composant, c’est le synchroniser avec un système extérieur, le réseau : on lance la requête dans un <strong>effet</strong>, et on range la réponse dans <strong>un seul état</strong>, qui a toujours l’une de trois formes : <code translate="no">{ status: 'loading' }</code>, <code translate="no">{ status: 'error' }</code> ou <code translate="no">{ status: 'success', museums: [...] }</code> <span class="citation" data-cites="react-useeffect">(<a href="#ref-react-useeffect" role="doc-biblioref">React, s.&nbsp;d.-a</a>)</span>. Impossible, ainsi, d’afficher une liste qui n’est pas arrivée. L’état commence à <code translate="no">loading</code>, dans <code translate="no">useState</code> ; <code translate="no">.then</code> le passe à <code translate="no">success</code>, <code translate="no">.catch</code> à <code translate="no">error</code>.</p>
+<p><strong>Le drapeau <code translate="no">ignore</code>.</strong> Si le composant disparaît avant la réponse (l’utilisateur change de page), la réponse ne doit plus changer l’état. Le nettoyage met une variable <code translate="no">ignore</code> à <code translate="no">true</code> ; <code translate="no">.then</code> et <code translate="no">.catch</code> ne changent l’état que si elle vaut encore <code translate="no">false</code>. La documentation de <code translate="no">useEffect</code> montre ce modèle dans sa partie <em>Fetching data with Effects</em> <span class="citation" data-cites="react-useeffect">(<a href="#ref-react-useeffect" role="doc-biblioref">React, s.&nbsp;d.-a</a>)</span>. La fonction de nettoyage et le <code translate="no">.then</code> se souviennent de <strong>leur</strong> <code translate="no">ignore</code> : ce sont des closures, et chaque exécution de l’effet a la sienne.</p>
+<p>La fonction de chargement est passée en prop (<code translate="no">load</code>) : dans les tests, une fausse fonction ; dans la page, un réseau simulé ; en semaine 18, la vraie API de votre binôme, avec <code translate="no">fetch</code> (semaine 10) <span class="citation" data-cites="mdn-fetch-utiliser">(<a href="#ref-mdn-fetch-utiliser" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-c</a>)</span>.</p>
+</section>
+<section id="un-chargement-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="un-chargement-en-image">Un chargement, en image</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-etats-chargement.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Les états d’un chargement : loading, puis success ou error ; une liste vide affiche un message ; le nettoyage jette une réponse tardive."><img src="img/s13-etats-chargement.svg" class="img-fluid figure-img" alt="L'état commence à loading, « Chargement... ». Une flèche verte « .then » mène à success, la liste des musées ; de là, une flèche « [ ] » mène à « liste vide », « Aucun musée. ». Une flèche rouge « .catch » mène à error, « Impossible de charger... ». À droite, une boîte : nettoyage, ignore = true ; une réponse tardive est jetée. En bas : un seul état, qui a toujours une seule de ces formes."></a></p>
+<figcaption>Les états d’un chargement : loading, puis success ou error ; une liste vide affiche un message ; le nettoyage jette une réponse tardive.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : l’état commence à <code translate="no">loading</code> (« Chargement… »). Quand la promesse est tenue (<code translate="no">.then</code>), il passe à <code translate="no">success</code> : la liste des musées, ou « Aucun musée. » si elle est vide. Quand elle est rompue (<code translate="no">.catch</code>), il passe à <code translate="no">error</code> : « Impossible de charger les musées. ». Le nettoyage met <code translate="no">ignore</code> à <code translate="no">true</code> : une réponse arrivée trop tard est jetée. Un seul état, qui a toujours une seule de ces formes.</p>
+</section>
+<section id="charger-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="charger-lexemple-minimal">Charger — l’exemple minimal</h3>
+<p>L’effet qui charge, annoté.</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/exemple/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="s13-exercices/exemple/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [state<span class="op">,</span> setState] <span class="op">=</span> <span class="fu">useState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">;</span> <span class="co">// &lt;1&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> ignore <span class="op">=</span> <span class="kw">false</span><span class="op">;</span> <span class="co">// &lt;2&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">then</span>((museums) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> museums })<span class="op">;</span> <span class="co">// &lt;3&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">catch</span>((error) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(error)<span class="op">;</span> <span class="co">// &lt;4&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'error'</span> })<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    ignore <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> <span class="co">// &lt;5&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [load])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li>Un seul état, qui commence par le chargement : aucun <code translate="no">setState</code> au début de l’effet.</li>
+<li><code translate="no">ignore</code> vaut <code translate="no">false</code> tant que l’effet est actif.</li>
+<li>La réponse arrive : l’état passe à <code translate="no">success</code>, seulement si l’effet est encore actif.</li>
+<li>L’erreur : le détail pour le développeur, dans la console ; un état <code translate="no">error</code>, qui affichera un message simple pour l’utilisateur.</li>
+<li>Le nettoyage : le composant a disparu (ou <code translate="no">load</code> a changé) ; une réponse tardive sera jetée.</li>
+</ol>
+</section>
+<section id="charger-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="charger-attention-et-vérification">Charger — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code translate="no">Calling setState synchronously within an effect</code> : vous avez écrit <code translate="no">setState({ status: 'loading' })</code> au début de l’effet. L’état démarre à <code translate="no">loading</code> dans <code translate="no">useState</code> : retirez la ligne (<a href="../../ressources/fiche-erreurs.html#react-setstate-effet">fiche « Lire un message d’erreur »</a>).</p>
+</div>
+</div>
+<ul>
+<li><strong>Vérifiez</strong> : à quoi sert la variable <code translate="no">ignore</code> ?</li>
+<li>Que voit l’utilisateur si <code translate="no">.catch</code> manque et que le réseau tombe ?</li>
+</ul>
+<p>Avant/après, pour reconnaître l’erreur :</p>
+<div class="code-rendu">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Avant : ESLint, set-state-in-effect</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>()<span class="op">.</span><span class="fu">then</span>(…)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [load])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Après : l'état commence déjà à loading</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [state<span class="op">,</span> setState] <span class="op">=</span> <span class="fu">useState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>()<span class="op">.</span><span class="fu">then</span>(…)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [load])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="pas-a-pas" class="level3">
+<h3 class="anchored" data-anchor-id="pas-a-pas">Pas à pas ensemble — Les musées, chargés (30 min)</h3>
+<ul>
+<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
+<li>Code et commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
+<li>Dossier : <code translate="no">pas-a-pas-chargement</code> ; vous écrivez <code translate="no">MuseumsPanel.jsx</code>.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/chargement/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Pas à pas, tous ensemble.</strong> Le dossier <code translate="no">pas-a-pas-chargement</code> contient <code translate="no">api.js</code> (un réseau simulé, fourni : <code translate="no">loadMuseums()</code> répond au bout d’une seconde ; ajoutez <code translate="no">?erreur</code> à l’adresse de la page pour une erreur, <code translate="no">?vide</code> pour une liste vide), <code translate="no">App.jsx</code> (fourni : <code translate="no">&lt;MuseumsPanel load={loadMuseums} /&gt;</code>) et <code translate="no">MuseumsPanel.jsx</code>, avec ses types déjà écrits et une fonction qui affiche « A construire ».</p>
+<p><strong>Avant de commencer.</strong> Arrêtez le serveur précédent, puis, depuis <code translate="no">s13-exercices</code> : <code translate="no">npx vite pas-a-pas-chargement</code>. <strong>Vous devez voir</strong> : « Les musées », puis « A construire ».</p>
+<p><strong>Étape 1 — L’état, et le chargement.</strong> Dans <code translate="no">MuseumsPanel.jsx</code>, remplacez la ligne <code translate="no">return &lt;p&gt;A construire&lt;/p&gt;;</code> par :</p>
+<p><em>Avant d’exécuter</em> : que montre la page ? Pendant combien de temps ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un seul état, qui commence par le chargement</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [state<span class="op">,</span> setState] <span class="op">=</span> <span class="fu">useState</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">/** </span><span class="an">@type</span><span class="co"> {PanelState} */</span> ({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état chargement : un message</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">'loading'</span>) {</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return </span><span class="kw">&lt;p</span> <span class="ot">role</span><span class="op">=</span><span class="st">"status"</span><span class="kw">&gt;</span>Chargement des musées...<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return </span><span class="kw">&lt;p&gt;</span>Les musées sont arrivés<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Chargement des musées… », pour toujours : rien ne charge encore. ESLint souligne <code translate="no">setState</code> et <code translate="no">load</code> en jaune (jamais utilisées) : c’est l’étape 2.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-1/MuseumsPanel.jsx</code> à la place de votre fichier, puis repartez avec le groupe.</p>
+</div>
+<p><strong>Étape 2 — L’effet, et la liste.</strong> Entre l’état et le <code translate="no">if</code>, tapez l’effet ; puis remplacez la dernière ligne (<code translate="no">return &lt;p&gt;Les musées sont arrivés&lt;/p&gt;;</code>) par la liste :</p>
+<p><em>Avant d’exécuter</em> : que montre la page, au bout d’une seconde ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'effet : après le premier affichage, on charge</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// La réponse arrive : l'état succès, avec les musées</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">load</span>()<span class="op">.</span><span class="fu">then</span>((museums) <span class="kw">=&gt;</span> {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> museums })<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Les dépendances : load</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [load])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'erreur : rien pour l'instant (étape 3)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">'error'</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état succès : la liste, une clé par musée</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;ul&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      <span class="va">{</span>state<span class="op">.</span><span class="at">museums</span><span class="op">.</span><span class="fu">map</span>((museum) <span class="kw">=&gt;</span> (</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">&lt;li</span> <span class="ot">key</span><span class="op">=</span><span class="va">{</span>museum<span class="op">.</span><span class="at">id</span><span class="va">}</span><span class="kw">&gt;</span><span class="va">{</span>museum<span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/li&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      ))<span class="va">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;/ul&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Chargement des musées… », puis, une seconde plus tard, la liste de trois musées. Ajoutez <code translate="no">?erreur</code> à la fin de l’adresse et rechargez : « Chargement des musées… » ne part plus, et la console affiche une erreur rouge, <code translate="no">Uncaught (in promise)</code>.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-2/MuseumsPanel.jsx</code>.</p>
+</div>
+<p><strong>Étape 3 — L’erreur.</strong> Dans l’effet, remplacez l’appel <code translate="no">load().then(…);</code> (avec son commentaire) par une chaîne qui se termine par <code translate="no">.catch</code> ; puis remplacez la ligne <code translate="no">if (state.status === 'error') return null;</code> (avec son commentaire) par le message :</p>
+<p><em>Avant d’exécuter</em> : avec <code translate="no">?erreur</code>, que voit l’utilisateur ? Et la console ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// La réponse arrive : l'état succès, avec les musées</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">load</span>()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">then</span>((museums) <span class="kw">=&gt;</span> {</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> museums })<span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      })</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="co">// L'erreur : le détail pour vous, l'état erreur</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">catch</span>((error) <span class="kw">=&gt;</span> {</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(error)<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'error'</span> })<span class="op">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      })<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état erreur : un message simple pour l'utilisateur</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">'error'</span>) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return </span><span class="kw">&lt;p</span> <span class="ot">role</span><span class="op">=</span><span class="st">"alert"</span><span class="kw">&gt;</span>Impossible de charger les musées.<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez, puis rechargez avec <code translate="no">?erreur</code>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Impossible de charger les musées. » ; dans la console, <code translate="no">Error: Network error (simulated)</code>, le détail pour vous.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-3/MuseumsPanel.jsx</code>.</p>
+</div>
+<p><strong>Étape 4 — Le drapeau <code translate="no">ignore</code>.</strong> Dans l’effet : tapez la ligne de <code translate="no">ignore</code> en premier ; ajoutez <code translate="no">if (!ignore)</code> devant les deux <code translate="no">setState</code> ; puis, avant le commentaire des dépendances, le nettoyage :</p>
+<p><em>Avant d’exécuter</em> : la page change-t-elle ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ignore : faux tant que l'effet est actif</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> ignore <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> museums })<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'error'</span> })<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le nettoyage : une réponse tardive sera ignorée</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>      ignore <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : la même page qu’à l’étape 3, avec et sans <code translate="no">?erreur</code>. Le drapeau ne change rien quand tout va bien : il protège du cas où le composant disparaît avant la réponse (c’est le palier 3 de ce matin, la réponse périmée).</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-4/MuseumsPanel.jsx</code>.</p>
+</div>
+<p><strong>Étape 5 — La liste vide.</strong> Juste avant le commentaire de l’état succès, tapez :</p>
+<p><em>Avant d’exécuter</em> : avec <code translate="no">?vide</code> dans l’adresse, que montre la page sans cette ligne ? Et avec ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="s13-exercices/pas-a-pas-chargement/MuseumsPanel.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Une liste vide : un message, pas de liste vide</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">museums</span><span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return </span><span class="kw">&lt;p&gt;</span>Aucun musée.<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez, puis rechargez avec <code translate="no">?vide</code>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Aucun musée. ». Sans <code translate="no">?vide</code>, la liste des trois musées ; avec <code translate="no">?erreur</code>, le message d’erreur.</p>
+</div>
+<div class="grille-visuels">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/pas-a-pas-chargement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="La liste, à 375 px"><img src="img/resultats/pas-a-pas-chargement-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 375 pixels : le titre « Les musées », puis une liste à puces : Musée de Dinan, Musée breton, Musée de la pêche." width="375"></a></p>
+<figcaption>La liste, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Avec ?erreur, à 375 px"><img src="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas avec ?erreur à 375 pixels : le titre « Les musées », puis « Impossible de charger les musées. »." width="375"></a></p>
+<figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
+</figure>
+</div>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-5/MuseumsPanel.jsx</code>.</p>
+</div>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape 5 avant les autres : faites la variante 1, puis la variante 2.</p>
+<p><strong>Variante 1 — Masquer la liste.</strong> Dans <code translate="no">App.jsx</code>, ajoutez un bouton « Masquer la liste » qui affiche ou masque <code translate="no">MuseumsPanel</code> (un état, un rendu conditionnel, comme la visite guidée d’hier). Masquez la liste pendant le chargement, puis réaffichez-la : <strong>réussi si</strong> le chargement repart, sans erreur dans la console.</p>
+<p><strong>Variante 2 — Un squelette à la place du message.</strong> Un <strong>squelette</strong> (<em>skeleton</em>) est un dessin gris qui a la forme du contenu à venir. Le CSS est fourni (<code translate="no">squelette.css</code>, déjà relié à la page).</p>
+<ol type="1">
+<li>Ajoutez <code translate="no">?lent</code> à l’adresse de la page : la réponse met cinq secondes, vous avez le temps de regarder.</li>
+<li>Dans <code translate="no">MuseumsPanel.jsx</code>, l’état chargement renvoie maintenant deux éléments, dans un fragment <code translate="no">&lt;&gt;…&lt;/&gt;</code>.</li>
+<li>Le premier : votre paragraphe <code translate="no">role="status"</code>, avec la classe <code translate="no">visuellement-cache</code>. Il disparaît de l’écran ; les lecteurs d’écran le lisent toujours.</li>
+<li>Le second : une liste <code translate="no">ul</code> de trois <code translate="no">li</code> vides, avec la classe <code translate="no">squelette</code> et l’attribut <code translate="no">aria-hidden="true"</code> (un lecteur d’écran n’a rien à lire dedans).</li>
+<li><strong>Réussi si</strong> : trois barres grises, puis les trois musées <strong>à la même place</strong>, sans que la page bouge ; <code translate="no">?erreur</code> et <code translate="no">?vide</code> marchent comme avant.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Le squelette, à 375 px"><img src="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="img-fluid figure-img" alt="Résultat attendu de la variante 2 à 375 pixels : le titre « Les musées », puis trois barres grises, une par musée à venir, à la place de la liste." width="375"></a></p>
+<figcaption>Le squelette, à 375 px</figcaption>
+</figure>
+</div>
+<p><strong>Pourquoi.</strong> Le <strong>seuil de Doherty</strong> : quand l’ordinateur répond en moins de 400 millisecondes environ, on reste concentré sur sa tâche <span class="citation" data-cites="laws-of-ux-doherty">(<a href="#ref-laws-of-ux-doherty" role="doc-biblioref">Yablonski, s.&nbsp;d.</a>)</span>. Ici la réponse prend une seconde : le squelette montre tout de suite que la page travaille, et la forme de ce qui arrive ; il ne rend pas la réponse plus rapide.</p>
+</section>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<p>Dans le second terminal, depuis <code translate="no">~/dwwm/dwwm-tp/s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add pas-a-pas-chargement</code>, <code translate="no">git commit -m "Charge la liste des musees"</code>, <code translate="no">git push</code>. <strong>Réussi si</strong> : <code translate="no">git status</code> affiche <code translate="no">rien à valider, la copie de travail est propre</code>.</p>
+</section>
+</section>
+<section id="apport-chainage-optionnel" class="level3">
+<h3 class="anchored" data-anchor-id="apport-chainage-optionnel">Des données incomplètes : <code translate="no">?.</code> (5 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : une API ne remplit pas toujours tous les champs.</li>
+<li><code translate="no">museum.contact.phone</code> : <code translate="no">TypeError</code> si <code translate="no">contact</code> manque.</li>
+<li><code translate="no">museum.contact?.phone</code> : <code translate="no">undefined</code>, sans planter.</li>
+<li>Avec <code translate="no">??</code> (semaine 7) : un texte de secours à la place.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Les données ouvertes des musées ont des champs vides : dans le fichier de la semaine 10, plusieurs musées ont <code translate="no">"Adresse": null</code>. Une vraie API fait pareil : un musée sans coordonnées arrive sans <code translate="no">contact</code>. Si le composant écrit <code translate="no">museum.contact.phone</code>, la page plante pour ce seul musée.</p>
+<p><strong>Définition.</strong> Le <a href="../../ressources/lexique.html#t-chainage-optionnel">chaînage optionnel</a> <code translate="no">?.</code> lit une propriété sans planter : si la valeur à sa gauche vaut <code translate="no">null</code> ou <code translate="no">undefined</code>, toute l’expression vaut <code translate="no">undefined</code>, au lieu d’une <code translate="no">TypeError</code> <span class="citation" data-cites="mdn-optional-chaining">(<a href="#ref-mdn-optional-chaining" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-a</a>)</span>. Pour afficher autre chose que rien, on le combine avec <code translate="no">??</code>, vu en <a href="../../semaines/s07-js-avance/mardi-apres-midi.html#apport-nullish">semaine 7</a> : <code translate="no">a ?? b</code> vaut <code translate="no">b</code> seulement si <code translate="no">a</code> vaut <code translate="no">null</code> ou <code translate="no">undefined</code> <span class="citation" data-cites="mdn-nullish">(<a href="#ref-mdn-nullish" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-b</a>)</span>.</p>
+</section>
+<section id="et-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="et-en-image"><code translate="no">?.</code> et <code translate="no">??</code>, en image</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-chainage-optionnel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Trois cas : contact présent, le téléphone ; contact absent avec ?. et ??, le texte de secours ; contact absent sans ?., une TypeError."><img src="img/s13-chainage-optionnel.svg" class="img-fluid figure-img" alt="Trois lignes, de gauche à droite : les données, le code, la page. Ligne 1 : contact présent, avec 02 96 39 45 20 ; contact?.phone ; la page affiche 02 96 39 45 20. Ligne 2 : contact absent (undefined) ; ?. s'arrête et donne undefined, puis ?? donne le texte de secours ; la page affiche « Téléphone non communiqué ». Ligne 3, en rouge : contact absent ; contact.phone, sans ?. ; TypeError, la page plante."></a></p>
+<figcaption>Trois cas : contact présent, le téléphone ; contact absent avec ?. et ??, le texte de secours ; contact absent sans ?., une TypeError.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : si <code translate="no">contact</code> est présent, <code translate="no">contact?.phone</code> donne le téléphone. S’il est absent, <code translate="no">?.</code> s’arrête et donne <code translate="no">undefined</code>, puis <code translate="no">??</code> le remplace par « Téléphone non communiqué ». Sans <code translate="no">?.</code>, <code translate="no">contact.phone</code> lève une <code translate="no">TypeError</code> et la page plante.</p>
+</section>
+<section id="lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="lexemple-minimal"><code translate="no">?.</code>, l’exemple minimal</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> museum <span class="op">=</span> { <span class="dt">name</span><span class="op">:</span> <span class="st">'Musée de Dinan'</span> }<span class="op">;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">// contact manque : undefined, sans planter</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(museum<span class="op">.</span><span class="at">contact</span><span class="op">?.</span><span class="at">phone</span>)<span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">// ?? remplace undefined par un texte de secours</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(museum<span class="op">.</span><span class="at">contact</span><span class="op">?.</span><span class="at">phone</span> <span class="op">??</span> <span class="st">'Téléphone non communiqué'</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code translate="no">TypeError: Cannot read properties of undefined (reading 'phone')</code> : l’objet <strong>avant</strong> <code translate="no">phone</code>, ici <code translate="no">contact</code>, manque. Écrivez <code translate="no">?.</code> après lui, puis <code translate="no">??</code> pour le texte affiché (<a href="../../ressources/fiche-erreurs.html#lecture-undefined">fiche « Lire un message d’erreur »</a>).</p>
+</div>
+</div>
+<p><strong>Vérifiez</strong> : que vaut <code translate="no">museum.contact?.phone ?? 'inconnu'</code> si <code translate="no">contact</code> vaut <code translate="no">{ phone: null }</code> ? Vous vous en servez tout de suite, au palier 1.</p>
+</section>
+</section>
+<section id="exercices-charger-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-charger-des-données">Exercices — charger des données</h2>
+<section id="palier-1-f1" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-f1">Palier 1 — La fiche d’un musée (15 min)</h3>
+<ol type="1">
+<li>Tapez le code donné, avec ses commentaires.</li>
+<li><code translate="no">npx vite f1-fiche-d-un-musee</code>, puis <code translate="no">?erreur</code>, <code translate="no">?incomplet</code>.</li>
+<li><code translate="no">npx vitest run f1-fiche-d-un-musee.test.jsx</code> : 4 verts.</li>
+<li>Répondez : pourquoi <code translate="no">id</code> est-il dans le tableau ?</li>
+<li><strong>Réussi si</strong> : 4 tests verts et les réponses écrites.</li>
+</ol>
+<p><strong>Palier 1 : guidé, le code complet.</strong> Durée : 15 min. <code translate="no">main.jsx</code> affiche <code translate="no">&lt;MuseumDetail id="M0194" load={load} /&gt;</code>, avec un réseau simulé (une seconde ; <code translate="no">?erreur</code> dans l’adresse pour l’erreur, <code translate="no">?incomplet</code> pour un musée qui arrive sans <code translate="no">contact</code>). Le code est donné en entier : vous le <strong>tapez</strong>, avec ses commentaires, puis vous <strong>l’expliquez</strong>.</p>
+<ol type="1">
+<li><p>Ouvrez <code translate="no">f1-fiche-d-un-musee/MuseumDetail.jsx</code>. Remplacez tout son contenu par :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/f1-fiche-d-un-musee/MuseumDetail.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="s13-exercices/f1-fiche-d-un-musee/MuseumDetail.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// @ts-check</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">// useState et useEffect viennent de React</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@typedef</span><span class="co"> </span><span class="do">{object}</span><span class="co"> </span><span class="do">Museum</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{string}</span><span class="co"> name - Le nom du musée.</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{string}</span><span class="co"> city - Sa ville.</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{{</span><span class="co"> phone: string | null }} [contact] - Parfois absent.</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@typedef</span><span class="co"> </span><span class="do">{{</span><span class="co"> </span><span class="do">status:</span><span class="co"> </span><span class="do">'loading'</span><span class="co"> </span><span class="do">}</span><span class="co"> </span><span class="do">|</span><span class="co"> </span><span class="do">{</span><span class="co"> </span><span class="do">status:</span><span class="co"> </span><span class="do">'error'</span><span class="co"> </span><span class="do">}</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"> *   | { status: 'success', museum: Museum }} DetailState</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@typedef</span><span class="co"> </span><span class="do">{object}</span><span class="co"> </span><span class="do">MuseumDetailProps</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{string}</span><span class="co"> id - L'identifiant du musée.</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{</span><span class="co">(id: string) =&gt; Promise</span><span class="kw">&lt;Museum&gt;</span><span class="co">} load - Charge un musée.</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="co"> * La fiche d'un musée, chargée à l'apparition.</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{MuseumDetailProps}</span><span class="co"> props</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">MuseumDetail</span>({ id<span class="op">,</span> load }) {</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un seul état, qui commence par le chargement</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [state<span class="op">,</span> setState] <span class="op">=</span> <span class="fu">useState</span>(</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    <span class="co">/** </span><span class="an">@type</span><span class="co"> {DetailState} */</span> ({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">,</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'effet : charger le musée après l'affichage</span></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ignore : passe à vrai au nettoyage</span></span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> ignore <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">// On lance le chargement du musée demandé</span></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">load</span>(id)</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>      <span class="co">// La réponse : succès, si l'effet est encore actif</span></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">then</span>((museum) <span class="kw">=&gt;</span> {</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> museum })<span class="op">;</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>      })</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>      <span class="co">// L'erreur : le détail pour vous, l'état erreur</span></span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">catch</span>((error) <span class="kw">=&gt;</span> {</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>        <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(error)<span class="op">;</span></span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'error'</span> })<span class="op">;</span></span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>      })<span class="op">;</span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le nettoyage : une réponse tardive sera ignorée</span></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>      ignore <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Les dépendances : id et load</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [id<span class="op">,</span> load])<span class="op">;</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Un affichage par état, avec un return chacun</span></span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">'loading'</span>) {</span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return </span><span class="kw">&lt;p</span> <span class="ot">role</span><span class="op">=</span><span class="st">"status"</span><span class="kw">&gt;</span>Chargement du musée...<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état erreur : un message simple</span></span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">'error'</span>) {</span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return </span><span class="kw">&lt;p</span> <span class="ot">role</span><span class="op">=</span><span class="st">"alert"</span><span class="kw">&gt;</span>Impossible de charger ce musée.<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état succès : la fiche du musée</span></span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;article</span> <span class="ot">className</span><span class="op">=</span><span class="st">"carte"</span><span class="kw">&gt;</span></span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;h2&gt;</span><span class="va">{</span>state<span class="op">.</span><span class="at">museum</span><span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/h2&gt;</span></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;p&gt;</span><span class="va">{</span>state<span class="op">.</span><span class="at">museum</span><span class="op">.</span><span class="at">city</span><span class="va">}</span><span class="kw">&lt;/p&gt;</span></span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a>      <span class="va">{</span><span class="co">/* ?. : contact peut manquer ; ?? : le texte de secours */</span><span class="va">}</span></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;p&gt;</span><span class="va">{</span>state<span class="op">.</span><span class="at">museum</span><span class="op">.</span><span class="at">contact</span><span class="op">?.</span><span class="at">phone</span> <span class="op">??</span> <span class="st">'Téléphone non communiqué'</span><span class="va">}</span><span class="kw">&lt;/p&gt;</span></span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;/article&gt;</span></span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Lancez <code translate="no">npx vite f1-fiche-d-un-musee</code> ; puis ajoutez <code translate="no">?erreur</code> à l’adresse et rechargez ; enfin, remplacez-le par <code translate="no">?incomplet</code> et rechargez.</p></li>
+<li><p>Lancez <code translate="no">npx vitest run f1-fiche-d-un-musee.test.jsx</code>.</p></li>
+<li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : quelles sont les trois formes de l’état ? pourquoi <code translate="no">id</code> est-il dans le tableau des dépendances (que se passerait-il si la page affichait un autre musée) ? que fait le nettoyage ? que fait la ligne du téléphone quand <code translate="no">contact</code> manque ?</p></li>
+<li><p>Rituel : un commit (<code translate="no">git add f1-fiche-d-un-musee</code>, <code translate="no">git commit -m "Charge la fiche d un musee"</code>).</p></li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  4 passed (4)</code>, la page affiche la fiche avec le téléphone (le message d’erreur avec <code translate="no">?erreur</code>, « Téléphone non communiqué » avec <code translate="no">?incomplet</code>), et vous savez répondre aux quatre questions de l’étape 4.</p>
+<div class="grille-visuels">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f1-fiche-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="La fiche, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « 02 96 39 45 20 »." width="375"></a></p>
+<figcaption>La fiche, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Avec ?erreur, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?erreur à 375 pixels : le titre « La fiche du jour », puis « Impossible de charger ce musée. »." width="375"></a></p>
+<figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Avec ?incomplet, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?incomplet à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « Téléphone non communiqué »." width="375"></a></p>
+<figcaption>Avec <code translate="no">?incomplet</code>, à 375 px</figcaption>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-charger">Vendredi matin, « Charger des données dans un effet »</a> ; le pas à pas, étapes 1 à 4 ; <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-chainage-optionnel">« Des données incomplètes : <code translate="no">?.</code> »</a>.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez pourquoi l’état n’a qu’une forme à la fois, pas le code.</li>
+<li><strong>MDN et React</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch">Promise.prototype.catch()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining">Chaînage optionnel</a> ; <a href="https://fr.react.dev/reference/react/useEffect">useEffect</a>, partie « Charger des données avec un Effet » (documentation de React).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-1-entraînement-charger" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement-charger">Palier 1 : entraînement — charger</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
+<li><code translate="no">f1b</code> (le code à trous), puis <code translate="no">f1c</code> (la consigne seule).</li>
+<li><strong>Réussi si</strong> : leurs tests au vert.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction : 2 × 10 min. Même motif : un état, un effet qui charge, <code translate="no">.then</code>, <code translate="no">.catch</code>, le drapeau <code translate="no">ignore</code>. L’aide diminue.</p>
+<ol type="1">
+<li><p><strong><code translate="no">f1b-horaires-charges</code></strong> (le code à trous) : les horaires de la semaine. Dans <code translate="no">OpeningHours.jsx</code>, l’état, les affichages et le début de l’effet sont écrits ; trois endroits manquent : le <code translate="no">.then</code>, le <code translate="no">.catch</code> et le nettoyage. Chaque commentaire <code translate="no">A ECRIRE</code> dit quoi écrire, en dessous (gardez le commentaire).</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run f1b-horaires-charges.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>.</p></li>
+<li><p><strong><code translate="no">f1c-expositions</code></strong> (la consigne seule) : les expositions du moment. Écrivez le composant <code translate="no">ExhibitionList</code> (la consigne est en tête du fichier) : un état, un effet qui appelle <code translate="no">load()</code>, le drapeau <code translate="no">ignore</code> ; quatre affichages : « Chargement des expositions… », « Impossible de charger les expositions. », « Aucune exposition en ce moment. », ou la liste. Un commentaire au-dessus de chaque ligne.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run f1c-expositions.test.jsx</code> affiche <code translate="no">Tests  4 passed (4)</code>.</p></li>
+<li><p>Rituel : un commit par exercice réussi.</p></li>
+</ol>
+<div class="grille-visuels">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f1b-horaires-charges-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="f1b, à 375 px"><img src="img/resultats/f1b-horaires-charges-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1b-horaires-charges à 375 pixels : le titre « Les horaires du musée », puis, dans une carte, deux lignes : « lundi : fermé », « du mardi au dimanche : 10 h - 18 h »." width="375"></a></p>
+<figcaption><code translate="no">f1b</code>, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f1c-expositions-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="f1c, à 375 px"><img src="img/resultats/f1c-expositions-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1c-expositions à 375 pixels : le titre « Les expositions du moment », puis, dans une carte, deux expositions : « Les bateaux de pêche », « Un siècle de costumes bretons »." width="375"></a></p>
+<figcaption><code translate="no">f1c</code>, à 375 px</figcaption>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-charger">Vendredi matin, « Charger des données dans un effet »</a> ; le <a href="#palier-1-f1">palier 1</a>, c’est le même modèle.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez ce que fait <code translate="no">.catch</code> au bout d’une chaîne, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise/then">Promise.prototype.then()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/console/error_static">console.error()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-les-stages-du-club-avec-réessayer" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-les-stages-du-club-avec-réessayer">Palier 2 — Les stages du club, avec « Réessayer »</h3>
+<ol type="1">
+<li><code translate="no">f2-reessayer/SessionsPanel.jsx</code> : les quatre affichages.</li>
+<li>Chargement, erreur, vide, liste ; le drapeau <code translate="no">ignore</code>.</li>
+<li>L’erreur a un bouton « Réessayer » qui relance le chargement.</li>
+<li><strong>Réussi si</strong> : <code translate="no">npx vitest run f2-reessayer.test.jsx</code>, 5 verts.</li>
+</ol>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée indicative : 25 min. Les stages d’un club de voile. La consigne complète est en tête de <code translate="no">SessionsPanel.jsx</code> ; les types sont dans <code translate="no">types.js</code> (fourni). Pour voir la page : <code translate="no">npx vite f2-reessayer</code>, puis avec <code translate="no">?erreur</code> (les demandes des deux premières secondes échouent : le bouton « Réessayer » doit alors charger la liste) et <code translate="no">?vide</code>.</p>
+<ol type="1">
+<li>Un seul état, qui commence par <code translate="no">{ status: 'loading' }</code> ; un effet qui appelle <code translate="no">load()</code>, avec <code translate="no">.then</code>, <code translate="no">.catch</code> (et <code translate="no">console.error</code>) et le drapeau <code translate="no">ignore</code>.</li>
+<li>Quatre affichages : « Chargement des stages… » ; « Impossible de charger les stages. » suivi du bouton « Réessayer » ; « Aucun stage programmé pour l’instant. » ; la liste, <code translate="no">Initiation catamaran - 2027-06-05</code>, une clé par stage.</li>
+<li>Le bouton « Réessayer » remet l’état à <code translate="no">loading</code> <strong>et</strong> fait repartir l’effet.</li>
+<li>Les props en JSDoc (<code translate="no">@typedef</code>, <code translate="no">@param</code>), <code translate="no">// @ts-check</code> en première ligne.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  5 passed (5)</code>, et, avec <code translate="no">?erreur</code>, un clic sur « Réessayer » affiche la liste.</p>
+<div class="grille-visuels">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f2-reessayer-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="La liste, à 375 px"><img src="img/resultats/f2-reessayer-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer à 375 pixels : le titre « Les stages du club », puis, dans une carte, trois stages : « Initiation catamaran - 2027-06-05 », « Perfectionnement planche à voile - 2027-06-12 », « Croisière côtière - 2027-06-19 »." width="375"></a></p>
+<figcaption>La liste, à 375 px</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f2-reessayer-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Avec ?erreur, à 375 px"><img src="img/resultats/f2-reessayer-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer avec ?erreur à 375 pixels : le titre « Les stages du club », puis, dans une carte, « Impossible de charger les stages. » et le bouton « Réessayer »." width="375"></a></p>
+<figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
+</figure>
+</div>
+</div>
+<p><strong>Trois indices pour <code translate="no">f2-reessayer</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Tout est comme au palier 1, sauf « Réessayer ». Le clic est une action de l’utilisateur : dans son gestionnaire, <code translate="no">setState</code> est permis. Il remet l’état à <code translate="no">loading</code>. Pour faire repartir l’effet, il faut qu’une de ses dépendances change : un second état, un simple compteur d’essais, que le clic augmente.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">// état : { status: 'loading' } au départ</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">// état attempt : 0 au départ (le nombre d'essais)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">// effet : ignore, load().then(...).catch(...), nettoyage</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">//   dépendances : load ET attempt</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">// function retry() : l'état à loading, attempt + 1</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">// les quatre affichages, un return chacun ;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">//   l'erreur : un fragment &lt;&gt; le message, le bouton onClick={retry} &lt;/&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [state<span class="op">,</span> setState] <span class="op">=</span> <span class="fu">useState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [attempt<span class="op">,</span> setAttempt] <span class="op">=</span> <span class="fu">useState</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> ignore <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">then</span>((sessions) <span class="kw">=&gt;</span> {</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'success'</span><span class="op">,</span> sessions })<span class="op">;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">catch</span>((error) <span class="kw">=&gt;</span> {</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>      <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(error)<span class="op">;</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>ignore) <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'error'</span> })<span class="op">;</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    ignore <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [load<span class="op">,</span> attempt])<span class="op">;</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">retry</span>() {</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setState</span>({ <span class="dt">status</span><span class="op">:</span> <span class="st">'loading'</span> })<span class="op">;</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Il manque une ligne : faire repartir l'effet.</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-charger">Vendredi matin, « Charger des données dans un effet »</a> ; <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-effet">jeudi après-midi, « Un effet synchronise »</a>, les dépendances.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez comment faire repartir un effet sans y appeler <code translate="no">setState</code>, pas le code.</li>
+<li><strong>React</strong> : <a href="https://fr.react.dev/reference/react/useEffect">useEffect</a> (documentation de React) ; <a href="https://fr.react.dev/reference/react/Fragment">Fragment</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-la-réponse-périmée" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-la-réponse-périmée">Palier 3 — La réponse périmée</h3>
+<ul>
+<li><code translate="no">f3-reponse-perimee</code> : la météo du spot choisi.</li>
+<li>Deux spots, choisis très vite : la réponse du premier arrive après.</li>
+<li>L’écran doit garder la météo du spot affiché.</li>
+<li><strong>Réussi si</strong> : <code translate="no">f3-reponse-perimee.defi.test.jsx</code>, 5 verts.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée indicative : 30 min ; ce qui n’est pas fini se termine dans le parcours d’autonomie.</p>
+<p>L’utilisateur choisit le spot A, puis, très vite, le spot B. La réponse de A arrive <strong>après</strong> celle de B : sans précaution, l’écran affiche la météo de A sous le nom de B. C’est une <a href="../../ressources/lexique.html#t-concurrence">situation de concurrence</a> (<em>race condition</em>) : rien ne garantit l’ordre d’arrivée des réponses <span class="citation" data-cites="react-you-might-not-need-effect">(<a href="#ref-react-you-might-not-need-effect" role="doc-biblioref">React, s.&nbsp;d.-b</a>)</span>. Le drapeau <code translate="no">ignore</code> y répond, parce que React nettoie l’effet précédent quand <code translate="no">spotId</code> change.</p>
+<p>Écrivez <code translate="no">SpotWeather</code> (la consigne est en tête du fichier). Reste à afficher « Chargement de la météo… » quand le spot change, <strong>sans</strong> <code translate="no">setState</code> dans le corps de l’effet : gardez dans l’état la réponse <strong>avec</strong> le spot auquel elle correspond ; si ce spot n’est pas celui affiché, on est en train de charger, une valeur calculée pendant le rendu. Pour voir la page : <code translate="no">npx vite f3-reponse-perimee</code> ; choisissez « La Torche » (réponse lente), puis aussitôt « Guidel » (réponse rapide).</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run f3-reponse-perimee.defi.test.jsx</code> affiche <code translate="no">Tests  5 passed (5)</code>, et la page garde la météo de Guidel.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/f3-reponse-perimee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="À 375 px, Guidel choisi après La Torche"><img src="img/resultats/f3-reponse-perimee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f3-reponse-perimee à 375 pixels : le titre « La météo du spot », le menu « Spot » sur « Guidel », puis, dans une carte, « Vent : 8 noeuds - Houle : 0,8 m » : la réponse de La Torche, arrivée après, a été ignorée." width="375"></a></p>
+<figcaption>À 375 px, Guidel choisi après La Torche</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-charger">Vendredi matin, « Charger des données dans un effet »</a>, le drapeau <code translate="no">ignore</code> ; <a href="../../semaines/s13-react-fondamentaux/mercredi.html#apport-listes">mercredi matin</a>, une valeur calculée pendant le rendu.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez ce qu’est une <em>race condition</em>, pas le code.</li>
+<li><strong>MDN et React</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString">Number.prototype.toLocaleString()</a> ; <a href="https://react.dev/learn/you-might-not-need-an-effect">You Might Not Need an Effect</a>, partie <em>Fetching data</em> (en anglais).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-améliorer-le-compteur-des-musées" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-améliorer-le-compteur-des-musées">Palier 3 — Améliorer : le compteur des musées</h3>
+<ul>
+<li><code translate="no">f4-ameliorer</code> : un composant qui marche, mais mal écrit.</li>
+<li>Trois <code translate="no">useState</code>, un <code translate="no">setState</code> au début de l’effet, pas de <code translate="no">ignore</code>.</li>
+<li>Réécrivez-le sans changer ce qu’il affiche.</li>
+<li><strong>Réussi si</strong> : <code translate="no">f4-ameliorer.defi.test.jsx</code>, 3 verts.</li>
+</ul>
+<p><strong>Palier 3 : un exercice d’un autre type, « Améliorer ».</strong> Durée indicative : 20 min. <code translate="no">MuseumCount</code> marche : il affiche « Chargement… », puis le nombre de musées et leurs noms, ou un message d’erreur. Mais il est mal écrit : trois états qui doivent rester d’accord, un <code translate="no">setIsLoading(true)</code> au début de l’effet (ESLint le signale), et aucune protection contre une réponse tardive.</p>
+<ol type="1">
+<li>Lancez <code translate="no">npx eslint f4-ameliorer</code>, puis <code translate="no">npx vite f4-ameliorer</code> : notez ce qu’affiche la page.</li>
+<li>Réécrivez <code translate="no">MuseumCount</code> avec <strong>un seul</strong> état (<code translate="no">{ status: 'loading' }</code>, <code translate="no">{ status: 'error' }</code> ou <code translate="no">{ status: 'success', museums }</code>), sans <code translate="no">setState</code> au début de l’effet, et avec le drapeau <code translate="no">ignore</code> et son nettoyage.</li>
+<li>La page doit afficher exactement la même chose qu’avant.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run f4-ameliorer.defi.test.jsx</code> affiche <code translate="no">Tests  2 passed (2)</code>, et <code translate="no">npx eslint f4-ameliorer</code> ne signale plus rien.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html#apport-charger">Vendredi matin, « Charger des données dans un effet »</a> ; la <a href="../../ressources/fiche-erreurs.html#react-setstate-effet">fiche « Lire un message d’erreur »</a>.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez pourquoi trois états séparés peuvent se contredire, pas le code.</li>
+<li><strong>React</strong> : <a href="https://fr.react.dev/learn/choosing-the-state-structure">Choisir la structure de l’état</a> (documentation de React).</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel, depuis <code translate="no">s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m "…"</code>, puis <code translate="no">git push</code> (le push de fin de demi-journée).</p>
+</section>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Charger</strong> : dans un effet ; un seul état, <code translate="no">{ status: 'loading' }</code> au départ, puis <code translate="no">success</code> (dans <code translate="no">.then</code>) ou <code translate="no">error</code> (dans <code translate="no">.catch</code>).</li>
+<li><strong>Afficher</strong> : un <code translate="no">return</code> par état : chargement, erreur (un message simple, le détail dans la console), liste vide, liste ; une donnée parfois absente : <code translate="no">?.</code>, puis <code translate="no">??</code> pour un texte de secours.</li>
+<li><strong><code translate="no">ignore</code></strong> : le nettoyage le met à <code translate="no">true</code> ; une réponse arrivée après est jetée.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>Les paliers 2 et 3 non terminés.</li>
+<li>Les consolidations de <a href="../../semaines/s13-react-fondamentaux/mercredi.html#consolidation">mercredi matin</a> et de <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#consolidation">jeudi après-midi</a>.</li>
+<li>Le <a href="../../semaines/s13-react-fondamentaux/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
+</ul>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Qui déclenche le chargement : un clic, ou l’apparition ?</li>
+<li>Pourquoi un seul état, plutôt que trois ?</li>
+<li>Quels états afficherez-vous dans le projet n° 2 ?</li>
+</ul>
+<p><strong>Ticket de sortie (2 min).</strong> Sur une feuille : 1. écrivez les trois formes de l’état d’un chargement ; 2. cochez : « je sais le faire seul », « avec de l’aide » ou « pas encore ».</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-licence-ouverte-2" class="csl-entry" role="listitem">
+Etalab. s.&nbsp;d. <span>«&nbsp;Licence Ouverte / Open Licence version 2.0&nbsp;»</span>. Consulté le 23 décembre 2026. <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0/">https://www.data.gouv.fr/pages/legal/licences/etalab-2.0/</a>.
+</div>
+<div id="ref-mdn-optional-chaining" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;Chaînage optionnel (optional chaining)&nbsp;»</span>. Consulté le 30 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining</a>.
+</div>
+<div id="ref-mdn-nullish" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-b. <span>«&nbsp;Opérateur de coalescence des nuls (??)&nbsp;»</span>. Consulté le 1 octobre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing">https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing</a>.
+</div>
+<div id="ref-mdn-fetch-utiliser" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-c. <span>«&nbsp;Utiliser l’API Fetch&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch">https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch</a>.
+</div>
+<div id="ref-datagouv-museofile" class="csl-entry" role="listitem">
+Ministère de la Culture. s.&nbsp;d. <span>«&nbsp;Répertoire des Musées de France : base Muséofile&nbsp;»</span>. Consulté le 12 novembre 2026. <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile">https://www.data.gouv.fr/datasets/musees-de-france-base-museofile</a>.
+</div>
+<div id="ref-npm-threats-mitigations" class="csl-entry" role="listitem">
+<span class="nocase">npm</span>. s.&nbsp;d. <span>«&nbsp;npm: Threats and Mitigations&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://docs.npmjs.com/threats-and-mitigations">https://docs.npmjs.com/threats-and-mitigations</a>.
+</div>
+<div id="ref-owasp-top10-2025-a03" class="csl-entry" role="listitem">
+OWASP Foundation. 2025. <span>«&nbsp;A03 Software Supply Chain Failures - OWASP Top 10:2025&nbsp;»</span>. <a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures">https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures</a>.
+</div>
+<div id="ref-react-useeffect" class="csl-entry" role="listitem">
+React. s.&nbsp;d.-a. <span>«&nbsp;useEffect&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://react.dev/reference/react/useEffect">https://react.dev/reference/react/useEffect</a>.
+</div>
+<div id="ref-react-you-might-not-need-effect" class="csl-entry" role="listitem">
+React. s.&nbsp;d.-b. <span>«&nbsp;You Might Not Need an Effect&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://react.dev/learn/you-might-not-need-an-effect">https://react.dev/learn/you-might-not-need-an-effect</a>.
+</div>
+<div id="ref-spracklen-2025-package-hallucinations" class="csl-entry" role="listitem">
+Spracklen, Joseph, Raveen Wijewickrama, A H M Nazmus Sakib, Anindya Maiti, Bimal Viswanath, et Murtuza Jadliwala. 2025. <span>«&nbsp;We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs&nbsp;»</span>. <a href="https://arxiv.org/abs/2406.10279">https://arxiv.org/abs/2406.10279</a>.
+</div>
+<div id="ref-laws-of-ux-doherty" class="csl-entry" role="listitem">
+Yablonski, Jon. s.&nbsp;d. <span>«&nbsp;Doherty Threshold&nbsp;»</span>. Consulté le 20 décembre 2026. <a href="https://lawsofux.com/doherty-threshold/">https://lawsofux.com/doherty-threshold/</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html" class="pagination-link" aria-label="Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s13-react-fondamentaux/vendredi-apres-midi.html" class="pagination-link" aria-label="Vendredi 15/01, après-midi — Groupe A : projet &amp; consolidation">
+        <span class="nav-page-text">Vendredi 15/01, après-midi — Groupe A : projet &amp; consolidation</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Lundi 11/01, matin — Lire, tester et critiquer du code généré – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s13-react-fondamentaux/lundi-apres-midi.html" rel="next">
+<link href="../../semaines/s13-react-fondamentaux/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/lundi-matin.html">Lundi 11/01, matin — Lire, tester et critiquer du code généré</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s11-ecf-periode-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — C4 - ECF de la période 1 · projet #1 en ligne · JSON et localStorage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, matin — Page blanche · projet n° 1 : finaliser (US-1 à US-4, README, captures)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, après-midi — Projet n° 1 : en ligne sur GitHub Pages · révisions de l’ECF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 15/12 — ECF : épreuve écrite et live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 16/12 — Soutien : erreurs fréquentes de l’ECF · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, matin — JSON et localStorage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, après-midi — Projet n° 1 : les favoris, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, matin — Veille · favoris, démo · bilan de la période 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, après-midi — Pas de cours : défi des vacances</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, matin — Vitest : écrire ses tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, après-midi — Vitest : consolidation · le jeu d’essai</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 06/01 — Soutien post-ECF · autonomie : RGPD, mentions légales, licences et éco-conception</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, matin — L’accessibilité (RGAA, lecteur d’écran, WAVE, axe)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, après-midi — Accessibilité : consolidation · audit du projet n° 1, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, matin — Veille · référencement : être trouvé (title, description, titres)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s13-react-fondamentaux/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — C4 - React (fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lundi 11/01, matin — Lire, tester et critiquer du code généré</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 11/01, après-midi — Vite, puis composants et JSX (1/2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, matin — Consolidation du JSX, puis les props</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, après-midi — Les props, suite : le morpion de react.dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 13/01 — useState, rendu conditionnel, listes et clés · autonomie : R10 et parcours</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 14/01, matin — Le formulaire contrôlé et sa soumission</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 15/01, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#matin-lire-tester-et-critiquer-du-code-généré" id="toc-matin-lire-tester-et-critiquer-du-code-généré" class="nav-link" data-scroll-target="#matin-lire-tester-et-critiquer-du-code-généré">Matin — Lire, tester et critiquer du code généré</a>
+  <ul>
+  <li><a href="#la-semaine-en-bref-5-min" id="toc-la-semaine-en-bref-5-min" class="nav-link" data-scroll-target="#la-semaine-en-bref-5-min">La semaine en bref (5 min)</a></li>
+  <li><a href="#votre-dossier-de-la-semaine-5-min" id="toc-votre-dossier-de-la-semaine-5-min" class="nav-link" data-scroll-target="#votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</a></li>
+  <li><a href="#page-blanche" id="toc-page-blanche" class="nav-link" data-scroll-target="#page-blanche">Page blanche (10 min, puis 5 min de correction)</a></li>
+  <li><a href="#apport-palier-2a" id="toc-apport-palier-2a" class="nav-link" data-scroll-target="#apport-palier-2a">Le palier 2a : Copilot en mode question (10 min)</a></li>
+  <li><a href="#activer-copilot-15-min" id="toc-activer-copilot-15-min" class="nav-link" data-scroll-target="#activer-copilot-15-min">Activer Copilot (15 min)</a></li>
+  <li><a href="#apport-code-genere" id="toc-apport-code-genere" class="nav-link" data-scroll-target="#apport-code-genere">Lire un code généré (15 min)</a></li>
+  <li><a href="#lire-un-code-généré-en-image" id="toc-lire-un-code-généré-en-image" class="nav-link" data-scroll-target="#lire-un-code-généré-en-image">Lire un code généré, en image</a></li>
+  <li><a href="#lire-un-code-généré-lexemple" id="toc-lire-un-code-généré-lexemple" class="nav-link" data-scroll-target="#lire-un-code-généré-lexemple">Lire un code généré, l’exemple</a></li>
+  <li><a href="#code-généré-attention-et-vérification" id="toc-code-généré-attention-et-vérification" class="nav-link" data-scroll-target="#code-généré-attention-et-vérification">Code généré — attention et vérification</a></li>
+  <li><a href="#pas-à-pas-ensemble-lire-prouver-corriger-25-min" id="toc-pas-à-pas-ensemble-lire-prouver-corriger-25-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-lire-prouver-corriger-25-min">Pas à pas ensemble — Lire, prouver, corriger (25 min)</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  </ul></li>
+  <li><a href="#entretien-client" id="toc-entretien-client" class="nav-link" data-scroll-target="#entretien-client">Entretien client : reformuler une demande (15 min)</a></li>
+  </ul></li>
+  <li><a href="#exercices-lire-et-critiquer-du-code-généré" id="toc-exercices-lire-et-critiquer-du-code-généré" class="nav-link" data-scroll-target="#exercices-lire-et-critiquer-du-code-généré">Exercices — lire et critiquer du code généré</a>
+  <ul>
+  <li><a href="#palier-1-la-pagination-15-min" id="toc-palier-1-la-pagination-15-min" class="nav-link" data-scroll-target="#palier-1-la-pagination-15-min">Palier 1 — La pagination (15 min)</a></li>
+  <li><a href="#palier-1-entraînement" id="toc-palier-1-entraînement" class="nav-link" data-scroll-target="#palier-1-entraînement">Palier 1 : entraînement</a></li>
+  <li><a href="#palier-2-les-horaires-douverture" id="toc-palier-2-les-horaires-douverture" class="nav-link" data-scroll-target="#palier-2-les-horaires-douverture">Palier 2 — Les horaires d’ouverture</a></li>
+  <li><a href="#palier-2-commenter-compter-par-département" id="toc-palier-2-commenter-compter-par-département" class="nav-link" data-scroll-target="#palier-2-commenter-compter-par-département">Palier 2 — Commenter : compter par département</a></li>
+  <li><a href="#palier-3-demander-à-copilot-puis-critiquer" id="toc-palier-3-demander-à-copilot-puis-critiquer" class="nav-link" data-scroll-target="#palier-3-demander-à-copilot-puis-critiquer">Palier 3 — Demander à Copilot, puis critiquer</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="lundi-matin.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="lundi-matin.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/lundi-matin.html">Lundi 11/01, matin — Lire, tester et critiquer du code généré</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lundi 11/01, matin — Lire, tester et critiquer du code généré</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">lundi 11 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · résolution de problème · apprendre en continu<br> <strong>Livrable</strong> : la page blanche faite seul ; Copilot activé en mode question ; le pas à pas <code translate="no">pas-a-pas-loupe</code> envoyé sur GitHub ; <code translate="no">npx vitest run l1-la-pagination.test.js</code> au vert.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>La page blanche, faite seul, sans notes ni IA.</li>
+<li>Copilot activé : le chat en mode question, l’autocomplétion désactivée, vos données hors de l’entraînement.</li>
+<li>Le pas à pas « Lire, prouver, corriger », fait avec le groupe, jusqu’à l’étape 4.</li>
+<li>Le palier 1 : <code translate="no">npx vitest run l1-la-pagination.test.js</code> au vert.</li>
+</ul>
+<p>Le palier 1 : entraînement, puis les paliers 2 et 3, puis la rubrique « Si le temps le permet », sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Refaire de mémoire, seul, une fonction <code translate="no">async</code> qui attend un musée.</li>
+<li>Activer Copilot en mode question, et dire ce que le palier 2a autorise et exige.</li>
+<li>Lire un code généré avec une grille, prouver un défaut par un <a href="../../ressources/lexique.html#t-test">test</a>, puis le corriger.</li>
+<li>Reformuler la demande d’une cliente, en trois user stories.</li>
+</ul>
+<p><strong>Comment se passe la matinée.</strong> Cette semaine, vous découvrez React. Ce matin, avant de l’écrire, vous apprenez à travailler avec un <a href="../../ressources/lexique.html#t-assistant-de-code">assistant de code</a> : Copilot s’ouvre aujourd’hui, en mode question. Il répond vite, avec un code qui a l’air juste. La compétence du jour est de le <strong>vérifier</strong> : le lire, le prouver par un test, le corriger. Vous savez écrire des tests depuis la semaine 12 : ils servent ici.</p>
+</section>
+<section id="matin-lire-tester-et-critiquer-du-code-généré" class="level2">
+<h2 class="anchored" data-anchor-id="matin-lire-tester-et-critiquer-du-code-généré">Matin — Lire, tester et critiquer du code généré</h2>
+<section id="la-semaine-en-bref-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="la-semaine-en-bref-5-min">La semaine en bref (5 min)</h3>
+<ul>
+<li>Lundi : l’IA en mode question, puis React : composants et JSX.</li>
+<li>Mardi : les props, puis le morpion de react.dev (en anglais).</li>
+<li>Mercredi : <code translate="no">useState</code>, listes et clés ; l’après-midi, R10, en autonomie.</li>
+<li>Jeudi : le formulaire contrôlé, puis <code translate="no">useEffect</code>.</li>
+<li>Vendredi : charger des données ; groupe A : le défi Épluche.</li>
+</ul>
+<p>Le programme complet est sur la <a href="../../semaines/s13-react-fondamentaux/index.html">page de la semaine</a>. Quatre annonces, pour que rien ne vous surprenne :</p>
+<ul>
+<li><strong>Trois matins, une page blanche courte</strong> : aujourd’hui, jeudi et vendredi, 10 minutes seul, puis 5 minutes de correction. On ne note rien.</li>
+<li><strong>Le palier IA 2a s’ouvre ce matin</strong> : Copilot, en mode question. Les règles sont plus bas ; elles valent toute la semaine.</li>
+<li><strong>Vendredi après-midi, groupe A</strong> : le défi Épluche, le premier défi en React, en binôme, sur deux vendredis.</li>
+<li><strong>Oral de l’ECF</strong> : horaires donnés en classe.</li>
+</ul>
+</section>
+<section id="votre-dossier-de-la-semaine-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="votre-dossier-de-la-semaine-5-min">Votre dossier de la semaine (5 min)</h3>
+<ol type="1">
+<li>Téléchargez l’<a href="code/exercices/s13-exercices.zip">archive de la semaine</a>.</li>
+<li>Créez <code translate="no">~/dwwm/dwwm-tp/s13-exercices</code> (terminal).</li>
+<li>Extrayez l’archive dans <code translate="no">s13-exercices</code>, puis ouvrez-y VS Code.</li>
+<li>Dans le terminal de VS Code : <code translate="no">npm install</code>.</li>
+<li><strong>Vous devez voir</strong>, à la fin : <code translate="no">added … packages</code>.</li>
+</ol>
+<p>L’archive n’a pas de dossier à l’intérieur : ses fichiers vont directement dans <code translate="no">s13-exercices</code>. <code translate="no">npm install</code> installe Vitest, comme en semaine 12, et, pour cet après-midi, <strong>React</strong>, <strong>Vite</strong>, <strong>Testing Library</strong> et <strong>jsdom</strong> (un navigateur simulé, pour les tests). <strong>Réussi si</strong> : <code translate="no">s13-exercices</code> contient <code translate="no">package.json</code>, le dossier <code translate="no">data</code> et le dossier <code translate="no">page-blanche-lundi</code>.</p>
+<p>La fin de <code translate="no">npm install</code> parle de vulnérabilités ? <strong>Ne lancez pas</strong> <code translate="no">npm audit fix --force</code> : lisez l’entrée <a href="../../ressources/fiche-erreurs.html#npm-vulnerabilites">« npm parle de vulnérabilités »</a> de la fiche, et prévenez le formateur. Les tests se lancent toujours depuis <code translate="no">s13-exercices</code>, avec le nom du fichier : <code translate="no">npx vitest run nom.test.js</code>.</p>
+</section>
+<section id="page-blanche" class="level3">
+<h3 class="anchored" data-anchor-id="page-blanche">Page blanche (10 min, puis 5 min de correction)</h3>
+<ul>
+<li>Seul, sans notes, sans IA, sans vos anciens exercices.</li>
+<li>Le dossier <code translate="no">page-blanche-lundi/</code> ne contient que la consigne.</li>
+<li>Vous créez <code translate="no">ville.js</code> : <code translate="no">museumCity(id)</code>, avec <code translate="no">await</code>.</li>
+<li>Puis : <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Page blanche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Page blanche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>L’exercice</strong> : <code translate="no">page-blanche-lundi</code>, « Attendre un musée » : la fonction <code translate="no">museumCity</code> de la semaine 10 (mardi matin, palier 1), refaite de mémoire. 10 minutes, seul.</p>
+</div>
+</div>
+<ol type="1">
+<li>Dans le terminal, allez dans le dossier : <code translate="no">cd page-blanche-lundi</code>.</li>
+<li>Lisez <code translate="no">CONSIGNE.md</code>, puis créez le fichier : <code translate="no">touch ville.js</code>.</li>
+<li>Dans <code translate="no">ville.js</code>, importez <code translate="no">loadMuseum</code> depuis <code translate="no">../data/museum-db.js</code>, puis écrivez et exportez la fonction <code translate="no">async</code> <code translate="no">museumCity(id)</code> : elle attend le musée avec <code translate="no">await</code>, puis renvoie sa ville (le champ <code translate="no">Ville</code>).</li>
+<li>Revenez dans <code translate="no">s13-exercices</code> (<code translate="no">cd ..</code>), puis lancez <code translate="no">npx vitest run page-blanche-lundi.test.js</code>.</li>
+<li>À 10 minutes, arrêtez-vous, même si ce n’est pas fini. Écrivez sur une feuille la ligne qui vous a manqué.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed</code>, sans avoir rien ouvert d’autre. Sinon, la ligne qui vous a manqué est ce qu’on regarde à la correction.</p>
+<p><strong>La correction (5 min)</strong> : le formateur lance les tests, puis projette la solution et la commente ligne par ligne. Ensuite : <code translate="no">git add page-blanche-lundi</code>, <code translate="no">git commit -m "Refait de memoire museumCity"</code>, <code translate="no">git push</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pendant les 10 minutes : aucune aide. C’est voulu : on mesure ce que vous savez refaire seul.</p>
+<p>Après la correction seulement :</p>
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html">Attendre un musée</a> (semaine 10, mardi matin, palier 1).</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez pourquoi votre version ne marchait pas, pas une autre solution.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function">async function</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="apport-palier-2a" class="level3">
+<h3 class="anchored" data-anchor-id="apport-palier-2a">Le palier 2a : Copilot en mode question (10 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : un assistant qui répond, sans écrire à votre place.</li>
+<li><strong>Palier 2a</strong> : Copilot répond dans le chat ; <strong>vous écrivez le code</strong>.</li>
+<li>Autorisé : expliquer, relire, proposer des cas de test.</li>
+<li>Interdit : l’autocomplétion en ligne et le mode agent.</li>
+<li>Règle : chaque ligne gardée, vous savez l’expliquer.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Les entreprises utilisent des assistants d’IA ; le jury, lui, vous demandera de défendre votre propre code. Le palier 2a apprend à profiter de l’assistant sans perdre la main.</p>
+<p><strong>Définition.</strong> Au palier 1, <a href="../../ressources/lexique.html#t-ia-tutrice">CS50.ai</a> vous aidait à comprendre ; au palier 2a, Copilot répond à vos questions dans le chat de VS Code : il peut expliquer, relire votre code, proposer des cas de test ou des données de test, critiquer une solution, et montrer un extrait de code. Cet extrait, vous le <strong>retapez</strong> vous-même en le comprenant : pas de copier-coller d’une fonctionnalité. L’autocomplétion en ligne (les propositions grisées pendant la frappe) reste désactivée, et le <a href="../../ressources/lexique.html#t-mode-agent">mode agent</a> (Copilot qui modifie vos fichiers) attend le palier 2b, en semaine 16. Obligatoire : relire, tester et comprendre tout code proposé avant de le commiter, en particulier ce qui touche à la sécurité, et vérifier que chaque paquet proposé existe vraiment (c’est le sujet de la veille de vendredi). En revue de code, le formateur peut vous demander d’expliquer n’importe quelle ligne <span class="citation" data-cites="charte-ia-dwwm-2026">(<a href="#ref-charte-ia-dwwm-2026" role="doc-biblioref">Formation DWWM 2026-2027 2026</a>)</span>. Copilot est désactivé pendant les ECF et devant le jury ; CS50.ai reste disponible pour se faire expliquer une notion.</p>
+</section>
+<section id="activer-copilot-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="activer-copilot-15-min">Activer Copilot (15 min)</h3>
+<ol type="1">
+<li>VS Code, Paramètres (<kbd title="mac: Cmd+,, windows: Ctrl+," aria-hidden="true" data-mac="Cmd+," data-windows="Ctrl+,"></kbd><span class="visually-hidden"></span>) : <strong>décochez</strong> <code translate="no">chat.disableAIFeatures</code>.</li>
+<li>Icône Copilot : <strong>Use AI Features</strong> ; connexion GitHub (Copilot Free).</li>
+<li><code translate="no">github.copilot.enable</code> : <code translate="no">false</code> pour <code translate="no">*</code> (pas d’autocomplétion).</li>
+<li>Sur github.com : <em>Settings</em>, puis <em>Copilot</em>.</li>
+<li>« Allow GitHub to use my data for AI model training » : <strong>Disabled</strong>.</li>
+</ol>
+<p>Copilot est intégré à VS Code : il n’y a pas d’extension à installer. Sans abonnement, la connexion vous inscrit à l’offre gratuite, Copilot Free <span class="citation" data-cites="vscode-ia">(<a href="#ref-vscode-ia" role="doc-biblioref">Microsoft, s.&nbsp;d.-b</a>)</span>. Elle suffit pour la formation <span class="citation" data-cites="github-copilot-plans">(<a href="#ref-github-copilot-plans" role="doc-biblioref">GitHub Docs, s.&nbsp;d.-b</a>)</span>. Si vous avez obtenu Copilot Student par GitHub Education, vous pouvez l’utiliser ; aucun exercice n’en dépend.</p>
+<p>Le réglage de l’étape 5 décide si GitHub peut utiliser vos échanges (vos questions, les propositions, des extraits de code) pour entraîner ses modèles <span class="citation" data-cites="github-copilot-policies">(<a href="#ref-github-copilot-policies" role="doc-biblioref">GitHub Docs, s.&nbsp;d.-a</a>)</span>. Désactivez-le : c’est votre code, et bientôt celui d’une entreprise. Les règles de toujours restent valables : pas de mot de passe, de clé ni de donnée personnelle dans un outil d’IA.</p>
+<p>L’étape 3 désactive l’autocomplétion en ligne, pour tous les langages, sans toucher au chat : dans les paramètres, cherchez <code translate="no">github.copilot.enable</code> et mettez la valeur de <code translate="no">*</code> à <code translate="no">false</code> <span class="citation" data-cites="vscode-inline-suggestions">(<a href="#ref-vscode-inline-suggestions" role="doc-biblioref">Microsoft, s.&nbsp;d.-a</a>)</span>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : dans un fichier <code translate="no">.js</code> vide, tapez <code translate="no">// returns the sum of an array of numbers</code> puis <kbd title="mac: Return, windows: Enter" aria-hidden="true" data-mac="Return" data-windows="Enter"></kbd><span class="visually-hidden"></span> : <strong>aucune</strong> proposition grisée n’apparaît. Ouvrez ensuite le chat (icône Copilot) et posez-lui une question en anglais : « What does <code translate="no">Array.prototype.reduce</code> do without an initial value? ». Il répond dans le chat, sans toucher à vos fichiers.</p>
+</div>
+</section>
+<section id="apport-code-genere" class="level3">
+<h3 class="anchored" data-anchor-id="apport-code-genere">Lire un code généré (15 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : repérer l’erreur d’un code qui a l’air juste.</li>
+<li><strong>Code plausible</strong> : il ressemble au vrai, il tourne… et il peut être faux.</li>
+<li>La méthode : <strong>lire</strong>, <strong>prouver</strong> par un test, <strong>corriger</strong>.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Un assistant écrit vite un code qui semble correct. Personne ne le vérifie à sa place : c’est votre travail, et votre responsabilité, devant le jury comme en entreprise.</p>
+<p><strong>Définition.</strong> Un assistant produit un code <strong>plausible</strong> : il ressemble à des milliers de codes qu’il a vus. Il ne le vérifie pas. Les défauts typiques : un <a href="../../ressources/lexique.html#t-cas-limite">cas limite</a> oublié (liste vide, zéro, dernière page, heure de fermeture), une entrée mal vérifiée (ou pas du tout), un ordre d’opérations faux, une fonction ou un paquet qui n’existe pas, un style qui n’est pas celui du projet. La méthode, toujours la même : <strong>lire</strong> la <a href="../../ressources/lexique.html#t-specification">spécification</a>, puis le code, avec la grille (<code translate="no">GRILLE.md</code>) ; <strong>prouver</strong> chaque défaut par un test qui échoue ; <strong>corriger</strong>, puis relancer les tests.</p>
+</section>
+<section id="lire-un-code-généré-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="lire-un-code-généré-en-image">Lire un code généré, en image</h3>
+<div class="schema-diapo" style="--h: 480px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-loupe-methode.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Lire, prouver, corriger : un code plausible peut être faux, et le test le prouve."><img src="img/s13-loupe-methode.svg" class="img-fluid figure-img" alt="Trois étapes, de gauche à droite. 1. Lire : la spécification, puis la grille de critique. 2. Prouver : écrire un test qui échoue, rouge. 3. Corriger : modifier le code, puis relancer les tests, tout au vert. En dessous, en rouge, l'exemple du matin : escapeHtml('<') renvoie '&amp;lt;'. Le code est plausible : il tourne sans erreur, et il est faux. Le test le prouve."></a></p>
+<figcaption>Lire, prouver, corriger : un code plausible peut être faux, et le test le prouve.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : trois étapes, de gauche à droite. 1. <strong>Lire</strong> : la spécification, puis la grille. 2. <strong>Prouver</strong> : un test qui échoue (rouge). 3. <strong>Corriger</strong> : relancer les tests, tout au vert. En dessous, l’exemple du pas à pas : <code translate="no">escapeHtml('&lt;')</code> renvoie <code translate="no">'&amp;amp;lt;'</code>. Le code tourne, sans erreur, et il est faux : le test le prouve.</p>
+</section>
+<section id="lire-un-code-généré-lexemple" class="level3">
+<h3 class="anchored" data-anchor-id="lire-un-code-généré-lexemple">Lire un code généré, l’exemple</h3>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-loupe/escape-html.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="s13-exercices/pas-a-pas-loupe/escape-html.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">escapeHtml</span>(text) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">String</span>(text)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&lt;/g</span><span class="op">,</span> <span class="st">'&amp;lt;'</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="op">/&gt;/</span>g<span class="op">,</span> <span class="st">'&amp;gt;'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&amp;/g</span><span class="op">,</span> <span class="st">'&amp;amp;'</span>)<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Spécification : <code translate="no">'&lt;'</code> donne <code translate="no">'&amp;lt;'</code>, jamais <code translate="no">'&amp;amp;lt;'</code>.</li>
+<li>Que renvoie <code translate="no">escapeHtml('&lt;')</code> ?</li>
+</ul>
+<p>Cette fonction a été proposée par un assistant pour éviter une faille <a href="../../ressources/lexique.html#t-xss">XSS</a> (semaine 8) : un texte écrit par un visiteur doit s’afficher comme du texte, jamais être lu comme du HTML <span class="citation" data-cites="owasp-xss-cheatsheet">(<a href="#ref-owasp-xss-cheatsheet" role="doc-biblioref">OWASP Foundation, s.&nbsp;d.</a>)</span>. Elle tourne sans erreur. Mais <code translate="no">&amp;</code> est remplacé <strong>en dernier</strong> : le <code translate="no">&amp;</code> de <code translate="no">&amp;lt;</code>, créé juste avant, est remplacé à son tour. Et les guillemets ne sont pas traités : dans un attribut HTML, c’est encore une faille.</p>
+</section>
+<section id="code-généré-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="code-généré-attention-et-vérification">Code généré — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Croire un code parce qu’il tourne sans erreur, ou parce qu’un premier test est vert : il peut renvoyer un résultat faux sur un cas limite. Un test <strong>par cas</strong> de la spécification le révèle.</p>
+</div>
+</div>
+<ul>
+<li><strong>Vérifiez</strong> : l’autocomplétion en ligne est-elle permise aujourd’hui ?</li>
+<li><strong>Vérifiez</strong> : que renvoie <code translate="no">escapeHtml('&lt;')</code> ?</li>
+</ul>
+</section>
+<section id="pas-à-pas-ensemble-lire-prouver-corriger-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-lire-prouver-corriger-25-min">Pas à pas ensemble — Lire, prouver, corriger (25 min)</h3>
+<ul>
+<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
+<li>Dossier : <code translate="no">pas-a-pas-loupe</code> : <code translate="no">escape-html.js</code> et <code translate="no">GRILLE.md</code>.</li>
+<li>Vos tests : <code translate="no">escape-html.spec.js</code>, comme en semaine 12.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/loupe/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Pas à pas, tous ensemble.</strong> Ouvrez le dossier <code translate="no">pas-a-pas-loupe</code>. Il contient la fonction proposée par l’assistant (<code translate="no">escape-html.js</code>, avec sa spécification en commentaire) et la grille vide (<code translate="no">GRILLE.md</code>). Dans le terminal : <code translate="no">cd pas-a-pas-loupe</code>. En JavaScript, un commentaire s’écrit <code translate="no">//</code> ; dans le terminal, <code translate="no">#</code>.</p>
+<p><strong>Étape 1 — Lire, avec la grille (5 min).</strong> Lisez la spécification (le commentaire du haut), puis la fonction, ligne par ligne. Dans <code translate="no">GRILLE.md</code>, remplissez la colonne <code translate="no">escape-html.js</code> : <code translate="no">oui</code>, <code translate="no">non</code> ou <code translate="no">je ne sais pas</code>, avec la ligne concernée.</p>
+<p><em>Avant d’exécuter</em> : combien de caractères la spécification demande-t-elle d’échapper ? Combien la fonction en traite-t-elle ?</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : au moins deux <code translate="no">non</code> dans votre grille : la question 1 (les guillemets manquent, et <code translate="no">&amp;</code> est remplacé en dernier) et la question 8 (aucun test).</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Comparez avec <code translate="no">rattrapage/loupe/etape-1/GRILLE.md</code>.</p>
+</div>
+<p><strong>Étape 2 — Prouver, par un test qui échoue (8 min).</strong> Dans le terminal : <code translate="no">touch escape-html.spec.js</code>. Tapez ce test, avec ses commentaires.</p>
+<p><em>Avant d’exécuter</em> : vert ou rouge ? Et si c’est rouge, quelle valeur Vitest va-t-il afficher après <em>expected</em> ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-loupe/escape-html.spec.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="s13-exercices/pas-a-pas-loupe/escape-html.spec.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// My tests for escape-html.js: npx vitest run pas-a-pas-loupe</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">// describe, it and expect come from Vitest (week 12)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { describe<span class="op">,</span> it<span class="op">,</span> expect } <span class="im">from</span> <span class="st">'vitest'</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">// The function to test, from the module next to this file</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { escapeHtml } <span class="im">from</span> <span class="st">'./escape-html.js'</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">// A group of tests for escapeHtml</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">describe</span>(<span class="st">'escapeHtml'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Case 1: the character &lt; is escaped exactly once</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">it</span>(<span class="st">'echappe &lt; une seule fois'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Expected: &amp;lt; (and never &amp;amp;lt;)</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(<span class="fu">escapeHtml</span>(<span class="st">'&lt;'</span>))<span class="op">.</span><span class="fu">toBe</span>(<span class="st">'&amp;lt;'</span>)<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Revenez dans <code translate="no">s13-exercices</code> (<code translate="no">cd ..</code>), puis lancez <code translate="no">npx vitest run pas-a-pas-loupe</code>.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : un test rouge, et la ligne <code translate="no">AssertionError: expected '&amp;amp;lt;' to be '&amp;lt;'</code>. Le défaut est <strong>prouvé</strong> : ce n’est plus une impression.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/loupe/etape-2/escape-html.spec.js</code> dans <code translate="no">pas-a-pas-loupe</code>.</p>
+</div>
+<p><strong>Étape 3 — Corriger (5 min).</strong> Dans <code translate="no">escape-html.js</code>, déplacez la ligne <code translate="no">.replace(/&amp;/g, '&amp;amp;')</code> en <strong>premier</strong>, et ajoutez son commentaire au-dessus :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-loupe/escape-html.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="s13-exercices/pas-a-pas-loupe/escape-html.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">escapeHtml</span>(text) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">String</span>(text)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// &amp; first: the &amp; added by the next lines must stay as they are</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&amp;/g</span><span class="op">,</span> <span class="st">'&amp;amp;'</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&lt;/g</span><span class="op">,</span> <span class="st">'&amp;lt;'</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="op">/&gt;/</span>g<span class="op">,</span> <span class="st">'&amp;gt;'</span>)<span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Relancez <code translate="no">npx vitest run pas-a-pas-loupe</code>. <strong>Vous devez voir</strong> : <code translate="no">Tests  1 passed (1)</code>.</p>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/loupe/etape-3/escape-html.js</code>.</p>
+</div>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<p>Depuis <code translate="no">s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add page-blanche-lundi pas-a-pas-loupe</code>, <code translate="no">git commit -m "Corrige escapeHtml prouve par un test"</code>, <code translate="no">git push</code>. <strong>Réussi si</strong> : après le push, <code translate="no">git status</code> affiche <code translate="no">rien à valider, la copie de travail est propre</code>.</p>
+<p><strong>Étape 4 — Le second défaut : les guillemets (5 min).</strong> D’abord le test, ensuite le code. Dans <code translate="no">escape-html.spec.js</code>, sous le premier <code translate="no">it</code>, ajoutez le second :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-loupe/escape-html.spec.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s13-exercices/pas-a-pas-loupe/escape-html.spec.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Case 2: the quotes, which close an attribute</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">it</span>(<span class="st">'echappe les guillemets'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Expected: the example of the specification</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(<span class="fu">escapeHtml</span>(<span class="st">'Tom &amp; "Jerry"'</span>))<span class="op">.</span><span class="fu">toBe</span>(<span class="st">'Tom &amp;amp; &amp;quot;Jerry&amp;quot;'</span>)<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Lancez : il est rouge. Puis, dans <code translate="no">escape-html.js</code>, à la fin de la chaîne de <code translate="no">.replace</code>, ajoutez :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-loupe/escape-html.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s13-exercices/pas-a-pas-loupe/escape-html.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// The double quote, which closes an attribute</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/"/g</span><span class="op">,</span> <span class="st">'&amp;quot;'</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// The single quote, which closes an attribute too</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/'/g</span><span class="op">,</span> <span class="st">'&amp;#39;'</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Attention au <code translate="no">;</code> : il n’y en a qu’un, à la toute fin de la chaîne. Relancez. <strong>Vous devez voir</strong> : <code translate="no">Tests  2 passed (2)</code>. Dans la grille, la question 8 passe à <code translate="no">oui</code>.</p>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/loupe/etape-4/</code>.</p>
+</div>
+</section>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape avant les autres. Ajoutez un troisième test qui prouve que <code translate="no">&gt;</code> est échappé, puis un quatrième qui prouve qu’un texte sans caractère spécial (<code translate="no">'Dinan'</code>) ressort tel quel. <strong>Réussi si</strong> : <code translate="no">Tests  4 passed (4)</code>, et vous savez dire, pour chaque test, quelle ligne de la spécification il vérifie.</p>
+</section>
+</section>
+<section id="entretien-client" class="level3">
+<h3 class="anchored" data-anchor-id="entretien-client">Entretien client : reformuler une demande (15 min)</h3>
+<ul>
+<li>Par trois : la cliente, le développeur, l’observateur.</li>
+<li>2 min : préparer ; 8 min : l’entretien ; 5 min : la reformulation.</li>
+<li>Le développeur pose des questions, puis reformule à voix haute.</li>
+<li><strong>Réussi si</strong> : <code translate="no">REFORMULATION.md</code> contient trois user stories.</li>
+</ul>
+<p>Un assistant de code ne sait pas ce que veut le client : c’est à vous de le comprendre, avant d’écrire une ligne. Ce jeu de rôle entraîne la partie du métier qui précède le code : la réunion avec l’utilisatrice, et la reformulation de sa demande. Les fichiers sont dans le dossier <code translate="no">entretien-client</code>.</p>
+<p><strong>Les rôles</strong>, écrits pour que chacun sache ce qu’il fait :</p>
+<ul>
+<li><strong>La cliente</strong> (qui fait) : elle lit <code translate="no">FICHE-CLIENT.md</code>, et elle seule l’ouvre. Elle répond aux questions, avec des mots simples, sans rien dire de plus que ce qu’on lui demande.</li>
+<li><strong>Le développeur</strong> (qui fait) : il prépare trois questions dans <code translate="no">REFORMULATION.md</code>, mène l’entretien, puis reformule à voix haute (« Si je comprends bien… ») et écrit trois <a href="../../ressources/lexique.html#t-user-story">user stories</a>.</li>
+<li><strong>L’observateur</strong> (qui vérifie et qui note) : il remplit <code translate="no">GRILLE-OBSERVATEUR.md</code> pendant l’entretien, puis donne une chose bien faite et une chose à essayer.</li>
+</ul>
+<p><strong>Le déroulé</strong> :</p>
+<ol type="1">
+<li>2 min : la cliente lit sa fiche ; le développeur écrit ses trois questions ; l’observateur lit sa grille.</li>
+<li>8 min : l’entretien. La cliente commence par la phrase de sa fiche.</li>
+<li>5 min : le développeur reformule à voix haute ; la cliente dit si c’est juste ; le développeur écrit les trois user stories ; l’observateur donne son retour.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">REFORMULATION.md</code> contient trois user stories au format « En tant que…, je veux… afin de… », et la cliente a confirmé la reformulation.</p>
+<p><strong>Une alternative</strong>, si vous préférez ne pas jouer un rôle à voix haute : prenez le rôle d’observateur, ou faites l’exercice par écrit, seul : lisez <code translate="no">FICHE-CLIENT.md</code> en entier, puis écrivez les trois questions que vous auriez posées et les trois user stories.</p>
+</section>
+</section>
+<section id="exercices-lire-et-critiquer-du-code-généré" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-lire-et-critiquer-du-code-généré">Exercices — lire et critiquer du code généré</h2>
+<p>Chaque exercice part d’une fonction proposée par un assistant, avec sa spécification en commentaire : c’est la spécification qui fait foi, pas le code. Les tests se lancent depuis <code translate="no">s13-exercices</code>. Ce matin, les exercices sont en JavaScript, sans page : la notion est la lecture du code ; React et ses pages arrivent cet après-midi.</p>
+<section id="palier-1-la-pagination-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-la-pagination-15-min">Palier 1 — La pagination (15 min)</h3>
+<ol type="1">
+<li>Lisez la proposition de <code translate="no">pagination.js</code> avec la spécification.</li>
+<li>Remplacez-la par le code donné, avec ses commentaires.</li>
+<li><code translate="no">npx vitest run l1-la-pagination.test.js</code> au vert.</li>
+<li>Répondez : quel défaut chaque ligne corrige-t-elle ?</li>
+</ol>
+<p><strong>Palier 1 : guidé, le code complet.</strong> Durée : 15 min. Une fonction de pagination, proposée par un assistant : elle montre une longue liste de musées page par page. Elle a trois défauts. Le code corrigé est donné en entier : vous le <strong>tapez</strong>, avec ses commentaires, puis vous <strong>l’expliquez</strong>.</p>
+<ol type="1">
+<li><p>Ouvrez <code translate="no">l1-la-pagination/pagination.js</code>. Lisez la spécification, puis la fonction proposée. Lancez <code translate="no">npx vitest run l1-la-pagination.test.js</code> : les tests sont rouges.</p></li>
+<li><p>Remplacez la fonction par celle-ci :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/l1-la-pagination/pagination.js</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s13-exercices/l1-la-pagination/pagination.js" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">paginate</span>(items<span class="op">,</span> page<span class="op">,</span> pageSize) {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Math.ceil rounds up: 5 museums, 2 per page -&gt; 3 pages</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Math.max: at least 1 page, even for an empty list</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> totalPages <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">ceil</span>(items<span class="op">.</span><span class="at">length</span> <span class="op">/</span> pageSize))<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// A page outside 1..totalPages, or not an integer: RangeError</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span><span class="bu">Number</span><span class="op">.</span><span class="fu">isInteger</span>(page) <span class="op">||</span> page <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">||</span> page <span class="op">&gt;</span> totalPages) {</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">RangeError</span>(<span class="vs">`Page </span><span class="sc">${</span>page<span class="sc">}</span><span class="vs"> : entre 1 et </span><span class="sc">${</span>totalPages<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Page 1 starts at index 0: hence page - 1</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> start <span class="op">=</span> (page <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> pageSize<span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">// The elements of the page, the page number and the number of pages</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> { <span class="dt">items</span><span class="op">:</span> items<span class="op">.</span><span class="fu">slice</span>(start<span class="op">,</span> start <span class="op">+</span> pageSize)<span class="op">,</span> page<span class="op">,</span> totalPages }<span class="op">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Relancez les tests.</p></li>
+<li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : pourquoi <code translate="no">Math.ceil</code> et pas <code translate="no">Math.floor</code> ? pourquoi <code translate="no">page - 1</code> ? quel test serait rouge sans le <code translate="no">if</code> ?</p></li>
+<li><p>Rituel : un commit (<code translate="no">git add l1-la-pagination</code>, <code translate="no">git commit -m "Corrige la pagination"</code>).</p></li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l1-la-pagination.test.js</code> affiche <code translate="no">Tests  4 passed (4)</code>, et vous savez répondre aux trois questions de l’étape 4.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html#apport-code-genere">Lundi matin, « Lire un code généré »</a> ; le pas à pas, étapes 1 à 3.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez ce que fait <code translate="no">Math.ceil</code> sur <code translate="no">2.5</code>, pas la correction.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Math/ceil">Math.ceil()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-1-entraînement" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement">Palier 1 : entraînement</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces deux exercices à la place du palier 2 : 2 × 10 min.</li>
+<li><code translate="no">l1b</code> (à trous), puis <code translate="no">l1c</code> (consigne seule).</li>
+<li><strong>Réussi si</strong> : leurs tests au vert.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction : 2 × 10 min. Même travail : une proposition d’assistant, sa spécification, ses défauts. L’aide diminue : <code translate="no">l1b</code> est à trous, <code translate="no">l1c</code> donne la consigne seule.</p>
+<ol type="1">
+<li><p><strong><code translate="no">l1b-le-panier</code></strong> (à trous) : le panier de la billetterie du musée. La proposition de l’assistant et ses deux défauts sont écrits en commentaire ; la version corrigée est dessous, avec trois trous <code translate="no">___</code>. Remplacez chaque trou, effacez la ligne <code translate="no">throw new Error('TODO…')</code>, puis <code translate="no">npx vitest run l1b-le-panier.test.js</code>.</p>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>.</p></li>
+<li><p><strong><code translate="no">l1c-le-prix</code></strong> (la consigne seule) : <code translate="no">formatPrice(cents)</code> doit afficher <code translate="no">'8,00 €'</code> pour <code translate="no">800</code>. La proposition donne <code translate="no">'8 €'</code>, et ne vérifie rien. Lisez-la avec la grille, puis corrigez-la. À chercher sur MDN : <code translate="no">toFixed</code> (deux décimales) et <code translate="no">replace</code> (le point devient une virgule).</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l1c-le-prix.test.js</code> affiche <code translate="no">Tests  2 passed (2)</code>.</p></li>
+<li><p>Rituel : un commit par exercice réussi.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html#apport-code-genere">Lundi matin, « Lire un code généré »</a> ; pour <code translate="no">reduce</code> et sa valeur de départ : la semaine 7.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou CS50.ai : demandez ce que fait <code translate="no">reduce</code> sur un tableau vide sans valeur de départ, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">Array.prototype.reduce()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed">Number.prototype.toFixed()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-les-horaires-douverture" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-les-horaires-douverture">Palier 2 — Les horaires d’ouverture</h3>
+<ol type="1">
+<li><code translate="no">l2-les-horaires</code> : <code translate="no">isOpenAt</code>, proposée par un assistant.</li>
+<li>Remplissez la grille <strong>avant</strong> de lancer les tests.</li>
+<li>Corrigez : l’heure de fermeture, le jour fermé, l’heure mal écrite.</li>
+<li><strong>Réussi si</strong> : les tests au vert, la grille remplie.</li>
+</ol>
+<p><strong>Palier 2 : recommandé, semi-guidé.</strong> Durée indicative : 20 min ; ce qui n’est pas fini se termine mercredi, dans le parcours d’autonomie.</p>
+<ol type="1">
+<li>Ouvrez <code translate="no">l2-les-horaires/horaires.js</code> : la spécification, puis la proposition (une seule ligne).</li>
+<li><strong>Avant</strong> de lancer les tests, remplissez la colonne <code translate="no">horaires.js</code> de <code translate="no">l2-les-horaires/GRILLE.md</code>. Notez ce que vous pensez qu’il manque.</li>
+<li>Lancez <code translate="no">npx vitest run l2-les-horaires.test.js</code>. Comparez les tests rouges et votre grille : qu’aviez-vous trouvé ? qu’aviez-vous manqué ?</li>
+<li>Corrigez, sans changer le nom ni les paramètres. Pour chaque correction, écrivez au-dessus, en commentaire, ce qui était faux.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l2-les-horaires.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la grille est remplie.</p>
+<p><strong>Trois indices pour <code translate="no">l2-les-horaires</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Trois défauts : à l’heure de fermeture, le musée est fermé (<code translate="no">&lt;</code>, pas <code translate="no">&lt;=</code>) ; un jour fermé (<code translate="no">hours</code> vaut <code translate="no">null</code>) fait planter <code translate="no">hours.open</code> ; une heure mal écrite (<code translate="no">'9:30'</code>) n’est pas refusée. Chaque défaut se corrige par une ligne ou un <code translate="no">if</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isOpenAt</span>(hours<span class="op">,</span> time) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// si time n'est pas un texte de 5 caractères avec ':' au milieu : TypeError</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// si hours vaut null : false</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ouvert de l'heure d'ouverture (comprise) à l'heure de fermeture (exclue)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isOpenAt</span>(hours<span class="op">,</span> time) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="kw">typeof</span> time <span class="op">!==</span> <span class="st">'string'</span> <span class="op">||</span> time<span class="op">.</span><span class="at">length</span> <span class="op">!==</span> <span class="dv">5</span> <span class="op">||</span> time[<span class="dv">2</span>] <span class="op">!==</span> <span class="st">':'</span>) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">TypeError</span>(<span class="vs">`Heure attendue au format HH:MM : </span><span class="sc">${</span>time<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (hours <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Il manque une ligne : celle qui compare time à hours.open et à hours.close.</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html#apport-code-genere">Lundi matin, « Lire un code généré »</a> ; la grille du pas à pas.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a) : demandez-lui de <strong>relire</strong> votre correction et de proposer un cas de test oublié ; vous écrivez le test vous-même.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Less_than">Opérateurs de comparaison</a> (<code translate="no">&lt;</code> sur deux textes).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-2-commenter-compter-par-département" class="level3">
+<h3 class="anchored" data-anchor-id="palier-2-commenter-compter-par-département">Palier 2 — Commenter : compter par département</h3>
+<ul>
+<li><code translate="no">l2b-commenter</code> : une proposition qui <strong>marche</strong>.</li>
+<li>Un commentaire en français au-dessus de chaque ligne.</li>
+<li>Puis la colonne <code translate="no">compter.js</code> de la grille.</li>
+<li><strong>Réussi si</strong> : les deux tests au vert, chaque ligne expliquée.</li>
+</ul>
+<p><strong>Palier 2 : recommandé, un exercice d’un autre type : Commenter.</strong> Durée indicative : 15 min. Cette fois, la proposition de l’assistant est juste. Le travail est de prouver que vous la comprenez : c’est la règle du palier 2a, et c’est ce que le jury vous demandera devant votre propre code.</p>
+<ol type="1">
+<li>Ouvrez <code translate="no">l2b-commenter/compter.js</code>.</li>
+<li>Au-dessus de <strong>chaque</strong> ligne de la fonction <code translate="no">countByDepartment</code>, écrivez un commentaire en français : ce que fait la ligne. Sur sa propre ligne, au-dessus, jamais en fin de ligne ; rien sur une accolade fermante.</li>
+<li>Remplissez la colonne <code translate="no">compter.js</code> de <code translate="no">l2b-commenter/GRILLE.md</code>.</li>
+<li>Lancez <code translate="no">npx vitest run l2b-commenter.test.js</code> : les tests vérifient que la fonction marche toujours, qu’il y a au moins 5 commentaires, et que chacun est au-dessus de sa ligne, jamais en fin de ligne.</li>
+<li>Facultatif : expliquez la fonction à votre voisin, sans regarder vos commentaires.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  2 passed (2)</code>, et chacun de vos commentaires dit ce que fait <strong>sa</strong> ligne (le test les compte ; le formateur les lit).</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : les objets et <code translate="no">for...of</code> (semaine 7) ; l’opérateur <code translate="no">??</code> (semaine 7).</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a) : demandez ce que fait <code translate="no">??</code>, pas les commentaires.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing">Opérateur de coalescence des nuls (??)</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-demander-à-copilot-puis-critiquer" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-demander-à-copilot-puis-critiquer">Palier 3 — Demander à Copilot, puis critiquer</h3>
+<ul>
+<li><code translate="no">l3-demander-a-copilot</code> : une spécification, pas de code.</li>
+<li>Copilot Chat propose ; vous critiquez avec la grille.</li>
+<li>Vous tapez ce que vous gardez, et vous savez l’expliquer.</li>
+<li><strong>Réussi si</strong> : <code translate="no">l3-demander-a-copilot.defi.test.js</code> au vert.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée indicative : 30 min ; ce qui n’est pas fini se termine mercredi.</p>
+<p>Dans <code translate="no">l3-demander-a-copilot/villes.js</code>, la spécification de <code translate="no">museumsByCity(museums)</code> : pour chaque ville, les noms des musées, par ordre alphabétique, sans modifier le tableau reçu. Copiez la spécification dans Copilot Chat et demandez-lui une proposition. <strong>Ne lui donnez pas le fichier de tests.</strong> Lisez sa proposition avec la grille (<code translate="no">l3-demander-a-copilot/GRILLE.md</code>) <strong>avant</strong> de la taper. Puis tapez ce que vous gardez, lancez les tests, corrigez. Cherchez dans la documentation ce que fait <code translate="no">sort</code> sur le tableau qu’il trie, et ce que fait <code translate="no">localeCompare</code> avec les accents (« écomusée » doit venir avant « musée »).</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run l3-demander-a-copilot.defi.test.js</code> affiche <code translate="no">Tests  4 passed (4)</code>, la grille est remplie, et vous savez expliquer chaque ligne sans l’écran de Copilot. Si une ligne vous échappe, réécrivez-la à votre façon.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html#apport-code-genere">Lundi matin, « Lire un code généré »</a> ; <code translate="no">sort</code> et <code translate="no">toSorted</code> (semaine 7).</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a) : la proposition, puis une question sur chaque ligne que vous ne comprenez pas.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare">String.prototype.localeCompare()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/sort">Array.prototype.sort()</a>.</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel, depuis <code translate="no">s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m "…"</code>, puis <code translate="no">git push</code> (le push de fin de demi-journée).</p>
+</section>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Palier 2a</strong> : Copilot répond dans le chat ; vous écrivez le code ; chaque ligne gardée, vous savez l’expliquer. Pas d’autocomplétion en ligne ni de mode agent avant la semaine 16 ; données d’entraînement sur <em>Disabled</em>.</li>
+<li><strong>Un code généré est plausible, pas forcément juste</strong> : lire la spécification et le code avec la grille, <strong>prouver</strong> chaque défaut par un test qui échoue, corriger, relancer.</li>
+<li><strong>Avant d’écrire du code, comprendre le besoin</strong> : poser des questions ouvertes, reformuler, faire confirmer, puis écrire les user stories.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>Copilot Chat relit le <code translate="no">horaires.js</code> d’origine : trouve-t-il tout ?</li>
+<li>Invente-t-il des défauts qui n’existent pas ?</li>
+<li>Les paliers 2 et 3 non terminés.</li>
+</ul>
+<p><strong>Copilot relecteur.</strong> Collez dans le chat la proposition d’origine de <code translate="no">l2-les-horaires</code> (la ligne unique) et la spécification, et demandez : « Review this code against the specification. » Comparez sa réponse avec votre grille : trouve-t-il les trois défauts ? En invente-t-il ? Notez sa réponse en une phrase, en commentaire à la fin de <code translate="no">horaires.js</code>. <strong>Réussi si</strong> : votre phrase dit ce qu’il a trouvé, ce qu’il a manqué, et ce qu’il a inventé.</p>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Lecture ou tests : qui a trouvé quel défaut ?</li>
+<li>Qui a gardé une ligne de Copilot sans savoir l’expliquer ?</li>
+</ul>
+<p><strong>Ticket de sortie (2 min).</strong> Sur une feuille : 1. un test est vert : le code est-il juste ? Pourquoi ? ; 2. cochez : « je sais le faire seul », « avec de l’aide » ou « pas encore ».</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-charte-ia-dwwm-2026" class="csl-entry" role="listitem">
+Formation DWWM 2026-2027. 2026. <em>Charte IA de la formation</em>.
+</div>
+<div id="ref-github-copilot-policies" class="csl-entry" role="listitem">
+GitHub Docs. s.&nbsp;d.-a. <span>«&nbsp;Managing GitHub Copilot policies as an individual subscriber&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies</a>.
+</div>
+<div id="ref-github-copilot-plans" class="csl-entry" role="listitem">
+GitHub Docs. s.&nbsp;d.-b. <span>«&nbsp;Plans for GitHub Copilot&nbsp;»</span>. Consulté le 2 octobre 2026. <a href="https://docs.github.com/en/copilot/get-started/plans">https://docs.github.com/en/copilot/get-started/plans</a>.
+</div>
+<div id="ref-vscode-inline-suggestions" class="csl-entry" role="listitem">
+Microsoft. s.&nbsp;d.-a. <span>«&nbsp;Inline suggestions from GitHub Copilot in VS Code&nbsp;»</span>. Consulté le 30 septembre 2026. <a href="https://code.visualstudio.com/docs/copilot/ai-powered-suggestions">https://code.visualstudio.com/docs/copilot/ai-powered-suggestions</a>.
+</div>
+<div id="ref-vscode-ia" class="csl-entry" role="listitem">
+Microsoft. s.&nbsp;d.-b. <span>«&nbsp;Set up GitHub Copilot in VS Code (Remove AI features)&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://code.visualstudio.com/docs/copilot/setup">https://code.visualstudio.com/docs/copilot/setup</a>.
+</div>
+<div id="ref-owasp-xss-cheatsheet" class="csl-entry" role="listitem">
+OWASP Foundation. s.&nbsp;d. <span>«&nbsp;Cross Site Scripting Prevention Cheat Sheet&nbsp;»</span>. Consulté le 26 septembre 2026. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s13-react-fondamentaux/index.html" class="pagination-link" aria-label="Semaine 13 — C4 - React (fondamentaux)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaine 13 — C4 - React (fondamentaux)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s13-react-fondamentaux/lundi-apres-midi.html" class="pagination-link" aria-label="Lundi 11/01, après-midi — Vite, puis composants et JSX (1/2)">
+        <span class="nav-page-text">Lundi 11/01, après-midi — Vite, puis composants et JSX (1/2)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kevin Bardoux">
+
+<title>Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab) – DWWM 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../semaines/s13-react-fondamentaux/vendredi-matin.html" rel="next">
+<link href="../../semaines/s13-react-fondamentaux/jeudi-matin.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13312cbcd2af751ba0c6440786bab3d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../polices.css">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../theme-commun.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">DWWM 2026-2027</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/lexique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lexique</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/charte-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charte IA — Formation DWWM 2026-2027</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/finition-visuelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finition visuelle</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fiches de lecture</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire un message d’erreur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-ordinateur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C’est quoi un ordinateur ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-numeration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de numération</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le Web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-recherche.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (1/2) : chercher, mesurer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ressources/fiche-algorithmes-tris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Les algorithmes (2/2) : trier, récursivité</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semaines</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s01-rentree/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Rentrée</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 08/10 — Rentrée et positionnement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 09/10 — Pensée computationnelle et Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s01-rentree/questionnaire-apprendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Questionnaire — Ce qui m’aide à apprendre</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s02-fondamentaux-js-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Positionnement — fondations à la CS50 (Scratch, JavaScript)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 12/10 — Algorithmes et projet Scratch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 13/10 — Premiers pas en JavaScript avec Node</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 14/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 15/10 — Journée d’intégration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s02-fondamentaux-js-1/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 16/10 — ESLint, conditions et boucles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s03-fondamentaux-js-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 3 — Fondations à la CS50 en JavaScript (fonctions, tableaux, algorithmes)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 19/10 — Fonctions et démarche de débogage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 20/10 — Tableaux et chaînes de caractères</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 21/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 22/10 — Recherche, tris et complexité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s03-fondamentaux-js-2/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 23/10 — ECF « Point d’étape fondamentaux »</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s04-environnement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — C1 - Installer et configurer son environnement de travail</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 26/10 — IA tutrice (CS50.ai) et fonctionnement du web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 27/10 — Terminal, SSH et poste de développeur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 28/10 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 29/10 — Versionner son travail avec Git</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 30/10 — GitHub et journal de veille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s04-environnement/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 4 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s05-html-css/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — C3 - Réaliser des interfaces utilisateur statiques</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 02/11 — Recherche de stage et page sémantique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 03/11 — Les bases du CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 04/11 — Atelier guidé &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 05/11 — Flexbox, Grid et mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 06/11 — Livraison de la page personnelle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s05-html-css/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 5 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s06-html-css-suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — C3 - Réaliser des interfaces utilisateur statiques (suite)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/lundi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 09/11 — Flexbox : comprendre, puis pratiquer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 10/11 — Grid, puis le mobile first</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 11/11 — Férié</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/jeudi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 12/11 — Parcours d’autonomie, puis publier sa page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/vendredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 13/11 — Vérifier sa page, puis la corriger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s06-html-css-suite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 6 — Fiche de révision</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s07-js-avance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — C4 - Développer la partie dynamique des interfaces (JavaScript avancé)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, matin — Séance PAF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 16/11, après-midi — Fonctions en paramètre (callback) et map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, matin — Garder et trouver : filter et find</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 17/11, après-midi — Les objets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 18/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, matin — Résumer un tableau : reduce et l’accumulateur</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 19/11, après-midi — Trier sans modifier le tableau reçu : toSorted</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, matin — Copier sans modifier : le spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 20/11, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s07-js-avance/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 7 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s08-dom-projet-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — C4 - Développer la partie dynamique des interfaces (le DOM · lancement du projet #1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, matin — Le DOM : lire et modifier la page</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 23/11, après-midi — Les événements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, matin — Séparer la logique et l’affichage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 24/11, après-midi — La décomposition (destructuring)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 25/11 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, matin — Formulaires : valider côté client</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 26/11, après-midi — Lancement du projet #1 « Explorateur open data » : dépôt public, première étape en live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, matin — La faille XSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 27/11, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s08-dom-projet-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 8 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s09-asynchrone-api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — C4 - Développer la partie dynamique des interfaces (semaine projet : les fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, matin — La faille XSS (reportée du vendredi 27/11)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 30/11, après-midi — setTimeout et l’ordre d’exécution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, matin — Diagnostic des fondamentaux et lancement de la semaine projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 01/12, après-midi — Projet n° 1 en binôme et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 02/12 — Soutien &amp; autonomie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, matin — Page blanche et projet n° 1 : US-3, puis les tâches T1 à T3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 03/12, après-midi — Projet n° 1 : les tâches T4 à T7 et démo des binômes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, matin — Veille, second diagnostic et démo de la semaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 04/12, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s09-asynchrone-api/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 9 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s10-qualite-seo-rgpd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — C4 - L’asynchrone : promesses, async / await, fetch · projet #1 : US-4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, matin — Consolidation : le DOM et les événements (afficher et filtrer une liste)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 07/12, après-midi — Les promesses : then et catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, matin — async / await et try / catch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 08/12, après-midi — async / await : consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 09/12 — Soutien (sur désignation du formateur) · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, matin — fetch et response.ok : appeler une API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 10/12, après-midi — US-4 : pas à pas (40 min), puis en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, matin — Veille · projet #1 : finir US-4 sur les deux dépôts, démo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 11/12, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Fiche de révision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s10-qualite-seo-rgpd/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 10 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s11-ecf-periode-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — C4 - ECF de la période 1 · projet #1 en ligne · JSON et localStorage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, matin — Page blanche · projet n° 1 : finaliser (US-1 à US-4, README, captures)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 14/12, après-midi — Projet n° 1 : en ligne sur GitHub Pages · révisions de l’ECF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mardi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 15/12 — ECF : épreuve écrite et live coding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 16/12 — Soutien : erreurs fréquentes de l’ECF · autonomie cadrée</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, matin — JSON et localStorage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 17/12, après-midi — Projet n° 1 : les favoris, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, matin — Veille · favoris, démo · bilan de la période 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 18/12, après-midi — Pas de cours : défi des vacances</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s11-ecf-periode-1/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 11 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s12-modules-tests-accessibilite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — C4 - Modules, débogueur et tests (Vitest) · accessibilité et RGPD</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, matin — Les modules ES : export, import et JSDoc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 04/01, après-midi — Le débogueur : suivre une valeur pas à pas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, matin — Vitest : écrire ses tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 05/01, après-midi — Vitest : consolidation · le jeu d’essai</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 06/01 — Soutien post-ECF · autonomie : RGPD, mentions légales, licences et éco-conception</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, matin — L’accessibilité (RGAA, lecteur d’écran, WAVE, axe)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 07/01, après-midi — Accessibilité : consolidation · audit du projet n° 1, en binôme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, matin — Veille · référencement : être trouvé (title, description, titres)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 08/01, après-midi — Groupe B : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s12-modules-tests-accessibilite/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 12 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../semaines/s13-react-fondamentaux/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — C4 - React (fondamentaux)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 11/01, matin — Lire, tester et critiquer du code généré</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/lundi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lundi 11/01, après-midi — Vite, puis composants et JSX (1/2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, matin — Consolidation du JSX, puis les props</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mardi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mardi 12/01, après-midi — Les props, suite : le morpion de react.dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/mercredi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mercredi 13/01 — useState, rendu conditionnel, listes et clés · autonomie : R10 et parcours</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jeudi 14/01, matin — Le formulaire contrôlé et sa soumission</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/vendredi-apres-midi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vendredi 15/01, après-midi — Groupe A : projet &amp; consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Fiche de révision (à compléter)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../semaines/s13-react-fondamentaux/soutien.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 13 — Soutien de la semaine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#après-midi-leffet" id="toc-après-midi-leffet" class="nav-link" data-scroll-target="#après-midi-leffet">Après-midi — l’effet</a>
+  <ul>
+  <li><a href="#apport-effet" id="toc-apport-effet" class="nav-link" data-scroll-target="#apport-effet">Un effet synchronise (15 min)</a></li>
+  <li><a href="#un-effet-en-image" id="toc-un-effet-en-image" class="nav-link" data-scroll-target="#un-effet-en-image">Un effet, en image</a></li>
+  <li><a href="#useeffect-lexemple-minimal" id="toc-useeffect-lexemple-minimal" class="nav-link" data-scroll-target="#useeffect-lexemple-minimal"><code translate="no">useEffect</code>, l’exemple minimal</a></li>
+  <li><a href="#un-effet-attention-et-vérification" id="toc-un-effet-attention-et-vérification" class="nav-link" data-scroll-target="#un-effet-attention-et-vérification">Un effet — attention et vérification</a></li>
+  <li><a href="#pas-a-pas" id="toc-pas-a-pas" class="nav-link" data-scroll-target="#pas-a-pas">Pas à pas ensemble — Le titre et la visite guidée (35 min)</a></li>
+  <li><a href="#apport-nettoyage" id="toc-apport-nettoyage" class="nav-link" data-scroll-target="#apport-nettoyage">Nettoyer ce qu’on a démarré (10 min)</a></li>
+  <li><a href="#nettoyer-lexemple-minimal" id="toc-nettoyer-lexemple-minimal" class="nav-link" data-scroll-target="#nettoyer-lexemple-minimal">Nettoyer — l’exemple minimal</a></li>
+  <li><a href="#nettoyer-attention-et-vérification" id="toc-nettoyer-attention-et-vérification" class="nav-link" data-scroll-target="#nettoyer-attention-et-vérification">Nettoyer — attention et vérification</a>
+  <ul class="collapse">
+  <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
+  <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#exercices-leffet" id="toc-exercices-leffet" class="nav-link" data-scroll-target="#exercices-leffet">Exercices — l’effet</a>
+  <ul>
+  <li><a href="#palier-1-e1" id="toc-palier-1-e1" class="nav-link" data-scroll-target="#palier-1-e1">Palier 1 — Le titre de l’onglet (15 min)</a></li>
+  <li><a href="#palier-1-entraînement-leffet" id="toc-palier-1-entraînement-leffet" class="nav-link" data-scroll-target="#palier-1-entraînement-leffet">Palier 1 : entraînement — l’effet</a></li>
+  <li><a href="#effect-lab" id="toc-effect-lab" class="nav-link" data-scroll-target="#effect-lab">Palier 2 — Effect Lab : corriger les cas 1 et 2</a></li>
+  <li><a href="#palier-3-effect-lab-les-cas-3-et-4" id="toc-palier-3-effect-lab-les-cas-3-et-4" class="nav-link" data-scroll-target="#palier-3-effect-lab-les-cas-3-et-4">Palier 3 — Effect Lab : les cas 3 et 4</a></li>
+  <li><a href="#mise-en-commun-leffect-lab-15-min" id="toc-mise-en-commun-leffect-lab-15-min" class="nav-link" data-scroll-target="#mise-en-commun-leffect-lab-15-min">Mise en commun : l’Effect Lab (15 min)</a></li>
+  <li><a href="#consolidation" id="toc-consolidation" class="nav-link" data-scroll-target="#consolidation">Consolidation (exercices prêts à l’emploi)</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-et-envoyer-2-min-1" id="toc-enregistrer-et-envoyer-2-min-1" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</a></li>
+  </ul></li>
+  <li><a href="#lire-la-documentation-synchronizing-with-effects-15-min" id="toc-lire-la-documentation-synchronizing-with-effects-15-min" class="nav-link" data-scroll-target="#lire-la-documentation-synchronizing-with-effects-15-min">Lire la documentation : <em>Synchronizing with Effects</em> (15 min)</a></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
+  <li><a href="#si-le-temps-le-permet" id="toc-si-le-temps-le-permet" class="nav-link" data-scroll-target="#si-le-temps-le-permet">Si le temps le permet</a></li>
+  <li><a href="#débrief" id="toc-débrief" class="nav-link" data-scroll-target="#débrief">Débrief</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="jeudi-apres-midi.slides.html"><i class="bi bi-file-slides"></i>Diapositives</a></li><li><a href="jeudi-apres-midi.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../semaines/s01-rentree/index.html">Semaines</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/index.html">Semaine 13 — C4 - React (fondamentaux)</a></li><li class="breadcrumb-item"><a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Jeudi 14/01, après-midi — useEffect : dépendances et nettoyage (Effect Lab)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Formateur</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kevin Bardoux </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">jeudi 14 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Compétences visées</strong> : C4 · résolution de problème · apprendre en continu (documentation en anglais)<br> <strong>Livrable</strong> : le pas à pas <code translate="no">pas-a-pas-effet</code> envoyé sur GitHub ; <code translate="no">npx vitest run e1-titre-de-l-onglet.test.jsx</code> au vert ; <code translate="no">e2-effect-lab/LAB.md</code> rempli pour les cas traités, un commit par cas.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Le minimum du jour">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le minimum du jour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Le pas à pas « Le titre et la visite guidée », fait avec le groupe, jusqu’à l’étape 4.</li>
+<li>Le palier 1 : <code translate="no">npx vitest run e1-titre-de-l-onglet.test.jsx</code> au vert.</li>
+</ul>
+<p>Les paliers 2 et 3 (l’Effect Lab), puis la rubrique « Si le temps le permet », sont la suite naturelle, pour ceux qui avancent.</p>
+</div>
+</div>
+<section id="objectifs" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs">Objectifs</h2>
+<ul>
+<li>Synchroniser un composant avec ce que React ne gère pas (l’onglet, une minuterie, le clavier) avec <code translate="no">useEffect</code>.</li>
+<li>Écrire le tableau des dépendances : tout ce que l’effet utilise.</li>
+<li>Arrêter ce qu’un effet a démarré : la fonction de nettoyage.</li>
+<li>Trouver la cause d’un effet bogué avec ESLint et les tests.</li>
+</ul>
+<p><strong>Comment se passe l’après-midi.</strong> Une seule notion, difficile : l’<strong>effet</strong>. Hier et ce matin, vos composants calculaient ce qu’il faut afficher, et réagissaient au clic et à la saisie ; cet après-midi, ils agissent aussi sur l’extérieur : le titre de l’onglet, une minuterie, une touche du clavier. Comme pour l’état, pas de demi-journée de consolidation : la section <a href="#consolidation">Consolidation</a> est prête pour vendredi après-midi, le parcours d’autonomie et les vendredis suivants. Puis le TP « Effect Lab » : quatre composants bogués, à soigner avec ESLint et les tests.</p>
+</section>
+<section id="après-midi-leffet" class="level2">
+<h2 class="anchored" data-anchor-id="après-midi-leffet">Après-midi — l’effet</h2>
+<section id="apport-effet" class="level3">
+<h3 class="anchored" data-anchor-id="apport-effet">Un effet synchronise (15 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : agir sur ce que React ne gère pas : l’onglet, une minuterie.</li>
+<li><strong>Un effet</strong> : une fonction que React exécute après l’affichage.</li>
+<li><strong>Les dépendances</strong> : l’effet repart quand l’une d’elles change.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Le titre de l’onglet doit suivre le nombre de favoris. Ce titre n’est pas dans le JSX : il faut agir sur l’extérieur, après chaque affichage. Même chose pour une minuterie qui compte les secondes, ou pour la touche Échap qui ferme un panneau.</p>
+<p><strong>Définition.</strong> Un <a href="../../ressources/lexique.html#t-effet">effet</a> est une fonction que React exécute <strong>après</strong> l’affichage, pour synchroniser le composant avec un système extérieur (l’onglet, une minuterie, le clavier, le réseau) ; on l’écrit avec <code translate="no">useEffect(fonction, dépendances)</code> <span class="citation" data-cites="react-synchronizing-effects">(<a href="#ref-react-synchronizing-effects" role="doc-biblioref">React, s.&nbsp;d.-a</a>)</span>. Le composant, lui, ne fait que calculer ce qu’il faut afficher : tout ce qui touche l’extérieur va dans un effet.</p>
+<p>Le second argument est le <a href="../../ressources/lexique.html#t-dependances">tableau des dépendances</a> : les props et les états que l’effet utilise. React exécute l’effet après le premier affichage, puis de nouveau <strong>seulement si</strong> une dépendance a changé <span class="citation" data-cites="react-useeffect">(<a href="#ref-react-useeffect" role="doc-biblioref">React, s.&nbsp;d.-b</a>)</span>. <code translate="no">[]</code> : une seule fois, à l’apparition du composant. Pas de tableau du tout : après <strong>chaque</strong> rendu, ce qui est rarement voulu.</p>
+<p>ESLint connaît cette règle : <code translate="no">react-hooks/exhaustive-deps</code> souligne une dépendance oubliée.</p>
+</section>
+<section id="un-effet-en-image" class="level3">
+<h3 class="anchored" data-anchor-id="un-effet-en-image">Un effet, en image</h3>
+<div class="schema-diapo" style="--h: 500px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-effet-nettoyage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Le rendu, l’affichage, puis l’effet ; quand une dépendance change, React nettoie l’ancien effet avant le nouveau rendu."><img src="img/s13-effet-nettoyage.svg" class="img-fluid figure-img" alt="Quatre étapes en ligne : 1. Rendu, le JSX ; 2. Affichage, la page ; 3. Effet, minuterie ou titre ; puis « left change ». Une flèche « avant l'effet suivant » descend vers la boîte « Nettoyage de l'ancien effet », puis une flèche « puis un nouveau rendu » remonte vers l'étape 1. En bas : le composant disparaît, React appelle le nettoyage une dernière fois."></a></p>
+<figcaption>Le rendu, l’affichage, puis l’effet ; quand une dépendance change, React nettoie l’ancien effet avant le nouveau rendu.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : 1. le rendu calcule le JSX ; 2. React met la page à jour ; 3. React exécute l’effet, qui change le titre ou démarre une minuterie. Quand une dépendance change (ici <code translate="no">left</code>), React appelle d’abord le <strong>nettoyage</strong> de l’ancien effet, puis refait un rendu, un affichage et un nouvel effet. Quand le composant disparaît, React appelle le nettoyage une dernière fois. Le nettoyage est l’objet de l’apport suivant.</p>
+</section>
+<section id="useeffect-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="useeffect-lexemple-minimal"><code translate="no">useEffect</code>, l’exemple minimal</h3>
+<p>Le premier effet, annoté.</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/exemple/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="s13-exercices/exemple/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span> <span class="co">// &lt;1&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">App</span>() {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [count<span class="op">,</span> setCount] <span class="op">=</span> <span class="fu">useState</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> { <span class="co">// &lt;2&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span> <span class="vs">`(</span><span class="sc">${</span>count<span class="sc">}</span><span class="vs">) Les musées`</span><span class="op">;</span> <span class="co">// &lt;3&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [count])<span class="op">;</span> <span class="co">// &lt;4&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;button</span> <span class="ot">type</span><span class="op">=</span><span class="st">"button"</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">setCount</span>(count <span class="op">+</span> <span class="dv">1</span>)<span class="va">}</span><span class="kw">&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      Favoris : <span class="va">{</span>count<span class="va">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;/button&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li><code translate="no">useEffect</code> vient de React, comme <code translate="no">useState</code>.</li>
+<li>La fonction de l’effet : React l’exécute après l’affichage.</li>
+<li><code translate="no">document.title</code> est le texte de l’onglet : React ne le gère pas, l’effet le synchronise.</li>
+<li>Les dépendances : l’effet repart quand <code translate="no">count</code> change, et seulement alors.</li>
+</ol>
+</section>
+<section id="un-effet-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="un-effet-attention-et-vérification">Un effet — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code translate="no">React Hook useEffect has a missing dependency</code> : l’effet utilise une valeur absente de son tableau ; il ne repart pas quand elle change, et l’onglet garde la première valeur. Ajoutez-la au tableau (<a href="../../ressources/fiche-erreurs.html#react-dependance-oubliee">fiche « Lire un message d’erreur »</a>).</p>
+</div>
+</div>
+<ul>
+<li><strong>Vérifiez</strong> : sans tableau du tout, quand l’effet s’exécute-t-il ?</li>
+<li>Le titre utilise <code translate="no">count</code> et <code translate="no">museumName</code> : quel tableau ?</li>
+</ul>
+<p>Avant/après, pour reconnaître l’erreur :</p>
+<div class="code-rendu">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Avant : l'onglet garde la première valeur</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> { <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span> museumName<span class="op">;</span> }<span class="op">,</span> [])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Après : l'effet repart quand museumName change</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> { <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span> museumName<span class="op">;</span> }<span class="op">,</span> [museumName])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="pas-a-pas" class="level3">
+<h3 class="anchored" data-anchor-id="pas-a-pas">Pas à pas ensemble — Le titre et la visite guidée (35 min)</h3>
+<ul>
+<li>Le formateur code, vous tapez en même temps, une étape à la fois.</li>
+<li>Code et commentaires : <code translate="no">//</code> au-dessus de chaque ligne.</li>
+<li>Dossier : <code translate="no">pas-a-pas-effet</code> ; vous modifiez <code translate="no">App.jsx</code>.</li>
+<li>Perdu ? Dossier <code translate="no">rattrapage/effet/</code>, une étape à la fois.</li>
+</ul>
+<p><strong>Pas à pas, tous ensemble.</strong> Le dossier <code translate="no">pas-a-pas-effet</code> contient une page : « Favoris : 0 » et un bouton « Ajouter un favori ». L’étape 1 se fait maintenant ; les étapes 2 à 4, après l’apport sur le nettoyage.</p>
+<p><strong>Avant de commencer.</strong> Arrêtez le serveur de ce matin (<kbd title="Ctrl+C" aria-hidden="true">Ctrl+C</kbd><span class="visually-hidden">Ctrl+C</span>), puis, depuis <code translate="no">s13-exercices</code> : <code translate="no">npx vite pas-a-pas-effet</code>. Ouvrez l’adresse affichée. <strong>Vous devez voir</strong> : « Les musées », « Favoris : 0 », le bouton ; l’onglet affiche « Les musées ».</p>
+<p><strong>Étape 1 — Le titre de l’onglet.</strong> Dans <code translate="no">App.jsx</code>, remplacez la ligne de l’import par la première ligne ci-dessous ; puis, sous la ligne de l’état, tapez l’effet :</p>
+<p><em>Avant d’exécuter</em> : vous cliquez deux fois. Que montre l’onglet ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'effet : après l'affichage, le titre de l'onglet</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// document.title : le texte de l'onglet</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span> <span class="vs">`(</span><span class="sc">${</span>count<span class="sc">}</span><span class="vs">) Les musées`</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Les dépendances : l'effet repart si count change</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [count])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : l’onglet affiche « (0) Les musées » ; après deux clics, « (2) Les musées ».</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/effet/etape-1/App.jsx</code> à la place de votre fichier, puis repartez avec le groupe.</p>
+</div>
+</section>
+<section id="apport-nettoyage" class="level3">
+<h3 class="anchored" data-anchor-id="apport-nettoyage">Nettoyer ce qu’on a démarré (10 min)</h3>
+<ul>
+<li><strong>Pourquoi</strong> : arrêter une minuterie ou un écouteur qui ne sert plus.</li>
+<li><strong>Le nettoyage</strong> : la fonction que l’effet renvoie.</li>
+<li>React l’appelle avant l’effet suivant, et à la disparition.</li>
+</ul>
+<p><strong>Pourquoi.</strong> Un compte à rebours qui démarre une minuterie à chaque seconde, sans jamais arrêter les autres, finit par compter trop vite ; un panneau fermé qui écoute encore le clavier réagit à une touche alors qu’il n’est plus là.</p>
+<p><strong>Définition.</strong> La <a href="../../ressources/lexique.html#t-nettoyage">fonction de nettoyage</a> est la fonction que l’effet renvoie : React l’appelle avant d’exécuter l’effet suivant, et quand le composant disparaît, pour arrêter ce que l’effet a démarré <span class="citation" data-cites="react-useeffect">(<a href="#ref-react-useeffect" role="doc-biblioref">React, s.&nbsp;d.-b</a>)</span>. <code translate="no">setTimeout</code> renvoie un identifiant, que <code translate="no">clearTimeout</code> utilise pour annuler la minuterie <span class="citation" data-cites="mdn-settimeout mdn-cleartimeout">(<a href="#ref-mdn-settimeout" role="doc-biblioref">MDN Web Docs, s.&nbsp;d.-a</a>, <a href="#ref-mdn-cleartimeout" role="doc-biblioref">s.&nbsp;d.-b</a>)</span>. Pour un écouteur : <code translate="no">addEventListener</code> dans l’effet, <code translate="no">removeEventListener</code> dans le nettoyage, avec <strong>la même</strong> fonction.</p>
+<p><strong>En développement</strong>, <code translate="no">main.jsx</code> active le <a href="../../ressources/lexique.html#t-mode-strict">mode strict</a> de React (<code translate="no">&lt;StrictMode&gt;</code>) : à l’apparition, React exécute chaque effet, le nettoie, puis l’exécute de nouveau. C’est volontaire : un effet dont le nettoyage est correct se comporte exactement pareil ; un effet sans nettoyage se trahit tout de suite <span class="citation" data-cites="react-synchronizing-effects">(<a href="#ref-react-synchronizing-effects" role="doc-biblioref">React, s.&nbsp;d.-a</a>)</span>.</p>
+</section>
+<section id="nettoyer-lexemple-minimal" class="level3">
+<h3 class="anchored" data-anchor-id="nettoyer-lexemple-minimal">Nettoyer — l’exemple minimal</h3>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/exemple/GuidedTour.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="s13-exercices/exemple/GuidedTour.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (left <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="cf">return</span><span class="op">;</span> <span class="co">// &lt;1&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> id <span class="op">=</span> <span class="pp">setTimeout</span>(() <span class="kw">=&gt;</span> <span class="fu">setLeft</span>((value) <span class="kw">=&gt;</span> value <span class="op">-</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dv">1000</span>)<span class="op">;</span> <span class="co">// &lt;2&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> () <span class="kw">=&gt;</span> <span class="pp">clearTimeout</span>(id)<span class="op">;</span> <span class="co">// &lt;3&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [left])<span class="op">;</span> <span class="co">// &lt;4&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li>À zéro, l’effet ne démarre rien : il n’y a rien à nettoyer.</li>
+<li>Une minuterie : dans une seconde, une seconde de moins. <code translate="no">id</code> la nomme. <code translate="no">(value) =&gt; value - 1</code> calcule à partir de la valeur la plus récente de l’état.</li>
+<li>L’effet <strong>renvoie une fonction</strong> : le nettoyage, qui annule la minuterie.</li>
+<li><code translate="no">left</code> change chaque seconde : React nettoie l’ancienne minuterie, puis en démarre une nouvelle.</li>
+</ol>
+</section>
+<section id="nettoyer-attention-et-vérification" class="level3">
+<h3 class="anchored" data-anchor-id="nettoyer-attention-et-vérification">Nettoyer — attention et vérification</h3>
+<div class="callout callout-style-default callout-warning callout-titled type-attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le compte saute des secondes (10, 8, 6) : la minuterie n’est pas nettoyée. Renvoyez une <strong>fonction</strong> qui l’annule : <code translate="no">return () =&gt; clearTimeout(id);</code>.</p>
+</div>
+</div>
+<p>En développement, le mode strict exécute l’effet deux fois : sans nettoyage, deux minuteries tournent. Écrire <code translate="no">return clearTimeout(id);</code>, sans flèche, annule la minuterie tout de suite : le compte ne bouge plus.</p>
+<ul>
+<li><strong>Vérifiez</strong> : quand React appelle-t-il le nettoyage ?</li>
+<li>Que doit retirer le nettoyage d’un écouteur de clavier ?</li>
+</ul>
+<p><strong>Le pas à pas, suite.</strong> Les étapes 2 à 4 du pas à pas « Le titre et la visite guidée ».</p>
+<p><strong>Étape 2 — La visite guidée, sans nettoyage.</strong> Créez le fichier en ligne de commande, depuis <code translate="no">s13-exercices</code> : <code translate="no">touch pas-a-pas-effet/GuidedTour.jsx</code>. Tapez-y :</p>
+<p><em>Avant d’exécuter</em> : le compte à rebours va-t-il descendre d’une seconde à la fois ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/GuidedTour.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="s13-exercices/pas-a-pas-effet/GuidedTour.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// @ts-check</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">// useState et useEffect viennent de React</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Le compte à rebours avant la visite guidée</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">GuidedTour</span>({ seconds }) {</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état : les secondes qui restent</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [left<span class="op">,</span> setLeft] <span class="op">=</span> <span class="fu">useState</span>(seconds)<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'effet : une minuterie, relancée quand left change</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Si left vaut 0 : plus de minuterie</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (left <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Dans 1 seconde : une seconde de moins</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="pp">setTimeout</span>(() <span class="kw">=&gt;</span> <span class="fu">setLeft</span>((value) <span class="kw">=&gt;</span> value <span class="op">-</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dv">1000</span>)<span class="op">;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [left])<span class="op">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le texte : les secondes qui restent</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return </span><span class="kw">&lt;p&gt;</span>La visite guidée commence dans <span class="va">{</span>left<span class="va">}</span> s<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Puis, dans <code translate="no">App.jsx</code>, sous les <code translate="no">import</code>, et sous le bouton :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Le compte à rebours vient de son fichier</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { GuidedTour } <span class="im">from</span> <span class="st">'./GuidedTour.jsx'</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>      {<span class="co">/* La visite guidée, dans 10 secondes */</span>}</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>      <span class="fu">&lt;GuidedTour</span> <span class="ot">seconds</span><span class="op">=</span><span class="va">{</span><span class="dv">10</span><span class="va">}</span> <span class="fu">/&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez, puis rechargez la page (<kbd title="F5" aria-hidden="true">F5</kbd><span class="visually-hidden">F5</span>).</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : le compte descend de <strong>deux</strong> en deux : 10, 8, 6… C’est le symptôme : deux minuteries tournent en même temps, parce que le mode strict a exécuté l’effet deux fois et que rien n’a arrêté la première.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/effet/etape-2/App.jsx</code> et <code translate="no">GuidedTour.jsx</code>.</p>
+</div>
+<p><strong>Étape 3 — Le nettoyage.</strong> Dans <code translate="no">GuidedTour.jsx</code>, remplacez les deux lignes de la minuterie (son commentaire et <code translate="no">setTimeout</code>) par :</p>
+<p><em>Avant d’exécuter</em> : le compte descendra-t-il de un en un ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/GuidedTour.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="s13-exercices/pas-a-pas-effet/GuidedTour.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Dans 1 seconde : une seconde de moins ; id la nomme</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="pp">setTimeout</span>(() <span class="kw">=&gt;</span> <span class="fu">setLeft</span>((value) <span class="kw">=&gt;</span> value <span class="op">-</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dv">1000</span>)<span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Le nettoyage : React l'appelle avant l'effet suivant</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> () <span class="kw">=&gt;</span> <span class="pp">clearTimeout</span>(id)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez, puis rechargez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : 10, 9, 8… jusqu’à 0, une seconde à la fois.</p>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/effet/etape-3/GuidedTour.jsx</code>.</p>
+</div>
+<p><strong>Étape 4 — Masquer la visite.</strong> Dans <code translate="no">App.jsx</code>, sous l’état <code translate="no">count</code>, ajoutez un second état ; puis remplacez la ligne <code translate="no">&lt;GuidedTour seconds={10} /&gt;</code> (et son commentaire) par un bouton et un rendu conditionnel :</p>
+<p><em>Avant d’exécuter</em> : vous masquez la visite, puis vous l’affichez de nouveau. D’où repart le compte ?</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état : la visite affichée ou non</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [showTour<span class="op">,</span> setShowTour] <span class="op">=</span> <span class="fu">useState</span>(<span class="kw">true</span>)<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/pas-a-pas-effet/App.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="s13-exercices/pas-a-pas-effet/App.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>      {<span class="co">/* Le bouton qui affiche ou masque la visite */</span>}</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;button</span> <span class="ot">type</span><span class="op">=</span><span class="st">"button"</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">setShowTour</span>(<span class="op">!</span>showTour)<span class="va">}</span><span class="kw">&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">{</span>showTour <span class="op">?</span> <span class="st">'Masquer la visite'</span> <span class="op">:</span> <span class="st">'Afficher la visite'</span><span class="va">}</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;/button&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>      {<span class="co">/* Masquée : le composant disparaît, React nettoie */</span>}</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>      {showTour <span class="op">&amp;&amp; </span><span class="fu">&lt;GuidedTour</span> <span class="ot">seconds</span><span class="op">=</span><span class="va">{</span><span class="dv">10</span><span class="va">}</span> <span class="fu">/&gt;</span>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enregistrez.</p>
+<div class="encadre-voir">
+<p><strong>Vous devez voir</strong> : « Masquer la visite » fait disparaître le compte ; « Afficher la visite » le fait repartir de 10. Le composant a disparu, son état aussi, et le nettoyage a annulé sa minuterie.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/pas-a-pas-effet-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 1280 px, pendant le compte"><img src="img/resultats/pas-a-pas-effet-1280.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 1280 pixels : le titre « Les musées », « Favoris : 1 », les boutons « Ajouter un favori » et « Masquer la visite », puis « La visite guidée commence dans 7 s »."></a></p>
+<figcaption>À 1280 px, pendant le compte</figcaption>
+</figure>
+</div>
+<div class="encadre-perdu">
+<p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/effet/etape-4/App.jsx</code> et <code translate="no">GuidedTour.jsx</code>.</p>
+</div>
+<section id="variante-à-faire-seuls" class="level4">
+<h4 class="anchored" data-anchor-id="variante-à-faire-seuls">Variante à faire seuls</h4>
+<p>Pour ceux qui ont validé l’étape 4 avant les autres. Quand <code translate="no">left</code> arrive à 0, <code translate="no">GuidedTour</code> affiche « La visite commence ! » au lieu du compte (un <code translate="no">if</code> avant le <code translate="no">return</code>). <strong>Réussi si</strong> : à la fin du compte, la phrase change.</p>
+</section>
+<section id="enregistrer-et-envoyer-2-min" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</h4>
+<p>Dans le second terminal, depuis <code translate="no">~/dwwm/dwwm-tp/s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add pas-a-pas-effet</code>, <code translate="no">git commit -m "Ajoute le titre et la visite guidee"</code>, <code translate="no">git push</code>. <strong>Réussi si</strong> : <code translate="no">git status</code> affiche <code translate="no">rien à valider, la copie de travail est propre</code>.</p>
+</section>
+</section>
+</section>
+<section id="exercices-leffet" class="level2">
+<h2 class="anchored" data-anchor-id="exercices-leffet">Exercices — l’effet</h2>
+<section id="palier-1-e1" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-e1">Palier 1 — Le titre de l’onglet (15 min)</h3>
+<ol type="1">
+<li>Tapez le code donné, avec ses commentaires.</li>
+<li><code translate="no">npx vite e1-titre-de-l-onglet</code> : l’onglet suit les favoris.</li>
+<li><code translate="no">npx vitest run e1-titre-de-l-onglet.test.jsx</code> : 3 verts.</li>
+<li>Répondez : pourquoi <code translate="no">museumName</code> est-il dans le tableau ?</li>
+<li><strong>Réussi si</strong> : 3 tests verts et les réponses écrites.</li>
+</ol>
+<p><strong>Palier 1 : guidé, le code complet.</strong> Durée : 15 min. <code translate="no">main.jsx</code> affiche <code translate="no">&lt;MuseumTitle museumName="Musée de Dinan" /&gt;</code>. Le code est donné en entier : vous le <strong>tapez</strong>, avec ses commentaires, puis vous <strong>l’expliquez</strong>.</p>
+<ol type="1">
+<li><p>Ouvrez <code translate="no">e1-titre-de-l-onglet/MuseumTitle.jsx</code>. Remplacez tout son contenu par :</p>
+<div class="code-with-filename" translate="no">
+<div class="code-with-filename-file">
+<pre><strong>s13-exercices/e1-titre-de-l-onglet/MuseumTitle.jsx</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="s13-exercices/e1-titre-de-l-onglet/MuseumTitle.jsx" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// @ts-check</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">// useState et useEffect viennent de React</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@typedef</span><span class="co"> </span><span class="do">{object}</span><span class="co"> </span><span class="do">MuseumTitleProps</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@property</span><span class="co"> </span><span class="cv">{string}</span><span class="co"> museumName - Le nom du musée.</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"> * Un compteur de favoris ; le titre de l'onglet le suit.</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">{MuseumTitleProps}</span><span class="co"> props</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">MuseumTitle</span>({ museumName }) {</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'état : le nombre de favoris, 0 au départ</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [count<span class="op">,</span> setCount] <span class="op">=</span> <span class="fu">useState</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// L'effet : après l'affichage, on change l'onglet</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Sans favori : le nom seul ; sinon (2) devant</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>      count <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="vs">`(</span><span class="sc">${</span>count<span class="sc">}</span><span class="vs">) </span><span class="sc">${</span>museumName<span class="sc">}</span><span class="vs">`</span> <span class="op">:</span> museumName<span class="op">;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Les dépendances : tout ce que l'effet utilise</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> [count<span class="op">,</span> museumName])<span class="op">;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le texte : favori au singulier, favoris au pluriel</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> label <span class="op">=</span> count <span class="op">&gt;</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">'favoris'</span> <span class="op">:</span> <span class="st">'favori'</span><span class="op">;</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Le JSX : le texte et le bouton</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;section</span> <span class="ot">className</span><span class="op">=</span><span class="st">"carte"</span><span class="kw">&gt;</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;p&gt;</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>        <span class="va">{</span>museumName<span class="va">}</span> : <span class="va">{</span>count<span class="va">}</span> <span class="va">{</span>label<span class="va">}</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;/p&gt;</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;button</span> <span class="ot">type</span><span class="op">=</span><span class="st">"button"</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">setCount</span>(count <span class="op">+</span> <span class="dv">1</span>)<span class="va">}</span><span class="kw">&gt;</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>        Ajouter aux favoris</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>      <span class="kw">&lt;/button&gt;</span></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&lt;/section&gt;</span></span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>  )<span class="op">;</span></span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Lancez <code translate="no">npx vite e1-titre-de-l-onglet</code>, cliquez deux fois, regardez l’onglet.</p></li>
+<li><p>Lancez <code translate="no">npx vitest run e1-titre-de-l-onglet.test.jsx</code>.</p></li>
+<li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : quand l’effet s’exécute-t-il ? pourquoi <code translate="no">museumName</code> est-il dans le tableau, alors qu’il ne change jamais dans cette page ? pourquoi <code translate="no">label</code> est-il calculé dans le composant, et pas dans l’effet ?</p></li>
+<li><p>Rituel : un commit (<code translate="no">git add e1-titre-de-l-onglet</code>, <code translate="no">git commit -m "Ajoute le titre de l onglet"</code>).</p></li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, l’onglet affiche « (2) Musée de Dinan » après deux clics, et vous savez répondre aux trois questions de l’étape 4.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/e1-titre-de-l-onglet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px, après deux clics"><img src="img/resultats/e1-titre-de-l-onglet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1-titre-de-l-onglet à 375 pixels : le titre « Mes favoris », puis, dans une carte, « Musée de Dinan : 2 favoris » et le bouton « Ajouter aux favoris ». L'onglet du navigateur, hors de la capture, affiche « (2) Musée de Dinan »." width="375"></a></p>
+<figcaption>À 375 px, après deux clics</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-effet">Jeudi après-midi, « Un effet synchronise »</a> ; le pas à pas, étape 1.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez à quoi sert le second argument de <code translate="no">useEffect</code>, pas le code.</li>
+<li><strong>MDN et React</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Document/title">Document.title</a> ; <a href="https://fr.react.dev/reference/react/useEffect">useEffect</a> (documentation de React).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-1-entraînement-leffet" class="level3">
+<h3 class="anchored" data-anchor-id="palier-1-entraînement-leffet">Palier 1 : entraînement — l’effet</h3>
+<ul>
+<li>Le palier 1 vous a demandé de l’aide ou la correction ?</li>
+<li>Faites ces deux exercices à la place du palier 2 : 2 × 15 min.</li>
+<li><code translate="no">e1b</code> (le code à trous), puis <code translate="no">e1c</code> (la consigne seule).</li>
+<li><strong>Réussi si</strong> : leurs tests au vert.</li>
+</ul>
+<p><strong>Palier 1 : entraînement.</strong> À faire à la place du palier 2, si le palier 1 vous a demandé de l’aide ou la correction : 2 × 15 min. Même motif : un effet, ses dépendances, son nettoyage. L’aide diminue.</p>
+<ol type="1">
+<li><p><strong><code translate="no">e1b-visite-guidee-a-trous</code></strong> (le code à trous) : le compte à rebours de la visite guidée, comme à l’étape 3 du pas à pas. Dans <code translate="no">GuidedTour.jsx</code>, deux lignes manquent : la minuterie et le nettoyage ; chaque commentaire <code translate="no">A ECRIRE</code> dit quoi écrire, en dessous (gardez le commentaire).</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run e1b-visite-guidee-a-trous.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>, et, avec <code translate="no">npx vite e1b-visite-guidee-a-trous</code>, le compte descend d’une seconde à la fois.</p></li>
+<li><p><strong><code translate="no">e1c-touche-echap</code></strong> (la consigne seule) : un panneau « Plan d’accès » qui se ferme avec le bouton « Fermer » ou la touche Échap. Écrivez le composant <code translate="no">MuseumPanel</code> (la consigne est en tête du fichier) : un effet écoute le clavier sur <code translate="no">window</code> ; la touche Échap (<code translate="no">event.key === 'Escape'</code>) appelle <code translate="no">onClose</code> ; le nettoyage retire <strong>le même</strong> écouteur. Un commentaire au-dessus de chaque ligne.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run e1c-touche-echap.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la console affiche « Fermer » quand vous appuyez sur Échap.</p></li>
+<li><p>Rituel : un commit par exercice réussi.</p></li>
+</ol>
+<div class="grille-visuels">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="e1b, pendant le compte"><img src="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1b-visite-guidee-a-trous à 375 pixels : le titre « La visite guidée », puis, dans une carte, « La visite guidée commence dans 8 s »." width="375"></a></p>
+<figcaption><code translate="no">e1b</code>, pendant le compte</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/resultats/e1c-touche-echap-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="e1c, le panneau ouvert"><img src="img/resultats/e1c-touche-echap-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1c-touche-echap à 375 pixels : le titre « Le musée de Dinan », puis un panneau : « Plan d'accès », « Gare de Dinan, puis 10 minutes à pied. » et le bouton « Fermer »." width="375"></a></p>
+<figcaption><code translate="no">e1c</code>, le panneau ouvert</figcaption>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-nettoyage">Jeudi après-midi, « Nettoyer ce qu’on a démarré »</a> ; le pas à pas, étape 3.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez pourquoi <code translate="no">removeEventListener</code> doit recevoir la même fonction, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/setTimeout">setTimeout()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/clearTimeout">clearTimeout()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener">removeEventListener()</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="effect-lab" class="level3">
+<h3 class="anchored" data-anchor-id="effect-lab">Palier 2 — Effect Lab : corriger les cas 1 et 2</h3>
+<ol type="1">
+<li><code translate="no">e2-effect-lab</code> : quatre composants bogués ; ce palier : 1 et 2.</li>
+<li>Pour chaque cas : <code translate="no">npx eslint e2-effect-lab</code>, puis le test.</li>
+<li>Trouvez la cause, corrigez, remplissez la fiche de <code translate="no">LAB.md</code>.</li>
+<li>Un commit par cas : « Effect Lab : cas 1 ».</li>
+<li><strong>Réussi si</strong> : <code translate="no">e2-effect-lab.test.jsx</code>, 2 verts.</li>
+</ol>
+<p><strong>Palier 2 : recommandé, un exercice d’un autre type, « Corriger ».</strong> Durée indicative : 50 min. <code translate="no">e2-effect-lab/</code> contient <strong>quatre composants bogués</strong>, un par fichier, dans l’univers d’un club de voile ; en tête de chaque fichier, le symptôme décrit par un utilisateur. Ce palier : les cas 1 et 2 ; les cas 3 et 4 sont le palier 3. Sans Copilot : c’est votre point individuel qui compte.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cas</th>
+<th>Composant</th>
+<th>Symptôme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code translate="no">SpotsLoader</code></td>
+<td>Les appels réseau ne s’arrêtent jamais</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code translate="no">SpotTitle</code></td>
+<td>L’onglet garde le premier spot</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Lancez <code translate="no">npx eslint e2-effect-lab</code>, puis <code translate="no">npx vitest run e2-effect-lab.test.jsx</code>. Notez ce que chacun dit.</li>
+<li>Commencez par le cas 2 (ESLint le voit), puis le cas 1 (seul le test le voit : lisez sa phrase, elle décrit le comportement attendu).</li>
+<li>Pour chaque cas : trouvez la cause, corrigez <strong>une ligne</strong>, remplissez sa fiche dans <code translate="no">LAB.md</code> (symptôme, ce que dit ESLint, ce que dit le test, cause, ligne corrigée).</li>
+<li>Un commit par cas : <code translate="no">git add e2-effect-lab</code>, <code translate="no">git commit -m "Effect Lab : cas 2"</code>.</li>
+</ol>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run e2-effect-lab.test.jsx</code> affiche <code translate="no">Tests  2 passed (2)</code>, ESLint ne signale plus le cas 2, et les deux fiches de <code translate="no">LAB.md</code> sont remplies.</p>
+<p>Pour voir la page : <code translate="no">npx vite e2-effect-lab</code>, depuis <code translate="no">s13-exercices</code> : les quatre cas, chacun dans sa section (un faux chargement d’une seconde pour le cas 1, sans réseau).</p>
+<p><strong>Trois indices pour l’Effect Lab</strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 1 — l’idée
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les deux défauts sont dans le <strong>second argument</strong> de <code translate="no">useEffect</code>. L’un des deux effets n’a pas de tableau du tout : il s’exécute après chaque rendu, et son <code translate="no">setSpots</code> provoque un nouveau rendu. L’autre a un tableau, mais il lui manque une valeur que l’effet utilise.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 2 — le squelette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Cas 1 : useEffect(() =&gt; { charger, puis ranger la liste }, LE TABLEAU ?)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">//   que doit contenir le tableau pour charger une seule fois ?</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">//   ce que l'effet utilise : la prop load</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Cas 2 : useEffect(() =&gt; { document.title = ... }, [ ])</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">//   quelle prop l'effet lit-il ? ESLint vous la nomme</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Indice 3 — la solution, moins une ligne
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" translate="no"><pre class="sourceCode jsx code-with-copy"><code class="sourceCode javascriptreact"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Cas 1</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>()<span class="op">.</span><span class="fu">then</span>((names) <span class="kw">=&gt;</span> <span class="fu">setSpots</span>(names))<span class="op">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> [load])<span class="op">;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">// Cas 2</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">document</span><span class="op">.</span><span class="at">title</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>spotName<span class="sc">}</span><span class="vs"> — Marées`</span><span class="op">;</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Il manque une ligne : la fin de l'effet, avec son tableau.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-effet">Jeudi après-midi, « Un effet synchronise »</a> ; la <a href="../../ressources/fiche-erreurs.html#react-dependance-oubliee">fiche « Lire un message d’erreur »</a>.</li>
+<li><strong>L’IA</strong> : sans IA pour ce TP : c’est votre diagnostic qui compte. Après le commit, Copilot Chat (palier 2a) ou <a href="https://cs50.ai">CS50.ai</a> peut relire votre fiche de <code translate="no">LAB.md</code>.</li>
+<li><strong>React</strong> : <a href="https://react.dev/learn/synchronizing-with-effects">Synchronizing with Effects</a>, partie <em>Step 2: Specify the Effect dependencies</em> (en anglais).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="palier-3-effect-lab-les-cas-3-et-4" class="level3">
+<h3 class="anchored" data-anchor-id="palier-3-effect-lab-les-cas-3-et-4">Palier 3 — Effect Lab : les cas 3 et 4</h3>
+<ul>
+<li><strong>Cas 3</strong> <code translate="no">Stopwatch</code> : le chrono continue après « Arrêter ».</li>
+<li><strong>Cas 4</strong> <code translate="no">SpotFilter</code> : deux rendus par recherche.</li>
+<li>À lire : <em>You Might Not Need an Effect</em>, en anglais.</li>
+<li><strong>Réussi si</strong> : <code translate="no">e2-effect-lab.defi.test.jsx</code>, 5 verts.</li>
+</ul>
+<p><strong>Palier 3 : autonome.</strong> Durée indicative : 30 min ; ce qui n’est pas fini se termine dans le parcours d’autonomie. Même méthode : ESLint, le test, la cause, la fiche de <code translate="no">LAB.md</code>, un commit par cas.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cas</th>
+<th>Composant</th>
+<th>Symptôme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td><code translate="no">Stopwatch</code></td>
+<td>Le chrono continue après « Arrêter »</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code translate="no">SpotFilter</code></td>
+<td>Ça marche, mais ESLint se plaint, et chaque recherche fait deux rendus</td>
+</tr>
+</tbody>
+</table>
+<p>Pour le cas 4, lisez d’abord la page <em>You Might Not Need an Effect</em> <span class="citation" data-cites="react-you-might-not-need-effect">(<a href="#ref-react-you-might-not-need-effect" role="doc-biblioref">React, s.&nbsp;d.-c</a>)</span>, partie <em>Updating state based on props or state</em> : un état mis à jour dans un effet provoque un second rendu, avec un premier affichage périmé ; une valeur qui se calcule à partir de ce qu’on a déjà se calcule pendant le rendu, comme la liste filtrée de ce matin.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run e2-effect-lab.defi.test.jsx</code> affiche <code translate="no">Tests  4 passed (4)</code>, et la partie « Bilan » de <code translate="no">LAB.md</code> est remplie, avec votre règle personnelle pour écrire un effet.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Autonome">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autonome
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous allez bloquer : c’est voulu, c’est le métier. Méthode : 1. lisez le message d’erreur en entier ; 2. cherchez-le dans la fiche « Lire un message d’erreur » ; 3. lisez la documentation ; 4. après 15 minutes bloqué sur le même point, demandez.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-nettoyage">Jeudi après-midi, « Nettoyer ce qu’on a démarré »</a> ; <a href="../../semaines/s13-react-fondamentaux/mercredi.html#apport-listes">mercredi matin, « Listes et clés »</a>, le paragraphe « Filtrer » ; la <a href="../../ressources/fiche-erreurs.html#react-setstate-effet">fiche « Lire un message d’erreur »</a>.</li>
+<li><strong>L’IA</strong> : sans IA pour le diagnostic ; ensuite, Copilot Chat (palier 2a) ou <a href="https://cs50.ai">CS50.ai</a> : demandez la différence entre <code translate="no">setInterval</code> et <code translate="no">setTimeout</code>, pas la correction.</li>
+<li><strong>MDN et React</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/setInterval">setInterval()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/clearInterval">clearInterval()</a> ; <a href="https://react.dev/learn/you-might-not-need-an-effect">You Might Not Need an Effect</a> (en anglais).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="mise-en-commun-leffect-lab-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="mise-en-commun-leffect-lab-15-min">Mise en commun : l’Effect Lab (15 min)</h3>
+<ol type="1">
+<li>Quels cas ESLint a-t-il repérés seul ? Lesquels non ?</li>
+<li>Un stagiaire par cas : symptôme, cause, correction.</li>
+<li><strong>Réussi si</strong> : chacun écrit sa règle personnelle dans <code translate="no">LAB.md</code>.</li>
+</ol>
+<p>À l’oral ou par écrit, au choix : un stagiaire par cas présente sa fiche (une minute) ; ceux qui préfèrent l’écrit déposent leur fiche, que le formateur lit. Les cas 3 et 4 sont présentés par ceux qui les ont faits, sans obligation.</p>
+</section>
+<section id="consolidation" class="level3">
+<h3 class="anchored" data-anchor-id="consolidation">Consolidation (exercices prêts à l’emploi)</h3>
+<ul>
+<li><code translate="no">ec1-onglet-du-spot</code> : l’onglet suit les favoris d’un spot.</li>
+<li><code translate="no">ec2-regate</code> : le compte à rebours avant la régate.</li>
+<li><code translate="no">ec3-panneau</code> : un panneau qui se ferme avec Échap.</li>
+<li>Ils servent si la notion n’est pas acquise, ou au parcours.</li>
+</ul>
+<p>Trois exercices de palier 1 et 2, utilisés en classe si la notion n’est pas acquise (le formateur l’annonce), sinon vendredi après-midi, au parcours d’autonomie ou aux vendredis suivants. Aucune notion nouvelle ; l’univers du club de voile.</p>
+<ol type="1">
+<li><p><strong><code translate="no">ec1-onglet-du-spot</code></strong> (palier 1) : <code translate="no">FavoritesTitle</code>, « La Torche : 0 favori », un bouton qui ajoute un favori ; l’onglet suit : « (2) La Torche », ou « La Torche » sans favori, et suit aussi le changement de spot.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run ec1-onglet-du-spot.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>.</p>
+<p>Pour voir la page : <code translate="no">npx vite ec1-onglet-du-spot</code>, depuis <code translate="no">s13-exercices</code>.</p></li>
+<li><p><strong><code translate="no">ec2-regate</code></strong> (palier 1) : <code translate="no">Countdown</code>, « Départ dans 10 s », puis « Départ ! » à 0 ; une seule minuterie à la fois ; aucune minuterie après la disparition du composant.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run ec2-regate.test.jsx</code> affiche <code translate="no">Tests  4 passed (4)</code>.</p>
+<p>Pour voir la page : <code translate="no">npx vite ec2-regate</code>, depuis <code translate="no">s13-exercices</code>.</p></li>
+<li><p><strong><code translate="no">ec3-panneau</code></strong> (palier 2) : <code translate="no">InfoPanel</code>, un panneau fermé par « Fermer » ou par Échap ; le nettoyage retire le même écouteur.</p>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run ec3-panneau.test.jsx</code> affiche <code translate="no">Tests  4 passed (4)</code>.</p>
+<p>Pour voir la page : <code translate="no">npx vite ec3-panneau</code>, depuis <code translate="no">s13-exercices</code>.</p></li>
+</ol>
+<p>Les tests contrôlent le temps avec de fausses minuteries : <code translate="no">vi.useFakeTimers()</code> remplace <code translate="no">setTimeout</code> par une horloge que le test avance à la demande, et <code translate="no">vi.getTimerCount()</code> compte les minuteries encore en attente <span class="citation" data-cites="vitest-fake-timers">(<a href="#ref-vitest-fake-timers" role="doc-biblioref">Vitest, s.&nbsp;d.</a>)</span>. Un test échoue si une minuterie reste active après la disparition du composant.</p>
+<div class="callout callout-style-default callout-note callout-titled type-aides" title="Aides">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aides
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Le cours</strong> : <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-effet">Jeudi après-midi, « Un effet synchronise »</a> et <a href="../../semaines/s13-react-fondamentaux/jeudi-apres-midi.html#apport-nettoyage">« Nettoyer ce qu’on a démarré »</a> ; le pas à pas, étapes 1 à 3.</li>
+<li><strong>L’IA</strong> : Copilot Chat (palier 2a), ou <a href="https://cs50.ai">CS50.ai</a> si le palier 1 continue : demandez quand React appelle la fonction de nettoyage, pas le code.</li>
+<li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/setTimeout">setTimeout()</a> ; <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener">addEventListener()</a>.</li>
+</ul>
+</div>
+</div>
+<section id="enregistrer-et-envoyer-2-min-1" class="level4">
+<h4 class="anchored" data-anchor-id="enregistrer-et-envoyer-2-min-1">Enregistrer et envoyer (2 min)</h4>
+<p>Même rituel, depuis <code translate="no">s13-exercices</code> : <code translate="no">git status</code>, <code translate="no">git add</code>, <code translate="no">git commit -m "…"</code>, puis <code translate="no">git push</code> (le push de fin de journée).</p>
+</section>
+</section>
+<section id="lire-la-documentation-synchronizing-with-effects-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="lire-la-documentation-synchronizing-with-effects-15-min">Lire la documentation : <em>Synchronizing with Effects</em> (15 min)</h3>
+<ul>
+<li>La page officielle de React sur les effets, en anglais.</li>
+<li>La partie <em>How to write an Effect</em> : trois étapes.</li>
+<li>Recopiez leurs titres, traduisez-les, reliez-les au pas à pas.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled type-ressource" title="Ressource">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ressource
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong><a href="https://react.dev/learn/synchronizing-with-effects">Synchronizing with Effects</a></strong> — react.dev, en anglais <span class="citation" data-cites="react-synchronizing-effects">(<a href="#ref-react-synchronizing-effects" role="doc-biblioref">React, s.&nbsp;d.-a</a>)</span></p>
+<ul>
+<li><strong>Pourquoi</strong> : la page de référence de React sur les effets ; c’est la lecture de documentation en anglais de la semaine.</li>
+<li><strong>Quoi</strong> : la partie <em>How to write an Effect</em>, ses trois étapes (<em>Step 1</em>, <em>Step 2</em>, <em>Step 3</em>), sans les encadrés <em>Pitfall</em>.</li>
+<li><strong>Durée</strong> : 15 min · <strong>Langue</strong> : anglais · <strong>Niveau</strong> : débutant.</li>
+<li><strong>Mission</strong> : dans <code translate="no">e2-effect-lab/LAB.md</code>, sous le bilan, recopiez le titre des trois étapes en anglais, traduisez-les en français, puis, pour chacune, écrivez la ligne du pas à pas qui lui correspond.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="à-retenir" class="level3">
+<h3 class="anchored" data-anchor-id="à-retenir">À retenir</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Un effet</strong> synchronise le composant avec l’extérieur (onglet, minuterie, clavier, réseau) : <code translate="no">useEffect(() =&gt; { … }, [dépendances])</code>, exécuté après l’affichage.</li>
+<li><strong>Les dépendances</strong> : tout ce que l’effet utilise ; l’effet repart quand l’une change ; ESLint signale un oubli.</li>
+<li><strong>Le nettoyage</strong> : <code translate="no">return () =&gt; …</code> arrête ce que l’effet a démarré (<code translate="no">clearTimeout</code>, <code translate="no">removeEventListener</code> avec la même fonction) ; le mode strict le vérifie en développement.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="si-le-temps-le-permet" class="level3">
+<h3 class="anchored" data-anchor-id="si-le-temps-le-permet">Si le temps le permet</h3>
+<ul>
+<li>Le palier 3 de l’Effect Lab, s’il n’est pas fini.</li>
+<li>Les exercices de <a href="#consolidation">consolidation</a>.</li>
+<li>Le <a href="../../semaines/s13-react-fondamentaux/mercredi.html#parcours-dautonomie-de-la-semaine">parcours d’autonomie</a>.</li>
+</ul>
+</section>
+<section id="débrief" class="level3">
+<h3 class="anchored" data-anchor-id="débrief">Débrief</h3>
+<ul>
+<li>Un effet, en une phrase : à quoi sert-il ?</li>
+<li>Qu’accompagne toujours un effet qui démarre quelque chose ?</li>
+<li>Quel cas du lab vous a le plus surpris ?</li>
+</ul>
+<p><strong>Ticket de sortie (2 min).</strong> Sur une feuille : 1. un effet démarre <code translate="no">setInterval</code> et ne renvoie rien : que se passe-t-il quand le composant disparaît, et que faut-il ajouter ? ; 2. cochez : « je sais le faire seul », « avec de l’aide » ou « pas encore ».</p>
+</section>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-mdn-settimeout" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-a. <span>«&nbsp;setTimeout() - Les API Web&nbsp;»</span>. Consulté le 27 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/setTimeout">https://developer.mozilla.org/fr/docs/Web/API/Window/setTimeout</a>.
+</div>
+<div id="ref-mdn-cleartimeout" class="csl-entry" role="listitem">
+MDN Web Docs. s.&nbsp;d.-b. <span>«&nbsp;Window : méthode clearTimeout() - Les API Web&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://developer.mozilla.org/fr/docs/Web/API/Window/clearTimeout">https://developer.mozilla.org/fr/docs/Web/API/Window/clearTimeout</a>.
+</div>
+<div id="ref-react-synchronizing-effects" class="csl-entry" role="listitem">
+React. s.&nbsp;d.-a. <span>«&nbsp;Synchronizing with Effects&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://react.dev/learn/synchronizing-with-effects">https://react.dev/learn/synchronizing-with-effects</a>.
+</div>
+<div id="ref-react-useeffect" class="csl-entry" role="listitem">
+React. s.&nbsp;d.-b. <span>«&nbsp;useEffect&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://react.dev/reference/react/useEffect">https://react.dev/reference/react/useEffect</a>.
+</div>
+<div id="ref-react-you-might-not-need-effect" class="csl-entry" role="listitem">
+React. s.&nbsp;d.-c. <span>«&nbsp;You Might Not Need an Effect&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://react.dev/learn/you-might-not-need-an-effect">https://react.dev/learn/you-might-not-need-an-effect</a>.
+</div>
+<div id="ref-vitest-fake-timers" class="csl-entry" role="listitem">
+Vitest. s.&nbsp;d. <span>«&nbsp;Timers&nbsp;»</span>. Consulté le 28 septembre 2026. <a href="https://vitest.dev/guide/mocking/timers">https://vitest.dev/guide/mocking/timers</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../semaines/s13-react-fondamentaux/jeudi-matin.html" class="pagination-link" aria-label="Jeudi 14/01, matin — Le formulaire contrôlé et sa soumission">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Jeudi 14/01, matin — Le formulaire contrôlé et sa soumission</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../semaines/s13-react-fondamentaux/vendredi-matin.html" class="pagination-link" aria-label="Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)">
+        <span class="nav-page-text">Vendredi 15/01, matin — Veille · charger des données (chargement, erreur)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>DWWM 2026-2027 — Kevin Bardoux</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

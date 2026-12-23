@@ -1,0 +1,104 @@
+/* Les polices du guide de style, dans public/fonts */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../..fonts/EBGaramond-Variable-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* EB Garamond en italique : la légende, le nom du magazine */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../..fonts/EBGaramond-MediumItalic-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../../../../../../../..fonts/Manrope-Variable-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Les couleurs, les espaces et les polices du guide de style */
+:root {
+  --couleur-encre: #15171a;
+  --couleur-discret: #595e66;
+  --couleur-papier: #fcfcfa;
+  --couleur-blanc: #ffffff;
+  --couleur-tomate: #c8371f;
+  --couleur-feuille: #2c6a37;
+  --couleur-feuille-fonce: #173a22;
+  --couleur-sur-feuille: #f4f6f1;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --espace-tres-grand: 4rem;
+  --police-titre: "EB Garamond", Georgia, serif;
+  --police-texte: "Manrope", Arial, sans-serif;
+}
+
+/* Palier 1 : écrivez vos règles sous cette ligne */
+
+/* La page : la police du texte, les couleurs */
+body {
+  /* La police du texte, sinon une police du système */
+  font-family: var(--police-texte);
+  /* Un interligne confortable */
+  line-height: 1.6;
+  /* La couleur du texte */
+  color: var(--couleur-encre);
+  /* Le fond presque blanc */
+  background: var(--couleur-papier);
+  /* Pas de marge autour de la page */
+  margin: 0;
+}
+
+/* Les titres : la police à empattements */
+h1,
+h2,
+h3 {
+  /* La police des titres */
+  font-family: var(--police-titre);
+  /* Une graisse moyenne */
+  font-weight: 500;
+  /* Un interligne serré */
+  line-height: 1.05;
+}
+
+/* Le contenu : centré, de l'espace sur les bords */
+main {
+  /* 76rem de large au plus */
+  max-width: 76rem;
+  /* Centré dans la page */
+  margin: 0 auto;
+  /* L'espace intérieur */
+  padding: var(--espace-grand) var(--espace-moyen);
+}
+
+/* Palier 1 : la carte seule, 26rem de large au plus */
+.apercu {
+  /* La largeur maximale */
+  max-width: 26rem;
+}
+
+/* Le cadre de la photo : le repère de la légende (R1) */
+.recette-photo {
+  /* La légende se place par rapport à lui */
+  position: relative;
+}
+
+/* La photo : toute la largeur, une hauteur fixe (R6) */
+.recette-image {
+  /* Toute la largeur de la carte */
+  width: 100%;
+  /* La même hauteur pour toutes les cartes */
+  height: 18rem;
+  /* La photo remplit le cadre sans se déformer */
+  object-fit: cover;
+  /* Pas d'espace sous la photo */
+  display: block;
+}

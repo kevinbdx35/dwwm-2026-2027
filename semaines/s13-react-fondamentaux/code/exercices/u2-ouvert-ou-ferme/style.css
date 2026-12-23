@@ -1,0 +1,69 @@
+/* Look of the week 13 exercises: provided, do not change. */
+:root {
+  --couleur-texte: #1d2430;
+  --couleur-accent: #8a3b12;
+  --couleur-fond: #faf7f2;
+  --couleur-bord: #d9d2c5;
+  --espace: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+body {
+  margin: 0;
+  padding: var(--espace);
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--couleur-accent);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--couleur-accent);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: var(--couleur-accent);
+  color: #fff;
+}
+
+button:disabled {
+  border-color: #8a8f98;
+  color: #5d636c;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.carte {
+  margin-block: var(--espace);
+  padding: var(--espace);
+  border: 1px solid var(--couleur-bord);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+ul {
+  padding-left: 1.25rem;
+}

@@ -1,0 +1,47 @@
+/* Provided: the style of the page. You do not need to change it (unless the exercise asks). */
+:root {
+  --couleur-texte: #1d2433;
+  --couleur-accent: #0b5394;
+  --couleur-fond: #f6f7f9;
+  --espace: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+#root {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--espace);
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+.carte {
+  background: #ffffff;
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: 0.5rem;
+  padding: var(--espace);
+  margin-block: var(--espace);
+}
+
+.carte h2 {
+  margin-top: 0;
+}
+
+label,
+input {
+  display: block;
+  font: inherit;
+}

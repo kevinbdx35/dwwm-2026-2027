@@ -1,0 +1,80 @@
+[
+  {
+    "id": "tarte-tomates",
+    "name": "Tarte fine aux tomates",
+    "course": "Plat",
+    "season": "ete",
+    "seasonLabel": "été",
+    "minutes": 55,
+    "text": "Des tomates confites au four sur une pâte croustillante, avec quelques pousses d'épinard.",
+    "image": "images/tarte.webp",
+    "alt": "Une tarte aux tomates confites posée sur du papier cuisson, sur une table sombre, avec des feuilles d'épinard et des tomates cerises en grappe",
+    "vegetarian": true,
+    "focus": "70% 60%"
+  },
+  {
+    "id": "veloute-potiron",
+    "name": "Velouté de potiron rôti",
+    "course": "Entrée",
+    "season": "automne",
+    "seasonLabel": "automne",
+    "minutes": 50,
+    "text": "Le potiron rôti avant d'être mixé dans un bouillon de volaille, avec des graines grillées.",
+    "image": "images/veloute.webp",
+    "alt": "Un velouté orange dans un bol de terre cuite, avec des graines de courge et un trait de crème, entouré de petites courges et de feuilles mortes",
+    "vegetarian": false,
+    "focus": "60% 55%"
+  },
+  {
+    "id": "risotto-petits-pois",
+    "name": "Risotto aux petits pois",
+    "course": "Plat",
+    "season": "printemps",
+    "seasonLabel": "printemps",
+    "minutes": 35,
+    "text": "Des petits pois frais, du parmesan et des feuilles de sauge croustillantes.",
+    "image": "images/risotto.webp",
+    "alt": "Un risotto vert aux petits pois dans une assiette creuse blanche, avec des feuilles de sauge frites et une fourchette",
+    "vegetarian": true,
+    "focus": "40% 45%"
+  },
+  {
+    "id": "figues-roties",
+    "name": "Figues rôties au miel",
+    "course": "Dessert",
+    "season": "automne",
+    "seasonLabel": "automne",
+    "minutes": 25,
+    "text": "Coupées en deux, caramélisées au four, à servir encore tièdes.",
+    "image": "images/figues.webp",
+    "alt": "Des demi-figues caramélisées dans une assiette blanche, sur une table de bois clair",
+    "vegetarian": true,
+    "focus": "50% 50%"
+  },
+  {
+    "id": "salade-agrumes",
+    "name": "Salade d'agrumes à la menthe",
+    "course": "Dessert",
+    "season": "hiver",
+    "seasonLabel": "hiver",
+    "minutes": 15,
+    "text": "Oranges et pamplemousses coupés à vif, grains de grenade et menthe fraîche.",
+    "image": "images/agrumes.webp",
+    "alt": "Des tranches d'orange et de pamplemousse rose sur un plat blanc, avec des grains de grenade et des feuilles de menthe",
+    "vegetarian": true,
+    "focus": "50% 60%"
+  },
+  {
+    "id": "poelee-champignons",
+    "name": "Poêlée de champignons",
+    "course": "Plat",
+    "season": "automne",
+    "seasonLabel": "automne",
+    "minutes": 20,
+    "text": "Des champignons dorés à feu vif, avec de l'ail et beaucoup de ciboulette.",
+    "image": "images/champignons.webp",
+    "alt": "Une poêle en fonte pleine de champignons dorés et de ciboulette, posée sur une planche de bois et un torchon sombre",
+    "vegetarian": true,
+    "focus": "40% 30%"
+  }
+]
