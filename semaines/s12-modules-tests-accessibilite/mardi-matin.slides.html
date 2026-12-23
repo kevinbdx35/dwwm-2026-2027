@@ -307,6 +307,17 @@ Kevin Bardoux
 <li><code translate="no">expect(namesOf([])).toEqual([])</code> : quel cas teste-t-il ?</li>
 </ul>
 </section>
+<section id="tobe-ou-toequal-que-compare-t-on" class="slide level3">
+<h3><code translate="no">toBe</code> ou <code translate="no">toEqual</code> : que compare-t-on ?</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/s12-tobe-toequal.svg" alt="Deux colonnes, avec les mêmes tableaux, dessinés comme deux boîtes séparées : l'obtenu contient ['Dinan'], l'attendu contient ['Dinan']. À gauche, toBe demande « La même boîte ? » : non, rouge. À droite, toEqual demande « Le même contenu ? » : oui, vert. En bas : « Deux boîtes séparées, avec la même chose dedans »."></p>
+<figcaption>Deux tableaux séparés, au même contenu : toBe est rouge, toEqual est vert.</figcaption>
+</figure>
+</div>
+</div>
+</section>
 <section id="pas-à-pas-ensemble-mes-trois-premiers-tests-40-min" class="slide level3">
 <h3>Pas à pas ensemble — Mes trois premiers tests (40 min)</h3>
 <ul>
@@ -474,7 +485,7 @@ Kevin Bardoux
 <section id="consolidation" class="slide level3">
 <h3>Consolidation (exercices prêts à l’emploi)</h3>
 <ul>
-<li><code translate="no">k1-corriger-les-tests</code> : la fonction est juste, deux tests sont faux.</li>
+<li><code translate="no">k1-corriger-les-tests</code> : un test rouge ; trouver, expliquer, corriger.</li>
 <li><code translate="no">k2-un-test-par-cas</code> : cinq tests, un par code de département.</li>
 <li>Ils servent si la notion n’est pas acquise, ou au parcours.</li>
 </ul>

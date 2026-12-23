@@ -322,6 +322,17 @@ Kevin Bardoux
 <li><code translate="no">../</code> : le dossier au-dessus ; <code translate="no">./</code> : le même dossier.</li>
 </ul>
 </section>
+<section id="doù-part-le-chemin" class="slide level3">
+<h3>D’où part le chemin ?</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/s12-chemins.svg" alt="Le dossier s12-exercices contient deux dossiers. exemple contient app.js, le fichier qui importe, et format.js. data contient musees-bretagne.js. Premier trajet, « ./ : on reste ici » : une flèche va d'app.js à format.js, dans le même dossier. Second trajet : « 1. ../ : on monte », une flèche sort du dossier exemple ; « 2. data/ », elle descend dans data, jusqu'à musees-bretagne.js. En bas, les deux lignes import : './format.js' et '../data/musees-bretagne.js'."></p>
+<figcaption>Le chemin part du fichier qui importe : ./ reste dans son dossier, ../ monte d’un dossier.</figcaption>
+</figure>
+</div>
+</div>
+</section>
 <section id="documenter-une-fonction-la-jsdoc" class="slide level3">
 <h3>Documenter une fonction : la JSDoc</h3>
 <ul>

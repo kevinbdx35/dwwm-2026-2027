@@ -19,10 +19,10 @@ test('votre fichier a au moins 3 tests, tous verts sur la bonne fonction', () =>
   assert.equal(result.passed, true, 'your tests are not all green on the right logic.js');
 });
 
-test("défaut 1 attrapé : elle écrit 1 musées", () => {
-  assert.equal(catches({ folder, spec, logic: bug(1) }), true, "bug 1 not caught: elle écrit 1 musées (or your file is not green yet on the right logic.js)");
+test("défaut 1 attrapé : un texte vide compte comme un numéro", () => {
+  assert.equal(catches({ folder, spec, logic: bug(1) }), true, "bug 1 not caught: un texte vide compte comme un numéro (or your file is not green yet on the right logic.js)");
 });
 
-test("défaut 2 attrapé : elle écrit 0 musées", () => {
-  assert.equal(catches({ folder, spec, logic: bug(2) }), true, "bug 2 not caught: elle écrit 0 musées (or your file is not green yet on the right logic.js)");
+test("défaut 2 attrapé : elle renvoie un texte, pas un booléen", () => {
+  assert.equal(catches({ folder, spec, logic: bug(2) }), true, "bug 2 not caught: elle renvoie un texte, pas un booléen (or your file is not green yet on the right logic.js)");
 });

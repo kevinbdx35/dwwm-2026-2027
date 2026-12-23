@@ -1,9 +1,7 @@
-// Consolidation — Corriger un fichier de tests : la fonction à tester. Elle est juste : ne la changez pas.
-// museumCount(count) renvoie 'Aucun musée', '1 musée', ou '3 musées'.
+// Consolidation — Corriger un fichier de tests : la fonction à tester. Ne la changez pas.
+// hasPhone(museum) renvoie true si le musée a un numéro de téléphone (champ Telephone),
+// et false si le champ est null ou vide.
 
-export function museumCount(count) {
-  if (count === 0) {
-    return 'Aucun musée';
-  }
-  return count === 1 ? '1 musée' : `${count} musées`;
+export function hasPhone(museum) {
+  return museum.Telephone !== null && museum.Telephone !== '';
 }

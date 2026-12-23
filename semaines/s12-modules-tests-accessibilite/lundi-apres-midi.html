@@ -1061,6 +1061,7 @@ div.csl-indent {
   <li><a href="#le-débogueur-lexemple-minimal" id="toc-le-débogueur-lexemple-minimal" class="nav-link" data-scroll-target="#le-débogueur-lexemple-minimal">Le débogueur, l’exemple minimal</a></li>
   <li><a href="#le-débogueur-attention-et-vérification" id="toc-le-débogueur-attention-et-vérification" class="nav-link" data-scroll-target="#le-débogueur-attention-et-vérification">Le débogueur — attention et vérification</a></li>
   <li><a href="#le-débogueur-vérification" id="toc-le-débogueur-vérification" class="nav-link" data-scroll-target="#le-débogueur-vérification">Le débogueur — vérification</a></li>
+  <li><a href="#f10-ou-f8-où-sarrête-t-on" id="toc-f10-ou-f8-où-sarrête-t-on" class="nav-link" data-scroll-target="#f10-ou-f8-où-sarrête-t-on">F10 ou F8 : où s’arrête-t-on ?</a></li>
   <li><a href="#pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" id="toc-pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min">Pas à pas ensemble — Trouver le musée qui manque (35 min)</a>
   <ul class="collapse">
   <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
@@ -1216,6 +1217,7 @@ div.csl-indent {
 <span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="3">F10 depuis la ligne du <code translate="no">if</code> : si cette ligne est <strong>sautée</strong>, c’est que le <code translate="no">if</code> a dit non. Pour le musée de Dinan, elle est sautée : c’est le bug.</span>
 </dd>
 </dl>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi poser le point d’arrêt sur la ligne du <code translate="no">if</code>, et pas sur <code translate="no">count = count + 1</code>, pour comprendre le cas du musée de Dinan ?</p>
 </section>
 <section id="le-débogueur-attention-et-vérification" class="level3">
 <h3 class="anchored" data-anchor-id="le-débogueur-attention-et-vérification">Le débogueur — attention et vérification</h3>
@@ -1248,6 +1250,18 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 <li>F10 saute <code translate="no">count = count + 1</code>. Pourquoi ?</li>
 <li>Quelle touche, pour aller au musée suivant ?</li>
 </ul>
+</section>
+<section id="f10-ou-f8-où-sarrête-t-on" class="level3">
+<h3 class="anchored" data-anchor-id="f10-ou-f8-où-sarrête-t-on">F10 ou F8 : où s’arrête-t-on ?</h3>
+<div class="schema-diapo" style="--h: 505px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-f10-f8.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Depuis le même arrêt : F10 avance d’une ligne, F8 va jusqu’à l’arrêt suivant."><img src="img/s12-f10-f8.svg" class="img-fluid figure-img" alt="Deux tours de la boucle de logic.js, l'un au-dessous de l'autre, lignes 8 à 11 ; un point d'arrêt sur la ligne 10, celle du if. Tour 1, le musée de Dinan : le programme est arrêté sur la ligne 10 ; la ligne 11, count = count + 1, porte la mention « sautée : if faux ». Une flèche F10, « 1 ligne », va de cet arrêt à la ligne 8, au début du tour 2, celui du musée de la pêche. Une flèche F8, « jusqu'à l'arrêt suivant », va directement à la ligne 10 du tour 2."></a></p>
+<figcaption>Depuis le même arrêt : F10 avance d’une ligne, F8 va jusqu’à l’arrêt suivant.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : deux tours de la boucle, avec un point d’arrêt sur la ligne 10, celle du <code translate="no">if</code>. Au tour 1 (le musée de Dinan), le <code translate="no">if</code> est faux : la ligne 11 est sautée. Depuis cet arrêt, F10 avance d’une ligne : on arrive à la ligne 8, qui commence le tour 2. F8, lui, va d’un coup à l’arrêt suivant : la ligne 10 du tour 2 (le musée de la pêche).</p>
 </section>
 <section id="pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min" class="level3">
 <h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-trouver-le-musée-qui-manque-35-min">Pas à pas ensemble — Trouver le musée qui manque (35 min)</h3>
@@ -1283,6 +1297,7 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : non : la ligne surlignée est de nouveau celle de la boucle ; <code translate="no">count = count + 1</code> a été <strong>sautée</strong>, <code translate="no">count</code> vaut toujours 0. Dans <code translate="no">domains</code>, le texte est <code translate="no">'Beaux-Arts'</code>, avec un A majuscule ; le domaine cherché est <code translate="no">'Beaux-arts'</code>, avec un a minuscule. Pour JavaScript, ce sont deux textes différents. Le bug est trouvé, sans avoir rien changé au code.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi la console n’affiche-t-elle aucune erreur, alors que le résultat est faux ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/debogueur/etape-2/REPONSE.md</code>.</p>
 </div>
@@ -1378,13 +1393,13 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run d1-compter-les-ecomusees.test.js</code> affiche <code translate="no">Tests  3 passed</code>, la page affiche « 7 écomusées en Bretagne », et vous savez répondre aux deux questions de l’étape 8.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/d1-compter-les-ecomusees-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 375 px, une fois corrigé"><img src="img/resultats/d1-compter-les-ecomusees-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 375 pixels, une fois le bug corrigé : le titre « Combien d'écomusées en Bretagne ? », puis « 7 écomusées en Bretagne » en gras." width="375"></a></p>
+<p><a href="img/resultats/d1-compter-les-ecomusees-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px, une fois corrigé"><img src="img/resultats/d1-compter-les-ecomusees-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 375 pixels, une fois le bug corrigé : le titre « Combien d'écomusées en Bretagne ? », puis « 7 écomusées en Bretagne » en gras." width="375"></a></p>
 <figcaption>À 375 px, une fois corrigé</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/d1-compter-les-ecomusees-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 1280 px"><img src="img/resultats/d1-compter-les-ecomusees-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 1280 pixels : la même page centrée, avec « 7 écomusées en Bretagne »."></a></p>
+<p><a href="img/resultats/d1-compter-les-ecomusees-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 1280 px"><img src="img/resultats/d1-compter-les-ecomusees-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de d1-compter-les-ecomusees à 1280 pixels : la même page centrée, avec « 7 écomusées en Bretagne »."></a></p>
 <figcaption>À 1280 px</figcaption>
 </figure>
 </div>
@@ -1422,7 +1437,7 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 <div class="schema-diapo" style="--h: 500px">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/s12-some-every.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Quatre musées, le troisième sans adresse : some répond true, every répond false."><img src="img/s12-some-every.svg" class="img-fluid figure-img" alt="Quatre musées et le test « a une adresse ? » : oui, oui, non, oui. some demande : au moins un oui ? true. every demande : que des oui ? false, à cause du musée 3."></a></p>
+<p><a href="img/s12-some-every.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Quatre musées, le troisième sans adresse : some répond true, every répond false."><img src="img/s12-some-every.svg" class="img-fluid figure-img" alt="Quatre musées et le test « a une adresse ? » : oui, oui, non, oui. some demande : au moins un oui ? true. every demande : que des oui ? false, à cause du musée 3."></a></p>
 <figcaption>Quatre musées, le troisième sans adresse : some répond true, every répond false.</figcaption>
 </figure>
 </div>
@@ -1475,13 +1490,13 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/d1b-musees-d-une-ville-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="d1b-musees-d-une-ville, à 375 px, après un clic sur « Voir Rennes »"><img src="img/resultats/d1b-musees-d-une-ville-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1b à 375 pixels, après un clic sur « Voir Rennes » : le titre « Les musées de Rennes », trois lignes : écomusée de la Bintinais, musée des beaux-arts, musée de Bretagne, puis le bouton « Voir Rennes »." width="375"></a></p>
+<p><a href="img/resultats/d1b-musees-d-une-ville-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="d1b-musees-d-une-ville, à 375 px, après un clic sur « Voir Rennes »"><img src="img/resultats/d1b-musees-d-une-ville-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1b à 375 pixels, après un clic sur « Voir Rennes » : le titre « Les musées de Rennes », trois lignes : écomusée de la Bintinais, musée des beaux-arts, musée de Bretagne, puis le bouton « Voir Rennes »." width="375"></a></p>
 <figcaption>d1b-musees-d-une-ville, à 375 px, après un clic sur « Voir Rennes »</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/d1c-le-plus-long-nom-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="d1c-le-plus-long-nom, à 375 px"><img src="img/resultats/d1c-le-plus-long-nom-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1c à 375 pixels : le titre « Le musée au plus long nom », le nom « musée d'histoire de la ville et d'ethnographie du pays malouin » en gras, puis « Tous les musées ont une adresse : non » en petit et en gris." width="375"></a></p>
+<p><a href="img/resultats/d1c-le-plus-long-nom-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="d1c-le-plus-long-nom, à 375 px"><img src="img/resultats/d1c-le-plus-long-nom-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d1c à 375 pixels : le titre « Le musée au plus long nom », le nom « musée d'histoire de la ville et d'ethnographie du pays malouin » en gras, puis « Tous les musées ont une adresse : non » en petit et en gris." width="375"></a></p>
 <figcaption>d1c-le-plus-long-nom, à 375 px</figcaption>
 </figure>
 </div>
@@ -1522,7 +1537,7 @@ Scope     : domains: (4) ['Archéologie', 'Beaux-Arts', ...]</code></pre>
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run d2-la-moyenne-des-domaines.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et la page affiche « 3.7 domaines par musée, en moyenne ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, une fois corrigé"><img src="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d2-la-moyenne-des-domaines à 375 pixels : le titre « Combien de domaines par musée ? », puis « 3.7 domaines par musée, en moyenne » en gras." width="375"></a></p>
+<p><a href="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px, une fois corrigé"><img src="img/resultats/d2-la-moyenne-des-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de d2-la-moyenne-des-domaines à 375 pixels : le titre « Combien de domaines par musée ? », puis « 3.7 domaines par musée, en moyenne » en gras." width="375"></a></p>
 <figcaption>À 375 px, une fois corrigé</figcaption>
 </figure>
 </div>

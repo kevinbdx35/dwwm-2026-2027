@@ -1057,6 +1057,7 @@ div.csl-indent {
   <li><a href="#rappel-5-min" id="toc-rappel-5-min" class="nav-link" data-scroll-target="#rappel-5-min">Rappel (5 min)</a></li>
   <li><a href="#page-blanche" id="toc-page-blanche" class="nav-link" data-scroll-target="#page-blanche">Page blanche (10 min, puis 5 min de correction)</a></li>
   <li><a href="#apport-accessibilite" id="toc-apport-accessibilite" class="nav-link" data-scroll-target="#apport-accessibilite">L’accessibilité : ce que le lecteur d’écran entend (20 min)</a></li>
+  <li><a href="#même-écran-deux-arbres" id="toc-même-écran-deux-arbres" class="nav-link" data-scroll-target="#même-écran-deux-arbres">Même écran, deux arbres</a></li>
   <li><a href="#le-lecteur-décran-en-image" id="toc-le-lecteur-décran-en-image" class="nav-link" data-scroll-target="#le-lecteur-décran-en-image">Le lecteur d’écran, en image</a></li>
   <li><a href="#laccessibilité-lexemple-minimal" id="toc-laccessibilité-lexemple-minimal" class="nav-link" data-scroll-target="#laccessibilité-lexemple-minimal">L’accessibilité, l’exemple minimal</a></li>
   <li><a href="#laccessibilité-attention-et-vérification" id="toc-laccessibilité-attention-et-vérification" class="nav-link" data-scroll-target="#laccessibilité-attention-et-vérification">L’accessibilité — attention et vérification</a></li>
@@ -1207,12 +1208,24 @@ div.csl-indent {
 <p><strong>Définition.</strong> Un <a href="../../ressources/lexique.html#t-lecteur-ecran">lecteur d’écran</a> est un logiciel qui lit à voix haute (ou en braille) le contenu d’une page, et qu’on pilote au clavier. Il ne voit pas la page : il lit l’<a href="../../ressources/lexique.html#t-arbre-accessibilite">arbre d’accessibilité</a> que le navigateur construit à partir du HTML ; pour chaque élément, il annonce son <strong>rôle</strong> (titre, image, bouton, champ), son <strong>nom</strong> (le texte du titre, le <code translate="no">alt</code> de l’image, l’étiquette du champ) et, s’il en a un, son <strong>état</strong> (pressé, invalide) <span class="citation" data-cites="mdn-arbre-accessibilite">(<a href="#ref-mdn-arbre-accessibilite" role="doc-biblioref">MDN contributors, s.&nbsp;d.-a</a>)</span>. Le <a href="../../ressources/lexique.html#t-rgaa">RGAA</a> traduit ces besoins en critères vérifiables, numérotés <span class="citation" data-cites="rgaa-criteres">(<a href="#ref-rgaa-criteres" role="doc-biblioref">DINUM, s.&nbsp;d.</a>)</span>.</p>
 <p>Les lecteurs d’écran, tous gratuits : sous Windows, le <strong>Narrateur</strong>, intégré (Ctrl + Win + Entrée) <span class="citation" data-cites="microsoft-narrator">(<a href="#ref-microsoft-narrator" role="doc-biblioref">Microsoft, s.&nbsp;d.</a>)</span>, ou <strong>NVDA</strong>, à installer <span class="citation" data-cites="nvda-user-guide">(<a href="#ref-nvda-user-guide" role="doc-biblioref">NV Access, s.&nbsp;d.</a>)</span> ; sous macOS, <strong>VoiceOver</strong>, intégré (Cmd + F5) ; sous Linux, <strong>Orca</strong> (Super + Alt + S, selon le bureau).</p>
 </section>
+<section id="même-écran-deux-arbres" class="level3">
+<h3 class="anchored" data-anchor-id="même-écran-deux-arbres">Même écran, deux arbres</h3>
+<div class="schema-diapo" style="--h: 515px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-arbre-accessibilite.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Le même bouton à l’écran ; dans l’arbre d’accessibilité, un simple texte ou un vrai bouton."><img src="img/s12-arbre-accessibilite.svg" class="img-fluid figure-img" alt="Trois colonnes. Au centre, deux codes : une div avec la classe bouton, et un button avec la même classe ; tous deux contiennent « Ajouter… ». À gauche, à l'écran : deux rectangles bleus « Ajouter… », identiques, par le CSS. À droite, dans l'arbre d'accessibilité : pour la div, « rôle : aucun, un simple texte » ; pour le button, « rôle : bouton, nom : Ajouter… ». En bas à droite : « différents : le lecteur d'écran lit ceci »."></a></p>
+<figcaption>Le même bouton à l’écran ; dans l’arbre d’accessibilité, un simple texte ou un vrai bouton.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : au centre, deux codes, un <code translate="no">&lt;div class="bouton"&gt;</code> et un <code translate="no">&lt;button class="bouton"&gt;</code>. À l’écran, avec le CSS, ils sont identiques. Dans l’arbre d’accessibilité, ils sont différents : le <code translate="no">div</code> n’a pas de rôle, c’est un simple texte ; le <code translate="no">button</code> a le rôle « bouton » et le nom « Ajouter… ». Le lecteur d’écran lit l’arbre, pas l’écran.</p>
+</section>
 <section id="le-lecteur-décran-en-image" class="level3">
 <h3 class="anchored" data-anchor-id="le-lecteur-décran-en-image">Le lecteur d’écran, en image</h3>
 <div class="schema-diapo" style="--h: 520px">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/s12-lecteur-ecran.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Ce que le lecteur d’écran annonce, balise par balise."><img src="img/s12-lecteur-ecran.svg" class="img-fluid figure-img" alt="À gauche, six lignes de HTML ; à droite, ce que le lecteur d'écran annonce pour chacune. html lang=fr : il lit en français. h1 : « Titre 1, Le musée… ». img avec alt : « Image, La façade… ». img avec alt vide : rien, l'image est sautée. Une div « Ajouter » : seulement un texte, pas un bouton. Un vrai button : « Bouton, Ajouter ». Le lecteur annonce le rôle, puis le nom."></a></p>
+<p><a href="img/s12-lecteur-ecran.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Ce que le lecteur d’écran annonce, balise par balise."><img src="img/s12-lecteur-ecran.svg" class="img-fluid figure-img" alt="À gauche, six lignes de HTML ; à droite, ce que le lecteur d'écran annonce pour chacune. html lang=fr : il lit en français. h1 : « Titre 1, Le musée… ». img avec alt : « Image, La façade… ». img avec alt vide : rien, l'image est sautée. Une div « Ajouter » : seulement un texte, pas un bouton. Un vrai button : « Bouton, Ajouter ». Le lecteur annonce le rôle, puis le nom."></a></p>
 <figcaption>Ce que le lecteur d’écran annonce, balise par balise.</figcaption>
 </figure>
 </div>
@@ -1350,6 +1363,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : la page est identique ; dans WAVE, onglet <em>Structure</em>, « H1 Le musée de Dinan » puis « H2 Venir au musée » ; dans le panneau <em>Accessibilité</em>, le rôle « heading » (titre).</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi un texte écrit en grand et en gras dans un <code translate="no">div</code> n’est-il pas un titre pour le lecteur d’écran ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/accessibilite/etape-2/index.html</code>.</p>
 </div>
@@ -1401,6 +1415,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : avec Tab, le champ, puis le bouton (deux arrêts) ; un clic sur « Votre ville » met le curseur dans le champ ; Entrée sur le bouton affiche « Le musée de Dinan est dans vos favoris. », et le lecteur d’écran l’annonce sans que vous bougiez. WAVE : aucune erreur.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi le message a-t-il besoin d’<code translate="no">aria-live</code>, alors qu’il s’affiche déjà à l’écran ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/accessibilite/etape-4/index.html</code>.</p>
 </div>
@@ -1461,7 +1476,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run a1-fiche-d-un-musee.test.js</code> affiche <code translate="no">Tests  3 passed</code>, WAVE n’affiche aucune erreur, la page a la même apparence qu’avant, et vous savez répondre aux trois questions de l’étape 5.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/a1-fiche-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 375 px : la page corrigée garde son apparence"><img src="img/resultats/a1-fiche-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a1-fiche-d-un-musee à 375 pixels : le titre « Le musée de la pêche », le dessin de la façade, le texte sur Concarneau, la petite vague bleue, puis « Ouvert du mardi au dimanche. » en gras." width="375"></a></p>
+<p><a href="img/resultats/a1-fiche-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px : la page corrigée garde son apparence"><img src="img/resultats/a1-fiche-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a1-fiche-d-un-musee à 375 pixels : le titre « Le musée de la pêche », le dessin de la façade, le texte sur Concarneau, la petite vague bleue, puis « Ouvert du mardi au dimanche. » en gras." width="375"></a></p>
 <figcaption>À 375 px : la page corrigée garde son apparence</figcaption>
 </figure>
 </div>
@@ -1532,7 +1547,7 @@ div.csl-indent {
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/a1b-horaires-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="a1b-horaires-d-un-musee, à 375 px : le bouton a le focus"><img src="img/resultats/a1b-horaires-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a1b à 375 pixels : le titre « Les horaires du musée des beaux-arts de Rennes », l'étiquette « Le jour de votre visite » au-dessus du champ, puis le bouton bleu « Voir les horaires », entouré d'un épais contour sombre : il a le focus." width="375"></a></p>
+<p><a href="img/resultats/a1b-horaires-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="a1b-horaires-d-un-musee, à 375 px : le bouton a le focus"><img src="img/resultats/a1b-horaires-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a1b à 375 pixels : le titre « Les horaires du musée des beaux-arts de Rennes », l'étiquette « Le jour de votre visite » au-dessus du champ, puis le bouton bleu « Voir les horaires », entouré d'un épais contour sombre : il a le focus." width="375"></a></p>
 <figcaption>a1b-horaires-d-un-musee, à 375 px : le bouton a le focus</figcaption>
 </figure>
 </div>
@@ -1577,13 +1592,13 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run a2-recherche-accessible.test.js</code> affiche <code translate="no">Tests  4 passed</code> ; au clavier seul, écrire « dinan » puis Entrée affiche « 1 musée trouvé. » et la ligne « musée de Dinan (Dinan) » ; Entrée dans le champ vide affiche « Veuillez écrire au moins une lettre. ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/a2-recherche-accessible-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px, après Entrée dans le champ vide"><img src="img/resultats/a2-recherche-accessible-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a2 à 375 pixels : le titre « Chercher un musée de Bretagne », l'étiquette « Le nom du musée », le champ vide, puis en rouge « Veuillez écrire au moins une lettre. », et le bouton bleu « Chercher »." width="375"></a></p>
+<p><a href="img/resultats/a2-recherche-accessible-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px, après Entrée dans le champ vide"><img src="img/resultats/a2-recherche-accessible-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a2 à 375 pixels : le titre « Chercher un musée de Bretagne », l'étiquette « Le nom du musée », le champ vide, puis en rouge « Veuillez écrire au moins une lettre. », et le bouton bleu « Chercher »." width="375"></a></p>
 <figcaption>À 375 px, après Entrée dans le champ vide</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/a2-recherche-accessible-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 1280 px, après la recherche « dinan »"><img src="img/resultats/a2-recherche-accessible-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de a2 à 1280 pixels : la même page centrée, « dinan » dans le champ, puis « 1 musée trouvé. » en gras et la liste avec une ligne : « musée de Dinan (Dinan) »."></a></p>
+<p><a href="img/resultats/a2-recherche-accessible-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 1280 px, après la recherche « dinan »"><img src="img/resultats/a2-recherche-accessible-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de a2 à 1280 pixels : la même page centrée, « dinan » dans le champ, puis « 1 musée trouvé. » en gras et la liste avec une ligne : « musée de Dinan (Dinan) »."></a></p>
 <figcaption>À 1280 px, après la recherche « dinan »</figcaption>
 </figure>
 </div>
@@ -1691,7 +1706,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run a3-etoiles-accessibles.defi.test.js</code> affiche <code translate="no">Tests  3 passed</code>, et, au clavier seul, Tab atteint chaque étoile, Espace la remplit et le compte passe à « 1 favori(s) ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/a3-etoiles-accessibles-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px, la première étoile choisie au clavier"><img src="img/resultats/a3-etoiles-accessibles-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a3 à 375 pixels : le titre « Mes musées préférés », « 1 favori(s) », puis cinq lignes, chacune avec le nom d'un musée et une étoile ; l'étoile du musée de Dinan est pleine, et entourée d'un contour sombre : elle a le focus." width="375"></a></p>
+<p><a href="img/resultats/a3-etoiles-accessibles-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, la première étoile choisie au clavier"><img src="img/resultats/a3-etoiles-accessibles-375.webp" class="img-fluid figure-img" alt="Résultat attendu de a3 à 375 pixels : le titre « Mes musées préférés », « 1 favori(s) », puis cinq lignes, chacune avec le nom d'un musée et une étoile ; l'étoile du musée de Dinan est pleine, et entourée d'un contour sombre : elle a le focus." width="375"></a></p>
 <figcaption>À 375 px, la première étoile choisie au clavier</figcaption>
 </figure>
 </div>

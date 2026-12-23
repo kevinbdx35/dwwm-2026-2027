@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 505" width="1000" height="505" role="img" aria-labelledby="f-t f-d">
+<title id="f-t">F10 ou F8 : où s'arrête-t-on ?</title>
+<desc id="f-d">Deux tours de la boucle de logic.js, lignes 8 à 11, avec un point d'arrêt sur la ligne 10, celle du if. Tour 1, le musée de Dinan : le if est faux, la ligne 11, count = count + 1, est sautée. Depuis cet arrêt, F10 avance d'une ligne : on arrive à la ligne 8, au début du tour 2. F8 va d'un coup jusqu'à l'arrêt suivant : la ligne 10 du tour 2, avec le musée de la pêche.</desc>
+<defs><marker id="f-17703a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="f-a24c00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a24c00"/></marker><marker id="f-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="f-525860" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#525860"/></marker></defs>
+<rect width="1000" height="505" fill="#ffffff"/>
+<rect x="20" y="15" width="630" height="225" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="51" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="start">Tour 1 : musée de Dinan</text>
+<text xml:space="preserve" x="55" y="95" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">8</text>
+<text xml:space="preserve" x="100" y="95" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">for (const museum of museums) {</text>
+<text xml:space="preserve" x="55" y="135" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">9</text>
+<text xml:space="preserve" x="100" y="135" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  const domains = …;</text>
+<rect x="22" y="147" width="626" height="40" fill="#dbe8fb"/>
+<path d="M28 150 L78 150 L92 167 L78 184 L28 184 z" fill="#1f5fbf"/>
+<text xml:space="preserve" x="55" y="175" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<text xml:space="preserve" x="100" y="175" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  if (domains.includes(domain)) {</text>
+<text xml:space="preserve" x="55" y="215" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">11</text>
+<text xml:space="preserve" x="100" y="215" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="start">    count = count + 1;</text>
+<text xml:space="preserve" x="445" y="215" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">sautée : if faux</text>
+<rect x="20" y="265" width="630" height="225" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="301" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="start">Tour 2 : musée de la pêche</text>
+<text xml:space="preserve" x="55" y="345" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">8</text>
+<text xml:space="preserve" x="100" y="345" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">for (const museum of museums) {</text>
+<text xml:space="preserve" x="55" y="385" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">9</text>
+<text xml:space="preserve" x="100" y="385" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  const domains = …;</text>
+<rect x="22" y="397" width="626" height="40" fill="#dbe8fb"/>
+<path d="M28 400 L78 400 L92 417 L78 434 L28 434 z" fill="#1f5fbf"/>
+<text xml:space="preserve" x="55" y="425" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<text xml:space="preserve" x="100" y="425" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  if (domains.includes(domain)) {</text>
+<text xml:space="preserve" x="55" y="465" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">11</text>
+<text xml:space="preserve" x="100" y="465" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="start">    count = count + 1;</text>
+<text xml:space="preserve" x="445" y="465" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">sautée : if faux</text>
+<text xml:space="preserve" x="672" y="160" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">arrêt</text>
+<path d="M655 175 C 760 185, 760 325, 658 338" stroke="#17703a" stroke-width="4" fill="none" marker-end="url(#f-17703a)"/>
+<path d="M655 183 C 1010 200, 1010 425, 658 418" stroke="#a24c00" stroke-width="4" fill="none" marker-end="url(#f-a24c00)"/>
+<text xml:space="preserve" x="745" y="235" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="start">F10</text>
+<text xml:space="preserve" x="745" y="265" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#17703a" text-anchor="start">1 ligne</text>
+<text xml:space="preserve" x="800" y="455" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#a24c00" text-anchor="start">F8 : jusqu’à</text>
+<text xml:space="preserve" x="800" y="487" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#a24c00" text-anchor="start">l’arrêt suivant</text>
+</svg>

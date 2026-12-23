@@ -1063,6 +1063,7 @@ div.csl-indent {
   <li><a href="#les-modules-en-image" id="toc-les-modules-en-image" class="nav-link" data-scroll-target="#les-modules-en-image">Les modules, en image</a></li>
   <li><a href="#les-modules-lexemple-minimal" id="toc-les-modules-lexemple-minimal" class="nav-link" data-scroll-target="#les-modules-lexemple-minimal">Les modules, l’exemple minimal</a></li>
   <li><a href="#les-modules-côté-app.js" id="toc-les-modules-côté-app.js" class="nav-link" data-scroll-target="#les-modules-côté-app.js">Les modules, côté <code translate="no">app.js</code></a></li>
+  <li><a href="#doù-part-le-chemin" id="toc-doù-part-le-chemin" class="nav-link" data-scroll-target="#doù-part-le-chemin">D’où part le chemin ?</a></li>
   <li><a href="#documenter-une-fonction-la-jsdoc" id="toc-documenter-une-fonction-la-jsdoc" class="nav-link" data-scroll-target="#documenter-une-fonction-la-jsdoc">Documenter une fonction : la JSDoc</a></li>
   <li><a href="#la-jsdoc-lexemple" id="toc-la-jsdoc-lexemple" class="nav-link" data-scroll-target="#la-jsdoc-lexemple">La JSDoc, l’exemple</a></li>
   <li><a href="#les-modules-attention-et-vérification" id="toc-les-modules-attention-et-vérification" class="nav-link" data-scroll-target="#les-modules-attention-et-vérification">Les modules — attention et vérification</a></li>
@@ -1323,6 +1324,19 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="les-modules-côté-app.js">Les modules, côté <code translate="no">app.js</code></h3>
 <p>Le même <code translate="no">app.js</code>, vu dans le navigateur : la page affiche « Musée de Dinan - Dinan ». Dans l’onglet <em>Réseau</em> (<em>Network</em>) des outils du navigateur, trois fichiers JavaScript arrivent : <code translate="no">app.js</code>, puis <code translate="no">musees-bretagne.js</code> et <code translate="no">format.js</code>, demandés par les lignes <code translate="no">import</code>.</p>
 </section>
+<section id="doù-part-le-chemin" class="level3">
+<h3 class="anchored" data-anchor-id="doù-part-le-chemin">D’où part le chemin ?</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-chemins.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Le chemin part du fichier qui importe : ./ reste dans son dossier, ../ monte d’un dossier."><img src="img/s12-chemins.svg" class="img-fluid figure-img" alt="Le dossier s12-exercices contient deux dossiers. exemple contient app.js, le fichier qui importe, et format.js. data contient musees-bretagne.js. Premier trajet, « ./ : on reste ici » : une flèche va d'app.js à format.js, dans le même dossier. Second trajet : « 1. ../ : on monte », une flèche sort du dossier exemple ; « 2. data/ », elle descend dans data, jusqu'à musees-bretagne.js. En bas, les deux lignes import : './format.js' et '../data/musees-bretagne.js'."></a></p>
+<figcaption>Le chemin part du fichier qui importe : ./ reste dans son dossier, ../ monte d’un dossier.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : le dossier <code translate="no">s12-exercices</code> contient deux dossiers, <code translate="no">exemple</code> et <code translate="no">data</code>. Les deux trajets partent d’<code translate="no">app.js</code>, dans <code translate="no">exemple</code>. <code translate="no">'./format.js'</code> : on reste dans <code translate="no">exemple</code>. <code translate="no">'../data/musees-bretagne.js'</code> : 1. <code translate="no">../</code> monte d’un dossier, dans <code translate="no">s12-exercices</code> ; 2. <code translate="no">data/</code> descend dans <code translate="no">data</code>, jusqu’au fichier.</p>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi <code translate="no">./musees-bretagne.js</code> serait-il juste dans un fichier du dossier <code translate="no">data</code>, mais faux dans <code translate="no">app.js</code> ?</p>
+</section>
 <section id="documenter-une-fonction-la-jsdoc" class="level3">
 <h3 class="anchored" data-anchor-id="documenter-une-fonction-la-jsdoc">Documenter une fonction : la JSDoc</h3>
 <ul>
@@ -1495,6 +1509,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : la même page, « 10 musées ». <code translate="no">app.js</code> ne contient plus que trois lignes <code translate="no">import</code> et l’affichage : un fichier par sujet.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi laisser <code translate="no">capitalize</code> sans <code translate="no">export</code>, au lieu de tout exporter ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/modules/etape-3/</code>.</p>
 </div>
@@ -1555,7 +1570,7 @@ div.csl-indent {
 <p>La page d’accueil, <code translate="no">documentation/index.html</code>, est presque vide : la liste des fonctions est dans le menu, à droite. Un clic sur <code translate="no">inDepartment</code> affiche ceci :</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/s12-jsdoc-site-2x.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="La fonction inDepartment, dans le site généré : la phrase, les paramètres et le résultat de sa JSDoc."><img src="img/s12-jsdoc-site-2x.webp" class="img-fluid figure-img" alt="Page du site généré par JSDoc. En titre : inDepartment(museums, department), puis une flèche et le type du résultat, un tableau d'objets. Dessous, la phrase « Returns the museums of one department, in a new array. », un tableau des deux paramètres avec leur nom, leur type et leur description, le lien vers filters.js, puis le résultat : « the museums of this department »."></a></p>
+<p><a href="img/s12-jsdoc-site-2x.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="La fonction inDepartment, dans le site généré : la phrase, les paramètres et le résultat de sa JSDoc."><img src="img/s12-jsdoc-site-2x.webp" class="img-fluid figure-img" alt="Page du site généré par JSDoc. En titre : inDepartment(museums, department), puis une flèche et le type du résultat, un tableau d'objets. Dessous, la phrase « Returns the museums of one department, in a new array. », un tableau des deux paramètres avec leur nom, leur type et leur description, le lien vers filters.js, puis le résultat : « the museums of this department »."></a></p>
 <figcaption>La fonction inDepartment, dans le site généré : la phrase, les paramètres et le résultat de sa JSDoc.</figcaption>
 </figure>
 </div>
@@ -1623,13 +1638,13 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m1-un-module-de-plus.test.js</code> affiche <code translate="no">Tests  3 passed</code>, la page affiche « 13 musées », puis treize lignes, de « Concarneau (Finistère) » à la dernière, sans erreur dans la console, et vous savez répondre aux trois questions de l’étape 6.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1-un-module-de-plus-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px"><img src="img/resultats/m1-un-module-de-plus-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 375 pixels : le titre « Les villes des musées du Finistère », « 13 musées » en gras, puis la liste : Concarneau (Finistère), Quimper (Finistère), Ouessant (Finistère)…" width="375"></a></p>
+<p><a href="img/resultats/m1-un-module-de-plus-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px"><img src="img/resultats/m1-un-module-de-plus-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 375 pixels : le titre « Les villes des musées du Finistère », « 13 musées » en gras, puis la liste : Concarneau (Finistère), Quimper (Finistère), Ouessant (Finistère)…" width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1-un-module-de-plus-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 1280 px"><img src="img/resultats/m1-un-module-de-plus-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 1280 pixels : la même page centrée, avec la liste des treize villes du Finistère."></a></p>
+<p><a href="img/resultats/m1-un-module-de-plus-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 1280 px"><img src="img/resultats/m1-un-module-de-plus-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de m1-un-module-de-plus à 1280 pixels : la même page centrée, avec la liste des treize villes du Finistère."></a></p>
 <figcaption>À 1280 px</figcaption>
 </figure>
 </div>
@@ -1676,13 +1691,13 @@ div.csl-indent {
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1b-les-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="m1b-les-domaines, à 375 px"><img src="img/resultats/m1b-les-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1b à 375 pixels : le titre « Les domaines du musée de Dinan », « musée de Dinan », puis quatre lignes sans puces, avec un trait bleu à gauche : Archéologie, Beaux-Arts, Ethnologie, Histoire." width="375"></a></p>
+<p><a href="img/resultats/m1b-les-domaines-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="m1b-les-domaines, à 375 px"><img src="img/resultats/m1b-les-domaines-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1b à 375 pixels : le titre « Les domaines du musée de Dinan », « musée de Dinan », puis quatre lignes sans puces, avec un trait bleu à gauche : Archéologie, Beaux-Arts, Ethnologie, Histoire." width="375"></a></p>
 <figcaption>m1b-les-domaines, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m1c-le-telephone-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="m1c-le-telephone, à 375 px"><img src="img/resultats/m1c-le-telephone-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1c à 375 pixels : le titre « Appeler le musée de Dinan », « musée de Dinan », puis « Tél. 02 96 39 45 20 » en gras et en bleu." width="375"></a></p>
+<p><a href="img/resultats/m1c-le-telephone-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="m1c-le-telephone, à 375 px"><img src="img/resultats/m1c-le-telephone-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m1c à 375 pixels : le titre « Appeler le musée de Dinan », « musée de Dinan », puis « Tél. 02 96 39 45 20 » en gras et en bleu." width="375"></a></p>
 <figcaption>m1c-le-telephone, à 375 px</figcaption>
 </figure>
 </div>
@@ -1723,7 +1738,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2-ranger-les-filtres.test.js</code> affiche <code translate="no">Tests  4 passed</code>, <code translate="no">app.js</code> ne contient plus aucune fonction de filtre, et la page affiche « 3 musées à Rennes », puis « 2 musées de Rennes avec le domaine Histoire ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m2-ranger-les-filtres-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px"><img src="img/resultats/m2-ranger-les-filtres-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2-ranger-les-filtres à 375 pixels : le titre « Les musées de Rennes », puis deux lignes en gras : « 3 musées à Rennes » et « 2 musées de Rennes avec le domaine Histoire »." width="375"></a></p>
+<p><a href="img/resultats/m2-ranger-les-filtres-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px"><img src="img/resultats/m2-ranger-les-filtres-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2-ranger-les-filtres à 375 pixels : le titre « Les musées de Rennes », puis deux lignes en gras : « 3 musées à Rennes » et « 2 musées de Rennes avec le domaine Histoire »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1830,7 +1845,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run m2b-un-departement.test.js</code> affiche <code translate="no">Tests  4 passed</code>, et choisir « Morbihan » affiche « Morbihan : 10 musées ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/m2b-un-departement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px, Morbihan choisi"><img src="img/resultats/m2b-un-departement-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2b-un-departement à 375 pixels : le titre « Combien de musées par département ? », le label « Département » au-dessus de la liste déroulante sur « Morbihan », puis « Morbihan : 10 musées » en gras." width="375"></a></p>
+<p><a href="img/resultats/m2b-un-departement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="À 375 px, Morbihan choisi"><img src="img/resultats/m2b-un-departement-375.webp" class="img-fluid figure-img" alt="Résultat attendu de m2b-un-departement à 375 pixels : le titre « Combien de musées par département ? », le label « Département » au-dessus de la liste déroulante sur « Morbihan », puis « Morbihan : 10 musées » en gras." width="375"></a></p>
 <figcaption>À 375 px, Morbihan choisi</figcaption>
 </figure>
 </div>

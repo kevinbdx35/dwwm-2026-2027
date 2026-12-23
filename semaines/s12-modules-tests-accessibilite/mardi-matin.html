@@ -1061,6 +1061,7 @@ div.csl-indent {
   <li><a href="#un-test-en-image" id="toc-un-test-en-image" class="nav-link" data-scroll-target="#un-test-en-image">Un test, en image</a></li>
   <li><a href="#vitest-lexemple-minimal" id="toc-vitest-lexemple-minimal" class="nav-link" data-scroll-target="#vitest-lexemple-minimal">Vitest, l’exemple minimal</a></li>
   <li><a href="#vitest-attention-et-vérification" id="toc-vitest-attention-et-vérification" class="nav-link" data-scroll-target="#vitest-attention-et-vérification">Vitest — attention et vérification</a></li>
+  <li><a href="#tobe-ou-toequal-que-compare-t-on" id="toc-tobe-ou-toequal-que-compare-t-on" class="nav-link" data-scroll-target="#tobe-ou-toequal-que-compare-t-on"><code translate="no">toBe</code> ou <code translate="no">toEqual</code> : que compare-t-on ?</a></li>
   <li><a href="#pas-à-pas-ensemble-mes-trois-premiers-tests-40-min" id="toc-pas-à-pas-ensemble-mes-trois-premiers-tests-40-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-mes-trois-premiers-tests-40-min">Pas à pas ensemble — Mes trois premiers tests (40 min)</a>
   <ul class="collapse">
   <li><a href="#variante-à-faire-seuls" id="toc-variante-à-faire-seuls" class="nav-link" data-scroll-target="#variante-à-faire-seuls">Variante à faire seuls</a></li>
@@ -1237,6 +1238,7 @@ div.csl-indent {
 </dd>
 </dl>
 <p>Pour le lancer, depuis <code translate="no">s12-exercices</code> : <code translate="no">npx vitest run exemple/musees.spec.js</code>, toujours avec le nom du fichier.</p>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi écrire l’attendu à la main, au lieu de recopier ce que la fonction affiche ?</p>
 </section>
 <section id="vitest-attention-et-vérification" class="level3">
 <h3 class="anchored" data-anchor-id="vitest-attention-et-vérification">Vitest — attention et vérification</h3>
@@ -1264,6 +1266,18 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Après : toEqual compare le contenu</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">expect</span>(<span class="fu">museumsOfCity</span>(MUSEUMS<span class="op">,</span> <span class="st">'Rennes'</span>))<span class="op">.</span><span class="fu">toEqual</span>([])<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="tobe-ou-toequal-que-compare-t-on" class="level3">
+<h3 class="anchored" data-anchor-id="tobe-ou-toequal-que-compare-t-on"><code translate="no">toBe</code> ou <code translate="no">toEqual</code> : que compare-t-on ?</h3>
+<div class="schema-diapo" style="--h: 520px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s12-tobe-toequal.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Deux tableaux séparés, au même contenu : toBe est rouge, toEqual est vert."><img src="img/s12-tobe-toequal.svg" class="img-fluid figure-img" alt="Deux colonnes, avec les mêmes tableaux, dessinés comme deux boîtes séparées : l'obtenu contient ['Dinan'], l'attendu contient ['Dinan']. À gauche, toBe demande « La même boîte ? » : non, rouge. À droite, toEqual demande « Le même contenu ? » : oui, vert. En bas : « Deux boîtes séparées, avec la même chose dedans »."></a></p>
+<figcaption>Deux tableaux séparés, au même contenu : toBe est rouge, toEqual est vert.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : l’obtenu et l’attendu sont deux tableaux séparés, qui contiennent tous les deux <code translate="no">'Dinan'</code>. <code translate="no">toBe</code> demande : est-ce la même boîte ? Non : rouge. <code translate="no">toEqual</code> demande : est-ce le même contenu ? Oui : vert. La boîte est une image : elle veut dire « un tableau, créé une fois, à un endroit de la mémoire ». Elle vaut pour les tableaux et les objets, pas pour un texte ou un nombre, que <code translate="no">toBe</code> compare directement.</p>
 </section>
 <section id="pas-à-pas-ensemble-mes-trois-premiers-tests-40-min" class="level3">
 <h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-mes-trois-premiers-tests-40-min">Pas à pas ensemble — Mes trois premiers tests (40 min)</h3>
@@ -1383,6 +1397,7 @@ $ npx vitest run pas-a-pas-vitest/musees.spec.js
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : <code translate="no">Tests  4 passed (4)</code>. Le tableau neuf : si une fonction fautive vidait <code translate="no">MUSEUMS</code>, les tests suivants recevraient un tableau déjà abîmé, et ne verraient plus rien. Chaque test garde ainsi ses propres données.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : vos 4 tests sont verts : pourquoi cela ne prouve-t-il pas que la fonction est toujours juste ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/vitest/etape-4/musees.spec.js</code>.</p>
 </div>
@@ -1444,7 +1459,7 @@ Received: "musée de Dinan - Dinan"
 <div class="schema-diapo" style="--h: 480px">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/s12-test-de-controle.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Le test de contrôle lance vos tests sur la bonne fonction et sur trois versions fautives."><img src="img/s12-test-de-controle.svg" class="img-fluid figure-img" alt="En haut, vos tests, le fichier musees.spec.js. Le test de contrôle les lance quatre fois : sur la bonne fonction, logic.js, où le résultat attendu est tout vert ; puis sur trois versions fautives, bugs/logic-1.js, bugs/logic-2.js et bugs/logic-3.js, où le résultat attendu est au moins un test rouge. Un bon fichier de tests est vert sur la bonne fonction, et rouge sur chaque version fautive : il attrape le défaut."></a></p>
+<p><a href="img/s12-test-de-controle.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Le test de contrôle lance vos tests sur la bonne fonction et sur trois versions fautives."><img src="img/s12-test-de-controle.svg" class="img-fluid figure-img" alt="En haut, vos tests, le fichier musees.spec.js. Le test de contrôle les lance quatre fois : sur la bonne fonction, logic.js, où le résultat attendu est tout vert ; puis sur trois versions fautives, bugs/logic-1.js, bugs/logic-2.js et bugs/logic-3.js, où le résultat attendu est au moins un test rouge. Un bon fichier de tests est vert sur la bonne fonction, et rouge sur chaque version fautive : il attrape le défaut."></a></p>
 <figcaption>Le test de contrôle lance vos tests sur la bonne fonction et sur trois versions fautives.</figcaption>
 </figure>
 </div>
@@ -1578,7 +1593,7 @@ Received: "musée de Dinan - Dinan"
 <p><strong>Réussi si</strong> : le contrôle affiche <code translate="no">Tests  4 passed (4)</code>, et la page affiche « 5 musées, de A à Z », puis cinq noms, le premier « écomusée de la Bintinais ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/v2-attraper-trois-defauts-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px"><img src="img/resultats/v2-attraper-trois-defauts-375.webp" class="img-fluid figure-img" alt="Résultat attendu de v2-attraper-trois-defauts à 375 pixels : le titre « Cinq musées, de A à Z », le message « 5 musées, de A à Z » en gras avec un filet bleu à gauche, puis cinq noms : écomusée de la Bintinais, musée de Dinan, musée de la pêche, musée des beaux-arts, musée Mathurin-Méheut." width="375"></a></p>
+<p><a href="img/resultats/v2-attraper-trois-defauts-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px"><img src="img/resultats/v2-attraper-trois-defauts-375.webp" class="img-fluid figure-img" alt="Résultat attendu de v2-attraper-trois-defauts à 375 pixels : le titre « Cinq musées, de A à Z », le message « 5 musées, de A à Z » en gras avec un filet bleu à gauche, puis cinq noms : écomusée de la Bintinais, musée de Dinan, musée de la pêche, musée des beaux-arts, musée Mathurin-Méheut." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1753,14 +1768,19 @@ Received: "musée de Dinan - Dinan"
 <section id="consolidation" class="level3">
 <h3 class="anchored" data-anchor-id="consolidation">Consolidation (exercices prêts à l’emploi)</h3>
 <ul>
-<li><code translate="no">k1-corriger-les-tests</code> : la fonction est juste, deux tests sont faux.</li>
+<li><code translate="no">k1-corriger-les-tests</code> : un test rouge ; trouver, expliquer, corriger.</li>
 <li><code translate="no">k2-un-test-par-cas</code> : cinq tests, un par code de département.</li>
 <li>Ils servent si la notion n’est pas acquise, ou au parcours.</li>
 </ul>
 <p>Deux exercices de palier 1, utilisés en classe si la notion n’est pas acquise (le formateur l’annonce), sinon au parcours d’autonomie. Aucune notion nouvelle.</p>
 <ol type="1">
-<li><p><strong><code translate="no">k1-corriger-les-tests</code></strong> (type « Corriger ») : <code translate="no">museumCount(count)</code> renvoie « Aucun musée », « 1 musée » ou « 3 musées » ; elle est juste. Deux tests de <code translate="no">compte.spec.js</code> sont rouges : ce sont les <strong>tests</strong> qui se trompent. Lisez <code translate="no">Expected</code> et <code translate="no">Received</code>, puis corrigez la valeur attendue de chaque test rouge, sans toucher à <code translate="no">logic.js</code>.</p>
-<p><strong>Réussi si</strong> : <code translate="no">npx vitest run k1-corriger-les-tests/compte.spec.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, et <code translate="no">npx vitest run k1-corriger-les-tests.test.js</code> aussi.</p></li>
+<li><p><strong><code translate="no">k1-corriger-les-tests</code></strong> (type « Corriger ») : <code translate="no">hasPhone(museum)</code> dit si un musée a un numéro de téléphone. Sur les trois tests de <code translate="no">compte.spec.js</code>, un seul est rouge.</p>
+<ul>
+<li><strong>Trouvez</strong> : lancez les tests et lisez le message en entier. Quelle ligne est en cause ?</li>
+<li><strong>Expliquez</strong> : au-dessus de cette ligne, écrivez en commentaire, en une phrase, pourquoi le test est rouge.</li>
+<li><strong>Corrigez</strong> cette ligne, sans toucher à <code translate="no">logic.js</code>, puis relancez.</li>
+</ul>
+<p><strong>Réussi si</strong> : <code translate="no">npx vitest run k1-corriger-les-tests/compte.spec.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, <code translate="no">npx vitest run k1-corriger-les-tests.test.js</code> aussi, et votre phrase explique l’erreur.</p></li>
 <li><p><strong><code translate="no">k2-un-test-par-cas</code></strong> : <code translate="no">departmentName(code)</code> renvoie le nom d’un département breton (<code translate="no">'22'</code> donne « Côtes-d’Armor »), et « Hors Bretagne » pour tout autre code. Créez <code translate="no">noms.spec.js</code> dans le dossier de l’exercice, avec au moins cinq tests : les quatre départements, et un code hors de Bretagne.</p>
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run k2-un-test-par-cas.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code>.</p></li>
 </ol>
@@ -1775,7 +1795,7 @@ Received: "musée de Dinan - Dinan"
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html#apport-vitest">Mardi matin, « Écrire ses tests avec Vitest »</a> ; le pas à pas, étape 5 (lire un test rouge).</li>
+<li><strong>Le cours</strong> : <a href="../../semaines/s12-modules-tests-accessibilite/mardi-matin.html#apport-vitest">Mardi matin, « Écrire ses tests avec Vitest »</a> ; le pas à pas, étape 5 (lire un test rouge) ; la fiche <a href="../../ressources/fiche-erreurs.html">« Lire un message d’erreur »</a>, partie Vitest.</li>
 <li><strong>L’IA</strong> : <a href="https://cs50.ai">CS50.ai</a> (palier IA 1) : demandez comment savoir si c’est le test ou la fonction qui se trompe, pas la correction.</li>
 <li><strong>MDN</strong> : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing">Opérateur de coalescence des nuls (??)</a>.</li>
 </ul>

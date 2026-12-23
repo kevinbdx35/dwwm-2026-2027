@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 515" width="1000" height="515" role="img" aria-labelledby="arb-t arb-d">
+<title id="arb-t">Même écran, deux arbres</title>
+<desc id="arb-d">Deux codes au centre : une div avec la classe bouton, et un vrai button avec la même classe. À gauche, à l'écran, avec le CSS, les deux sont identiques : un rectangle bleu « Ajouter… ». À droite, dans l'arbre d'accessibilité, ils sont différents : la div n'a aucun rôle, c'est un simple texte ; le button a le rôle bouton et le nom « Ajouter… ». Le lecteur d'écran lit l'arbre, pas l'écran.</desc>
+<defs><marker id="arb-17703a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="arb-a24c00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a24c00"/></marker><marker id="arb-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="arb-525860" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#525860"/></marker></defs>
+<rect width="1000" height="515" fill="#ffffff"/>
+<text xml:space="preserve" x="150" y="50" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">À l’écran</text>
+<text xml:space="preserve" x="500" y="50" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Le code</text>
+<text xml:space="preserve" x="850" y="50" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Dans l’arbre</text>
+<rect x="20" y="75" width="260" height="170" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<rect x="40" y="127" width="220" height="66" rx="10" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="150" y="168" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">Ajouter…</text>
+<rect x="335" y="75" width="330" height="170" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="350" y="125" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#1c1e21" text-anchor="start">&lt;div</text>
+<text xml:space="preserve" x="350" y="165" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  class="bouton"&gt;</text>
+<text xml:space="preserve" x="350" y="205" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  Ajouter…&lt;/div&gt;</text>
+<rect x="720" y="75" width="260" height="170" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="740" y="150" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">rôle : aucun</text>
+<text xml:space="preserve" x="740" y="190" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">un simple texte</text>
+<path d="M332 160 L284 160" stroke="#1f5fbf" stroke-width="4" fill="none" marker-end="url(#arb-1f5fbf)"/>
+<path d="M668 160 L716 160" stroke="#525860" stroke-width="4" fill="none" marker-end="url(#arb-525860)"/>
+<rect x="20" y="280" width="260" height="170" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<rect x="40" y="332" width="220" height="66" rx="10" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="150" y="373" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">Ajouter…</text>
+<rect x="335" y="280" width="330" height="170" rx="10" fill="#ffffff" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="350" y="330" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#1c1e21" text-anchor="start">&lt;button</text>
+<text xml:space="preserve" x="350" y="370" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  class="bouton"&gt;</text>
+<text xml:space="preserve" x="350" y="410" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  Ajouter…&lt;/button&gt;</text>
+<rect x="720" y="280" width="260" height="170" rx="10" fill="#e8f5ec" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="740" y="355" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="start">rôle : bouton</text>
+<text xml:space="preserve" x="740" y="395" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">nom : Ajouter…</text>
+<path d="M332 365 L284 365" stroke="#1f5fbf" stroke-width="4" fill="none" marker-end="url(#arb-1f5fbf)"/>
+<path d="M668 365 L716 365" stroke="#17703a" stroke-width="4" fill="none" marker-end="url(#arb-17703a)"/>
+<text xml:space="preserve" x="150" y="490" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">identiques, par le CSS</text>
+<text xml:space="preserve" x="690" y="490" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">différents : le lecteur d’écran lit ceci</text>
+</svg>
