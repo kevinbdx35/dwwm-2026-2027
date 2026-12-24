@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="mi-t mi-d">
+<title id="mi-t">Deux minuteries, ou une seule</title>
+<desc id="mi-d">Deux bandes, seconde par seconde. En haut, sans nettoyage : les minuteries 1 et 2 sonnent toutes les deux à chaque seconde, chacune enlève 1 ; le compte affiche 10, puis 8, 6 et 4. En bas, avec nettoyage : la minuterie 1 est barrée, seule la 2 sonne ; le compte affiche 10, puis 9, 8 et 7. En dessous : clearTimeout annule la minuterie 1 avant que la 2 démarre.</desc>
+<defs><marker id="mi-17703a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="mi-b91c1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs>
+<rect width="1000" height="520" fill="#ffffff"/>
+<rect x="15" y="12" width="970" height="215" rx="10" fill="#fdf0f0" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="35" y="48" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">Sans nettoyage : deux minuteries sonnent à chaque seconde</text>
+<text xml:space="preserve" x="35" y="127" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#b91c1c" text-anchor="start">minuterie 1</text>
+<text xml:space="preserve" x="35" y="167" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#b91c1c" text-anchor="start">minuterie 2</text>
+<rect x="278" y="107" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="320" y="149" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">10</text>
+<text xml:space="preserve" x="320" y="209" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">départ</text>
+<line x1="366" y1="139" x2="454" y2="139" stroke="#b91c1c" stroke-width="4" marker-end="url(#mi-b91c1c)"/>
+<text xml:space="preserve" x="410" y="124" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">−1 −1</text>
+<rect x="458" y="107" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="500" y="149" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">8</text>
+<text xml:space="preserve" x="500" y="209" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">1 s</text>
+<line x1="546" y1="139" x2="634" y2="139" stroke="#b91c1c" stroke-width="4" marker-end="url(#mi-b91c1c)"/>
+<text xml:space="preserve" x="590" y="124" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">−1 −1</text>
+<rect x="638" y="107" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="680" y="149" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">6</text>
+<text xml:space="preserve" x="680" y="209" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">2 s</text>
+<line x1="726" y1="139" x2="814" y2="139" stroke="#b91c1c" stroke-width="4" marker-end="url(#mi-b91c1c)"/>
+<text xml:space="preserve" x="770" y="124" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">−1 −1</text>
+<rect x="818" y="107" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="860" y="149" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">4</text>
+<text xml:space="preserve" x="860" y="209" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">3 s</text>
+<rect x="15" y="245" width="970" height="215" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="35" y="281" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="start">Avec nettoyage : une seule minuterie sonne</text>
+<text xml:space="preserve" x="35" y="360" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="start">minuterie 1</text>
+<line x1="30" y1="352" x2="172" y2="352" stroke="#525860" stroke-width="4"/>
+<text xml:space="preserve" x="35" y="400" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="start">minuterie 2</text>
+<rect x="278" y="340" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="320" y="382" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">10</text>
+<text xml:space="preserve" x="320" y="442" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">départ</text>
+<line x1="366" y1="372" x2="454" y2="372" stroke="#17703a" stroke-width="4" marker-end="url(#mi-17703a)"/>
+<text xml:space="preserve" x="410" y="357" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">−1</text>
+<rect x="458" y="340" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="500" y="382" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">9</text>
+<text xml:space="preserve" x="500" y="442" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">1 s</text>
+<line x1="546" y1="372" x2="634" y2="372" stroke="#17703a" stroke-width="4" marker-end="url(#mi-17703a)"/>
+<text xml:space="preserve" x="590" y="357" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">−1</text>
+<rect x="638" y="340" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="680" y="382" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">8</text>
+<text xml:space="preserve" x="680" y="442" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">2 s</text>
+<line x1="726" y1="372" x2="814" y2="372" stroke="#17703a" stroke-width="4" marker-end="url(#mi-17703a)"/>
+<text xml:space="preserve" x="770" y="357" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">−1</text>
+<rect x="818" y="340" width="84" height="64" rx="10" fill="#ffffff" stroke="#1c1e21" stroke-width="3"/>
+<text xml:space="preserve" x="860" y="382" font-size="30" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">7</text>
+<text xml:space="preserve" x="860" y="442" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">3 s</text>
+<text xml:space="preserve" x="500" y="500" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">clearTimeout annule la minuterie 1 avant que la 2 démarre.</text>
+</svg>

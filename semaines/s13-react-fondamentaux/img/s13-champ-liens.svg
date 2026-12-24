@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 495" width="1000" height="495" role="img" aria-labelledby="cl-t cl-d">
+<title id="cl-t">Le champ, son étiquette, son message</title>
+<desc id="cl-d">À gauche, trois éléments du code. L&#x27;étiquette, label avec htmlFor égal à name, désigne le champ, dont l&#x27;id est name. Le champ, input avec aria-describedby égal à name-error, désigne le message, un paragraphe dont l&#x27;id est name-error. À droite, ce que le lecteur d&#x27;écran reçoit avec le champ : son nom, « Votre nom » ; son état, en erreur ; sa description, « Indiquez votre nom. »</desc>
+<defs><marker id="cl-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="cl-17703a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker><marker id="cl-b91c1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs>
+<rect width="1000" height="495" fill="#ffffff"/>
+<text xml:space="preserve" x="310" y="38" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Dans le code</text>
+<rect x="20" y="55" width="580" height="86" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="88" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">l'étiquette</text>
+<text xml:space="preserve" x="40" y="124" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">&lt;label htmlFor="name"&gt;</text>
+<line x1="120" y1="145" x2="120" y2="196" stroke="#1f5fbf" stroke-width="4" marker-end="url(#cl-1f5fbf)"/>
+<text xml:space="preserve" x="145" y="178" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-anchor="start">htmlFor désigne id="name"</text>
+<rect x="20" y="205" width="580" height="122" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="4"/>
+<text xml:space="preserve" x="40" y="238" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#525860" text-anchor="start">le champ</text>
+<text xml:space="preserve" x="40" y="274" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">&lt;input id="name"</text>
+<text xml:space="preserve" x="40" y="310" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">  aria-describedby="name-error"&gt;</text>
+<line x1="120" y1="331" x2="120" y2="382" stroke="#b91c1c" stroke-width="4" marker-end="url(#cl-b91c1c)"/>
+<text xml:space="preserve" x="145" y="364" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#b91c1c" text-anchor="start">aria-describedby désigne id="name-error"</text>
+<rect x="20" y="391" width="580" height="86" rx="10" fill="#fdf0f0" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="424" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">le message</text>
+<text xml:space="preserve" x="40" y="460" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">&lt;p id="name-error"&gt;</text>
+<line x1="606" y1="266" x2="655" y2="266" stroke="#17703a" stroke-width="4" marker-end="url(#cl-17703a)"/>
+<rect x="665" y="55" width="320" height="422" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="825" y="95" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#17703a" text-anchor="middle">Le lecteur d’écran</text>
+<text xml:space="preserve" x="825" y="127" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#17703a" text-anchor="middle">reçoit, avec le champ :</text>
+<text xml:space="preserve" x="825" y="185" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">son nom</text>
+<text xml:space="preserve" x="825" y="219" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">« Votre nom »</text>
+<text xml:space="preserve" x="825" y="280" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">son état</text>
+<text xml:space="preserve" x="825" y="314" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">en erreur</text>
+<text xml:space="preserve" x="825" y="375" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="middle">sa description</text>
+<text xml:space="preserve" x="825" y="409" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">« Indiquez votre nom. »</text>
+</svg>

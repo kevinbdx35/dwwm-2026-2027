@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" width="1000" height="510" role="img" aria-labelledby="po-t po-d">
+<title id="po-t">Un seul objet, décomposé</title>
+<desc id="po-d">App.jsx écrit deux attributs, name musée de Dinan et city Dinan. React les range dans un seul objet, { name, city }. MuseumCard décompose cet objet : name vaut &#x27;musée de Dinan&#x27;, city vaut &#x27;Dinan&#x27; ; phone est absent de l&#x27;objet, il prend sa valeur par défaut, &#x27;non communiqué&#x27;. En dessous, en rouge : sans accolades, MuseumCard(name, city), name reçoit l&#x27;objet entier, et React refuse de l&#x27;afficher.</desc>
+<defs><marker id="po-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="po-17703a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#17703a"/></marker></defs>
+<rect width="1000" height="510" fill="#ffffff"/>
+<rect x="20" y="12" width="960" height="86" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="42" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="start">App.jsx écrit des attributs</text>
+<text xml:space="preserve" x="40" y="80" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">&lt;MuseumCard name="musée de Dinan" city="Dinan" /&gt;</text>
+<line x1="120" y1="102" x2="120" y2="138" stroke="#1f5fbf" stroke-width="4" marker-end="url(#po-1f5fbf)"/>
+<text xml:space="preserve" x="145" y="128" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-anchor="start">React les range dans un seul objet</text>
+<rect x="20" y="145" width="960" height="56" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="181" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="start">{ name: 'musée de Dinan', city: 'Dinan' }</text>
+<line x1="120" y1="205" x2="120" y2="241" stroke="#17703a" stroke-width="4" marker-end="url(#po-17703a)"/>
+<text xml:space="preserve" x="145" y="231" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="start">MuseumCard({ name, city, phone = 'non communiqué' })</text>
+<rect x="20" y="250" width="300" height="100" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="170" y="288" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#17703a" text-anchor="middle">name</text>
+<text xml:space="preserve" x="170" y="328" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">'musée de Dinan'</text>
+<rect x="350" y="250" width="300" height="100" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="500" y="288" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#17703a" text-anchor="middle">city</text>
+<text xml:space="preserve" x="500" y="328" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">'Dinan'</text>
+<rect x="680" y="250" width="300" height="100" rx="10" fill="#fff6ea" stroke="#a24c00" stroke-width="3"/>
+<text xml:space="preserve" x="830" y="288" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#a24c00" text-anchor="middle">phone</text>
+<text xml:space="preserve" x="830" y="328" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">'non communiqué'</text>
+<text xml:space="preserve" x="830" y="380" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#a24c00" text-anchor="middle">absent : valeur par défaut</text>
+<rect x="20" y="402" width="960" height="96" rx="10" fill="#fdf0f0" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="40" y="438" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="start">Sans accolades : MuseumCard(name, city)</text>
+<text xml:space="preserve" x="40" y="478" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="start">name reçoit l'objet entier : React refuse de l'afficher.</text>
+</svg>

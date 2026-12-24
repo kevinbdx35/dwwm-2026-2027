@@ -1423,6 +1423,14 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : un clic sur « Réserver », champ vide : « Indiquez votre nom. » en rouge sous le champ, et le cadre du champ en rouge ; la page ne se recharge pas. Tapez un nom, cliquez : le message disparaît. Dans les outils du navigateur (F12, onglet <em>Éléments</em>), le champ en erreur porte <code translate="no">aria-describedby="name-error"</code>, l’<code translate="no">id</code> du message.</p>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-champ-liens.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Deux liens dans le code, et ce que le lecteur d’écran en reçoit."><img src="img/s13-champ-liens.svg" class="img-fluid figure-img" alt="À gauche, trois éléments du code, de haut en bas : l'étiquette, label avec htmlFor name, désigne le champ, dont l'id est name ; le champ, avec aria-describedby name-error, désigne le message, un paragraphe dont l'id est name-error. À droite, ce que le lecteur d'écran reçoit avec le champ : son nom, « Votre nom » ; son état, en erreur ; sa description, « Indiquez votre nom. »"></a></p>
+<figcaption>Deux liens dans le code, et ce que le lecteur d’écran en reçoit.</figcaption>
+</figure>
+</div>
+<p>Le texte du schéma : <code translate="no">htmlFor="name"</code> relie l’étiquette au champ, dont l’<code translate="no">id</code> est <code translate="no">name</code> ; <code translate="no">aria-describedby="name-error"</code> relie le champ au message, dont l’<code translate="no">id</code> est <code translate="no">name-error</code>. Grâce à ces deux liens et à <code translate="no">aria-invalid</code>, le lecteur d’écran reçoit, avec le champ : son nom, « Votre nom » ; son état, en erreur ; sa description, « Indiquez votre nom. »</p>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi tester <code translate="no">name.trim() === ''</code>, et pas seulement <code translate="no">name === ''</code> ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/formulaire/etape-2/VisitForm.jsx</code>.</p>
 </div>
@@ -1483,6 +1491,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : un nom, puis « Réserver » : pendant une seconde, le bouton grisé affiche « Envoi en cours… », puis redevient « Réserver », et le champ se vide. Cliquez plusieurs fois très vite : pendant l’envoi, les clics ne font rien.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi <code translate="no">setName('')</code> est-il dans le <code translate="no">try</code>, et pas après le <code translate="no">catch</code> ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/formulaire/etape-3/VisitForm.jsx</code>.</p>
 </div>
@@ -1508,13 +1517,13 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-formulaire-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Le pas à pas, après un envoi réussi"><img src="img/resultats/pas-a-pas-formulaire-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 375 pixels : le titre « Musée Kerzéval : la visite guidée du samedi », puis une carte blanche : l'étiquette « Votre nom », le champ vide, le bouton « Réserver », et, en vert, « Réservation envoyée. »" width="375"></a></p>
+<p><a href="img/resultats/pas-a-pas-formulaire-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Le pas à pas, après un envoi réussi"><img src="img/resultats/pas-a-pas-formulaire-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 375 pixels : le titre « Musée Kerzéval : la visite guidée du samedi », puis une carte blanche : l'étiquette « Votre nom », le champ vide, le bouton « Réserver », et, en vert, « Réservation envoyée. »" width="375"></a></p>
 <figcaption>Le pas à pas, après un envoi réussi</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-formulaire-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Le pas à pas, avec ?erreur"><img src="img/resultats/pas-a-pas-formulaire-erreur-375.webp" class="img-fluid figure-img" alt="Le même formulaire, adresse terminée par ?erreur, après un envoi : le champ contient encore le nom, et, en rouge, « L'envoi a échoué. Réessayez. »" width="375"></a></p>
+<p><a href="img/resultats/pas-a-pas-formulaire-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Le pas à pas, avec ?erreur"><img src="img/resultats/pas-a-pas-formulaire-erreur-375.webp" class="img-fluid figure-img" alt="Le même formulaire, adresse terminée par ?erreur, après un envoi : le champ contient encore le nom, et, en rouge, « L'envoi a échoué. Réessayez. »" width="375"></a></p>
 <figcaption>Le pas à pas, avec ?erreur</figcaption>
 </figure>
 </div>
@@ -1669,10 +1678,10 @@ div.csl-indent {
 <li><p><strong>Expliquez</strong>, sur une feuille ou à voix haute à votre voisin : que vaut <code translate="no">status</code> avant le premier envoi, pendant l’envoi, puis après ? Pourquoi <code translate="no">preventDefault</code> est-il la première ligne ? À quoi sert <code translate="no">noValidate</code> ? Comment le lecteur d’écran sait-il quel message va avec le champ ?</p></li>
 <li><p>Rituel : un commit (<code translate="no">git add fo1-la-lettre-du-musee</code>, <code translate="no">git commit -m "Ajoute l'inscription a la lettre"</code>).</p></li>
 </ol>
-<p><strong>Réussi si</strong> : <code translate="no">Tests  4 passed (4)</code>, la page affiche chaque état, et vous savez répondre aux trois questions de l’étape 4.</p>
+<p><strong>Réussi si</strong> : <code translate="no">Tests  4 passed (4)</code>, la page affiche chaque état, et vous savez répondre aux quatre questions de l’étape 4.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/fo1-la-lettre-du-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px, une adresse sans @"><img src="img/resultats/fo1-la-lettre-du-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1-la-lettre-du-musee à 375 pixels : le titre « La lettre du musée Kerzéval », puis une carte : l'étiquette « Votre e-mail », le champ au cadre rouge qui contient « camille », le message rouge « Indiquez une adresse e-mail valide. » et le bouton « S'inscrire »." width="375"></a></p>
+<p><a href="img/resultats/fo1-la-lettre-du-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px, une adresse sans @"><img src="img/resultats/fo1-la-lettre-du-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1-la-lettre-du-musee à 375 pixels : le titre « La lettre du musée Kerzéval », puis une carte : l'étiquette « Votre e-mail », le champ au cadre rouge qui contient « camille », le message rouge « Indiquez une adresse e-mail valide. » et le bouton « S'inscrire »." width="375"></a></p>
 <figcaption>À 375 px, une adresse sans @</figcaption>
 </figure>
 </div>
@@ -1713,13 +1722,13 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/fo1b-le-livre-d-or-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="fo1b, après un envoi"><img src="img/resultats/fo1b-le-livre-d-or-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1b-le-livre-d-or à 375 pixels : le titre « Le livre d'or du musée Kerzéval », puis une carte : l'étiquette « Votre message », la zone de texte vide, le bouton « Envoyer » et, en vert, « Merci pour votre message. »" width="375"></a></p>
+<p><a href="img/resultats/fo1b-le-livre-d-or-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="fo1b, après un envoi"><img src="img/resultats/fo1b-le-livre-d-or-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1b-le-livre-d-or à 375 pixels : le titre « Le livre d'or du musée Kerzéval », puis une carte : l'étiquette « Votre message », la zone de texte vide, le bouton « Envoyer » et, en vert, « Merci pour votre message. »" width="375"></a></p>
 <figcaption><code translate="no">fo1b</code>, après un envoi</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/fo1c-poser-une-question-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="fo1c, après un envoi"><img src="img/resultats/fo1c-poser-une-question-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1c-poser-une-question à 375 pixels : le titre « Une question sur le musée Kerzéval ? », puis une carte : l'étiquette « Votre question », le champ vide, le bouton « Envoyer » et, en vert, « Question envoyée. »" width="375"></a></p>
+<p><a href="img/resultats/fo1c-poser-une-question-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="fo1c, après un envoi"><img src="img/resultats/fo1c-poser-une-question-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo1c-poser-une-question à 375 pixels : le titre « Une question sur le musée Kerzéval ? », puis une carte : l'étiquette « Votre question », le champ vide, le bouton « Envoyer » et, en vert, « Question envoyée. »" width="375"></a></p>
 <figcaption><code translate="no">fo1c</code>, après un envoi</figcaption>
 </figure>
 </div>
@@ -1762,7 +1771,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">Tests  5 passed (5)</code>, et la page ressemble à la capture : les deux messages en rouge, chacun sous son champ.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/fo2-reserver-une-visite-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px, un envoi invalide"><img src="img/resultats/fo2-reserver-une-visite-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo2-reserver-une-visite à 375 pixels, après un envoi avec un nom vide et 12 personnes : le titre « Réserver une visite guidée », puis une carte : « Nom », le champ vide au cadre rouge, le message rouge « Indiquez votre nom (2 caractères au moins). » ; « Nombre de personnes », le champ qui contient 12, au cadre rouge, le message rouge « Choisissez entre 1 et 8 personnes. » ; le bouton « Réserver »." width="375"></a></p>
+<p><a href="img/resultats/fo2-reserver-une-visite-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px, un envoi invalide"><img src="img/resultats/fo2-reserver-une-visite-375.webp" class="img-fluid figure-img" alt="Résultat attendu de fo2-reserver-une-visite à 375 pixels, après un envoi avec un nom vide et 12 personnes : le titre « Réserver une visite guidée », puis une carte : « Nom », le champ vide au cadre rouge, le message rouge « Indiquez votre nom (2 caractères au moins). » ; « Nombre de personnes », le champ qui contient 12, au cadre rouge, le message rouge « Choisissez entre 1 et 8 personnes. » ; le bouton « Réserver »." width="375"></a></p>
 <figcaption>À 375 px, un envoi invalide</figcaption>
 </figure>
 </div>

@@ -1070,6 +1070,7 @@ div.csl-indent {
   <li><a href="#les-props-en-image" id="toc-les-props-en-image" class="nav-link" data-scroll-target="#les-props-en-image">Les props, en image</a></li>
   <li><a href="#les-props-lexemple" id="toc-les-props-lexemple" class="nav-link" data-scroll-target="#les-props-lexemple">Les props, l’exemple</a></li>
   <li><a href="#props-attention-et-vérification" id="toc-props-attention-et-vérification" class="nav-link" data-scroll-target="#props-attention-et-vérification">Props — attention et vérification</a></li>
+  <li><a href="#un-seul-objet-décomposé" id="toc-un-seul-objet-décomposé" class="nav-link" data-scroll-target="#un-seul-objet-décomposé">Un seul objet, décomposé</a></li>
   <li><a href="#pas-à-pas-ensemble-des-props-pour-la-carte-25-min" id="toc-pas-à-pas-ensemble-des-props-pour-la-carte-25-min" class="nav-link" data-scroll-target="#pas-à-pas-ensemble-des-props-pour-la-carte-25-min">Pas à pas ensemble — Des props pour la carte (25 min)</a>
   <ul class="collapse">
   <li><a href="#enregistrer-et-envoyer-2-min" id="toc-enregistrer-et-envoyer-2-min" class="nav-link" data-scroll-target="#enregistrer-et-envoyer-2-min">Enregistrer et envoyer (2 min)</a></li>
@@ -1249,7 +1250,7 @@ div.csl-indent {
 <li>Depuis <code translate="no">s13-exercices</code>, lancez <code translate="no">npx vite k1-corriger-le-jsx</code> et ouvrez l’adresse. Lisez le premier message : dans la page (le cadre de Vite), dans le terminal, ou dans la console du navigateur (<kbd title="mac: Cmd+Option+I, windows: F12" aria-hidden="true" data-mac="Cmd+Option+I" data-windows="F12"></kbd><span class="visually-hidden"></span>).</li>
 <li>Cherchez le message dans la section « React et Vite » de la fiche ; corrigez <strong>une</strong> erreur ; sauvegardez.</li>
 <li>Recommencez jusqu’à ce que la page s’affiche <strong>et</strong> que la console ne montre plus aucun message rouge.</li>
-<li>Au-dessus de chaque ligne corrigée, écrivez un commentaire : ce qui était faux (dans le JSX : <code translate="no">{/* … */}</code>).</li>
+<li>Au-dessus de chaque ligne corrigée, écrivez un commentaire : <strong>pourquoi</strong> cette écriture ne marche pas en JSX (dans le JSX : <code translate="no">{/* … */}</code>).</li>
 <li>Lancez <code translate="no">npx vitest run k1-corriger-le-jsx.test.jsx</code>.</li>
 </ol>
 <p><strong>Réussi si</strong> : <code translate="no">Tests  4 passed (4)</code>, la page ressemble à la capture, et vous avez écrit les quatre commentaires.</p>
@@ -1395,6 +1396,18 @@ div.csl-indent {
 <li><strong>Vérifiez</strong> : <code translate="no">phone</code> absente, sans défaut : <code translate="no">{phone}</code> ?</li>
 </ul>
 </section>
+<section id="un-seul-objet-décomposé" class="level3">
+<h3 class="anchored" data-anchor-id="un-seul-objet-décomposé">Un seul objet, décomposé</h3>
+<div class="schema-diapo" style="--h: 510px">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-props-objet.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Les attributs deviennent un seul objet ; la décomposition en sort les variables."><img src="img/s13-props-objet.svg" class="img-fluid figure-img" alt="De haut en bas. App.jsx écrit deux attributs : name, musée de Dinan, et city, Dinan. React les range dans un seul objet. MuseumCard, avec des accolades, le décompose en variables : name vaut « musée de Dinan », city vaut « Dinan » ; phone, absent de l'objet, prend sa valeur par défaut, « non communiqué ». En dessous, en rouge : sans accolades, name reçoit l'objet entier, et React refuse de l'afficher."></a></p>
+<figcaption>Les attributs deviennent un seul objet ; la décomposition en sort les variables.</figcaption>
+</figure>
+</div>
+</div>
+<p>Le texte du schéma : <code translate="no">App.jsx</code> écrit deux attributs, <code translate="no">name</code> et <code translate="no">city</code>. React les range dans un seul objet, <code translate="no">{ name: 'musée de Dinan', city: 'Dinan' }</code>. <code translate="no">MuseumCard({ name, city, phone = 'non communiqué' })</code> décompose cet objet : <code translate="no">name</code> et <code translate="no">city</code> reçoivent leur valeur ; <code translate="no">phone</code>, absent de l’objet, prend sa valeur par défaut. Sans accolades, <code translate="no">MuseumCard(name, city)</code> : <code translate="no">name</code> reçoit l’objet entier, et React refuse de l’afficher.</p>
+</section>
 <section id="pas-à-pas-ensemble-des-props-pour-la-carte-25-min" class="level3">
 <h3 class="anchored" data-anchor-id="pas-à-pas-ensemble-des-props-pour-la-carte-25-min">Pas à pas ensemble — Des props pour la carte (25 min)</h3>
 <ul>
@@ -1476,6 +1489,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : « Tél. 02 61 91 10 20 » sur la carte de Concarneau, « Tél. non communiqué » sur les deux autres.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi écrire la valeur par défaut dans <code translate="no">MuseumCard</code>, et pas dans <code translate="no">App</code> ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez les fichiers de <code translate="no">rattrapage/props/etape-3/src/</code>.</p>
 </div>
@@ -1565,7 +1579,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, trois badges comme sur la capture, et les trois réponses.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/p1-le-badge-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px"><img src="img/resultats/p1-le-badge-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1-le-badge à 375 pixels : le titre « Visites de la semaine », puis trois badges arrondis sur une ligne : « Complet » en rouge, « Nouveau » en bleu, « 8 places » en vert." width="375"></a></p>
+<p><a href="img/resultats/p1-le-badge-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px"><img src="img/resultats/p1-le-badge-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1-le-badge à 375 pixels : le titre « Visites de la semaine », puis trois badges arrondis sur une ligne : « Complet » en rouge, « Nouveau » en bleu, « 8 places » en vert." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1601,7 +1615,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run p1b-l-etiquette.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la page affiche « Dinan (Bretagne) » pour la troisième étiquette.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/p1b-l-etiquette-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px"><img src="img/resultats/p1b-l-etiquette-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1b-l-etiquette à 375 pixels : le titre « Trois villes, trois musées », puis trois étiquettes : « Concarneau (Finistère) », « Vannes (Morbihan) », « Dinan (Bretagne) »." width="375"></a></p>
+<p><a href="img/resultats/p1b-l-etiquette-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px"><img src="img/resultats/p1b-l-etiquette-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1b-l-etiquette à 375 pixels : le titre « Trois villes, trois musées », puis trois étiquettes : « Concarneau (Finistère) », « Vannes (Morbihan) », « Dinan (Bretagne) »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div></li>
@@ -1609,7 +1623,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run p1c-le-tarif.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/p1c-le-tarif-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px"><img src="img/resultats/p1c-le-tarif-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1c-le-tarif à 375 pixels : le titre « Tarifs du musée de Dinan », puis trois lignes : « Plein tarif : 5 € », « Tarif réduit : 3 € », « Moins de 18 ans : 0 € », chaque libellé en gras." width="375"></a></p>
+<p><a href="img/resultats/p1c-le-tarif-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px"><img src="img/resultats/p1c-le-tarif-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p1c-le-tarif à 375 pixels : le titre « Tarifs du musée de Dinan », puis trois lignes : « Plein tarif : 5 € », « Tarif réduit : 3 € », « Moins de 18 ans : 0 € », chaque libellé en gras." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div></li>
@@ -1645,7 +1659,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run p2-la-visite-guidee.test.jsx</code> affiche <code translate="no">Tests  5 passed (5)</code>, et la page ressemble à la capture : « Plus que 1 place », « Lieu à confirmer » et la phrase entre les balises de la deuxième visite.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/p2-la-visite-guidee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px"><img src="img/resultats/p2-la-visite-guidee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p2-la-visite-guidee à 375 pixels : le titre « Les visites guidées », puis trois cartes. « Les gisants de granit », « 16/01/2027 - Salle des gisants », badge vert « 8 places ». « Coiffes et costumes », « 20/01/2027 - Lieu à confirmer », badge bleu « Plus que 1 place », puis « Visite en langue des signes. ». « Les métiers d'autrefois », « 23/01/2027 - Lieu à confirmer », badge rouge « Complet »." width="375"></a></p>
+<p><a href="img/resultats/p2-la-visite-guidee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px"><img src="img/resultats/p2-la-visite-guidee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p2-la-visite-guidee à 375 pixels : le titre « Les visites guidées », puis trois cartes. « Les gisants de granit », « 16/01/2027 - Salle des gisants », badge vert « 8 places ». « Coiffes et costumes », « 20/01/2027 - Lieu à confirmer », badge bleu « Plus que 1 place », puis « Visite en langue des signes. ». « Les métiers d'autrefois », « 23/01/2027 - Lieu à confirmer », badge rouge « Complet »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1760,7 +1774,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run p3-le-panneau.defi.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la page ressemble à la capture.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/p3-le-panneau-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px"><img src="img/resultats/p3-le-panneau-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p3-le-panneau à 375 pixels : le titre « musée de la pêche », puis deux cartes : « Horaires », « Tous les jours, de 10 h à 18 h. » ; « Accès », « Ville Close, à pied depuis le port. »" width="375"></a></p>
+<p><a href="img/resultats/p3-le-panneau-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="À 375 px"><img src="img/resultats/p3-le-panneau-375.webp" class="img-fluid figure-img" alt="Résultat attendu de p3-le-panneau à 375 pixels : le titre « musée de la pêche », puis deux cartes : « Horaires », « Tous les jours, de 10 h à 18 h. » ; « Accès », « Ville Close, à pied depuis le port. »" width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>

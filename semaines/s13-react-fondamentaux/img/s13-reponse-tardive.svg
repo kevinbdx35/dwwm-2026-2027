@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" width="1000" height="490" role="img" aria-labelledby="rt-t rt-d">
+<title id="rt-t">La réponse arrive trop tard</title>
+<desc id="rt-d">Une ligne de temps, de gauche à droite. 1. Le panneau apparaît : load() part, ignore vaut false. 2. On masque le panneau : React nettoie, ignore passe à true ; la demande est toujours en route. 3. La réponse arrive : .then s&#x27;exécute, if (!ignore) répond non, la réponse est jetée. En bas : à l&#x27;écran, rien ne change, le panneau n&#x27;est plus là.</desc>
+<defs><marker id="rt-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="rt-a24c00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a24c00"/></marker><marker id="rt-525860" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#525860"/></marker></defs>
+<rect width="1000" height="490" fill="#ffffff"/>
+<rect x="20" y="15" width="300" height="100" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="170" y="55" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1f5fbf" text-anchor="middle">1. Le panneau apparaît</text>
+<text xml:space="preserve" x="170" y="92" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">load() part</text>
+<rect x="350" y="15" width="300" height="100" rx="10" fill="#fff6ea" stroke="#a24c00" stroke-width="3"/>
+<text xml:space="preserve" x="500" y="55" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#a24c00" text-anchor="middle">2. On le masque</text>
+<text xml:space="preserve" x="500" y="92" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1c1e21" text-anchor="middle">React nettoie</text>
+<rect x="680" y="15" width="300" height="100" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="830" y="55" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#525860" text-anchor="middle">3. La réponse arrive</text>
+<text xml:space="preserve" x="830" y="92" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">.then</text>
+<line x1="170" y1="118" x2="170" y2="163" stroke="#1f5fbf" stroke-width="4" marker-end="url(#rt-1f5fbf)"/>
+<line x1="500" y1="118" x2="500" y2="163" stroke="#a24c00" stroke-width="4" marker-end="url(#rt-a24c00)"/>
+<line x1="830" y1="118" x2="830" y2="298" stroke="#525860" stroke-width="4" marker-end="url(#rt-525860)" stroke-dasharray="8 6"/>
+<rect x="170" y="170" width="330" height="56" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="335" y="206" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#17703a" text-anchor="middle">ignore = false</text>
+<rect x="500" y="170" width="480" height="56" fill="#fff6ea" stroke="#a24c00" stroke-width="3"/>
+<text xml:space="preserve" x="660" y="206" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" font-weight="bold" fill="#a24c00" text-anchor="middle">ignore = true</text>
+<line x1="170" y1="265" x2="820" y2="265" stroke="#1f5fbf" stroke-width="4" marker-end="url(#rt-1f5fbf)"/>
+<text xml:space="preserve" x="495" y="254" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-anchor="middle">la demande est en route</text>
+<rect x="520" y="305" width="460" height="110" rx="10" fill="#fdf0f0" stroke="#b91c1c" stroke-width="3"/>
+<text xml:space="preserve" x="750" y="345" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1c1e21" text-anchor="middle">if (!ignore) setState(…)</text>
+<text xml:space="preserve" x="750" y="390" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">non : la réponse est jetée</text>
+<text xml:space="preserve" x="20" y="345" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#525860" text-anchor="start">Le temps passe</text>
+<line x1="195" y1="337" x2="300" y2="337" stroke="#525860" stroke-width="4" marker-end="url(#rt-525860)"/>
+<text xml:space="preserve" x="500" y="465" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">À l'écran, rien ne change : le panneau n'est plus là.</text>
+</svg>

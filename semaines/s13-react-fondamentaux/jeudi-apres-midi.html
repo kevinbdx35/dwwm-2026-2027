@@ -1391,6 +1391,14 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : 10, 9, 8… jusqu’à 0, une seconde à la fois.</p>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-minuteries.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Le même compte, seconde par seconde : sans nettoyage, puis avec."><img src="img/s13-minuteries.svg" class="img-fluid figure-img" alt="Deux bandes, l'une au-dessus de l'autre, du départ à 3 secondes. En haut, sans nettoyage : les minuteries 1 et 2 sonnent toutes les deux à chaque seconde ; le compte affiche 10, puis 8, 6 et 4. En bas, avec nettoyage : la minuterie 1 est barrée, seule la 2 sonne ; le compte affiche 10, puis 9, 8 et 7. En dessous : « clearTimeout annule la minuterie 1 avant que la 2 démarre »."></a></p>
+<figcaption>Le même compte, seconde par seconde : sans nettoyage, puis avec.</figcaption>
+</figure>
+</div>
+<p>Le texte du schéma : sans nettoyage, deux minuteries sonnent à chaque seconde, et chacune enlève 1 : le compte affiche 10, 8, 6, 4. Avec le nettoyage, <code translate="no">clearTimeout</code> annule la minuterie 1 avant que la 2 démarre : une seule sonne, et le compte affiche 10, 9, 8, 7.</p>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : <code translate="no">setTimeout</code> ne sonne qu’une fois : pourquoi le compte descend-il jusqu’à 0 ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/effet/etape-3/GuidedTour.jsx</code>.</p>
 </div>
@@ -1420,7 +1428,7 @@ div.csl-indent {
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-effet-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="À 1280 px, pendant le compte"><img src="img/resultats/pas-a-pas-effet-1280.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 1280 pixels : le titre « Les musées », « Favoris : 1 », les boutons « Ajouter un favori » et « Masquer la visite », puis « La visite guidée commence dans 7 s »."></a></p>
+<p><a href="img/resultats/pas-a-pas-effet-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 1280 px, pendant le compte"><img src="img/resultats/pas-a-pas-effet-1280.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 1280 pixels : le titre « Les musées », « Favoris : 1 », les boutons « Ajouter un favori » et « Masquer la visite », puis « La visite guidée commence dans 7 s »."></a></p>
 <figcaption>À 1280 px, pendant le compte</figcaption>
 </figure>
 </div>
@@ -1501,7 +1509,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, l’onglet affiche « (2) Musée de Dinan » après deux clics, et vous savez répondre aux trois questions de l’étape 4.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/e1-titre-de-l-onglet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px, après deux clics"><img src="img/resultats/e1-titre-de-l-onglet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1-titre-de-l-onglet à 375 pixels : le titre « Mes favoris », puis, dans une carte, « Musée de Dinan : 2 favoris » et le bouton « Ajouter aux favoris ». L'onglet du navigateur, hors de la capture, affiche « (2) Musée de Dinan »." width="375"></a></p>
+<p><a href="img/resultats/e1-titre-de-l-onglet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px, après deux clics"><img src="img/resultats/e1-titre-de-l-onglet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1-titre-de-l-onglet à 375 pixels : le titre « Mes favoris », puis, dans une carte, « Musée de Dinan : 2 favoris » et le bouton « Ajouter aux favoris ». L'onglet du navigateur, hors de la capture, affiche « (2) Musée de Dinan »." width="375"></a></p>
 <figcaption>À 375 px, après deux clics</figcaption>
 </figure>
 </div>
@@ -1542,13 +1550,13 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="e1b, pendant le compte"><img src="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1b-visite-guidee-a-trous à 375 pixels : le titre « La visite guidée », puis, dans une carte, « La visite guidée commence dans 8 s »." width="375"></a></p>
+<p><a href="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="e1b, pendant le compte"><img src="img/resultats/e1b-visite-guidee-a-trous-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1b-visite-guidee-a-trous à 375 pixels : le titre « La visite guidée », puis, dans une carte, « La visite guidée commence dans 8 s »." width="375"></a></p>
 <figcaption><code translate="no">e1b</code>, pendant le compte</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/e1c-touche-echap-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="e1c, le panneau ouvert"><img src="img/resultats/e1c-touche-echap-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1c-touche-echap à 375 pixels : le titre « Le musée de Dinan », puis un panneau : « Plan d'accès », « Gare de Dinan, puis 10 minutes à pied. » et le bouton « Fermer »." width="375"></a></p>
+<p><a href="img/resultats/e1c-touche-echap-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="e1c, le panneau ouvert"><img src="img/resultats/e1c-touche-echap-375.webp" class="img-fluid figure-img" alt="Résultat attendu de e1c-touche-echap à 375 pixels : le titre « Le musée de Dinan », puis un panneau : « Plan d'accès », « Gare de Dinan, puis 10 minutes à pied. » et le bouton « Fermer »." width="375"></a></p>
 <figcaption><code translate="no">e1c</code>, le panneau ouvert</figcaption>
 </figure>
 </div>
@@ -1695,7 +1703,7 @@ div.csl-indent {
 <li><strong>Cas 3</strong> <code translate="no">Stopwatch</code> : le chrono continue après « Arrêter ».</li>
 <li><strong>Cas 4</strong> <code translate="no">SpotFilter</code> : deux rendus par recherche.</li>
 <li>À lire : <em>You Might Not Need an Effect</em>, en anglais.</li>
-<li><strong>Réussi si</strong> : <code translate="no">e2-effect-lab.defi.test.jsx</code>, 5 verts.</li>
+<li><strong>Réussi si</strong> : <code translate="no">e2-effect-lab.defi.test.jsx</code>, 4 verts.</li>
 </ul>
 <p><strong>Palier 3 : autonome.</strong> Durée indicative : 30 min ; ce qui n’est pas fini se termine dans le parcours d’autonomie. Même méthode : ESLint, le test, la cause, la fiche de <code translate="no">LAB.md</code>, un commit par cas.</p>
 <table class="caption-top table">

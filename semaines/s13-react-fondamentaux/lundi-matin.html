@@ -1254,7 +1254,47 @@ div.csl-indent {
 <li>Règle : chaque ligne gardée, vous savez l’expliquer.</li>
 </ul>
 <p><strong>Pourquoi.</strong> Les entreprises utilisent des assistants d’IA ; le jury, lui, vous demandera de défendre votre propre code. Le palier 2a apprend à profiter de l’assistant sans perdre la main.</p>
-<p><strong>Définition.</strong> Au palier 1, <a href="../../ressources/lexique.html#t-ia-tutrice">CS50.ai</a> vous aidait à comprendre ; au palier 2a, Copilot répond à vos questions dans le chat de VS Code : il peut expliquer, relire votre code, proposer des cas de test ou des données de test, critiquer une solution, et montrer un extrait de code. Cet extrait, vous le <strong>retapez</strong> vous-même en le comprenant : pas de copier-coller d’une fonctionnalité. L’autocomplétion en ligne (les propositions grisées pendant la frappe) reste désactivée, et le <a href="../../ressources/lexique.html#t-mode-agent">mode agent</a> (Copilot qui modifie vos fichiers) attend le palier 2b, en semaine 16. Obligatoire : relire, tester et comprendre tout code proposé avant de le commiter, en particulier ce qui touche à la sécurité, et vérifier que chaque paquet proposé existe vraiment (c’est le sujet de la veille de vendredi). En revue de code, le formateur peut vous demander d’expliquer n’importe quelle ligne <span class="citation" data-cites="charte-ia-dwwm-2026">(<a href="#ref-charte-ia-dwwm-2026" role="doc-biblioref">Formation DWWM 2026-2027 2026</a>)</span>. Copilot est désactivé pendant les ECF et devant le jury ; CS50.ai reste disponible pour se faire expliquer une notion.</p>
+<p><strong>Définition.</strong> Au palier 1, <a href="../../ressources/lexique.html#t-ia-tutrice">CS50.ai</a> vous aidait à comprendre ; au palier 2a, Copilot répond à vos questions dans le chat de VS Code, et c’est vous qui écrivez le code. L’autocomplétion en ligne (les propositions grisées pendant la frappe) reste désactivée, et le <a href="../../ressources/lexique.html#t-mode-agent">mode agent</a> (Copilot qui modifie vos fichiers) attend le palier 2b, en semaine 16. Obligatoire : relire, tester et comprendre tout code proposé avant de le commiter, en particulier ce qui touche à la sécurité. En revue de code, le formateur peut vous demander d’expliquer n’importe quelle ligne <span class="citation" data-cites="charte-ia-dwwm-2026">(<a href="#ref-charte-ia-dwwm-2026" role="doc-biblioref">Formation DWWM 2026-2027 2026</a>)</span>. Copilot est désactivé pendant les ECF et devant le jury ; CS50.ai reste disponible pour se faire expliquer une notion.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="IA autorisée">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>IA autorisée
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Copilot en mode question : l’IA et vous.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ce que vous pouvez confier à l’IA (Copilot Chat)</th>
+<th>Ce que vous faites vous-même</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Expliquer une notion ou un message d’erreur</td>
+<td>Écrire le code ; un extrait se retape, en le comprenant</td>
+</tr>
+<tr class="even">
+<td>Relire votre code, critiquer une solution</td>
+<td>Décider de ce que vous gardez, et savoir l’expliquer</td>
+</tr>
+<tr class="odd">
+<td>Proposer des cas de test ou des données de test</td>
+<td>Écrire les tests, les lancer, lire le résultat</td>
+</tr>
+</tbody>
+</table>
+<p>Avant d’installer un paquet proposé, vérifiez qu’il existe (c’est le sujet de la veille de vendredi). Les pages blanches restent toujours sans IA <span class="citation" data-cites="charte-ia-dwwm-2026">(<a href="#ref-charte-ia-dwwm-2026" role="doc-biblioref">Formation DWWM 2026-2027 2026</a>)</span>.</p>
+</div>
+</div>
 </section>
 <section id="activer-copilot-15-min" class="level3">
 <h3 class="anchored" data-anchor-id="activer-copilot-15-min">Activer Copilot (15 min)</h3>
@@ -1375,6 +1415,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : un test rouge, et la ligne <code translate="no">AssertionError: expected '&amp;amp;lt;' to be '&amp;lt;'</code>. Le défaut est <strong>prouvé</strong> : ce n’est plus une impression.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi écrire le test <strong>avant</strong> de corriger la fonction, et pas après ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/loupe/etape-2/escape-html.spec.js</code> dans <code translate="no">pas-a-pas-loupe</code>.</p>
 </div>
@@ -1562,7 +1603,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run l2-les-horaires.test.js</code> affiche <code translate="no">Tests  3 passed (3)</code>, et la grille est remplie.</p>
 <p><strong>Trois indices pour <code translate="no">l2-les-horaires</code></strong>, du plus léger au plus complet. Ouvrez-les un par un : après chaque indice, essayez de nouveau avant d’ouvrir le suivant.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 1 — l'idée">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1571,14 +1612,14 @@ div.csl-indent {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Trois défauts : à l’heure de fermeture, le musée est fermé (<code translate="no">&lt;</code>, pas <code translate="no">&lt;=</code>) ; un jour fermé (<code translate="no">hours</code> vaut <code translate="no">null</code>) fait planter <code translate="no">hours.open</code> ; une heure mal écrite (<code translate="no">'9:30'</code>) n’est pas refusée. Chaque défaut se corrige par une ligne ou un <code translate="no">if</code>.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 2 — le squelette">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1587,7 +1628,7 @@ div.csl-indent {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isOpenAt</span>(hours<span class="op">,</span> time) {</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// si time n'est pas un texte de 5 caractères avec ':' au milieu : TypeError</span></span>
@@ -1598,7 +1639,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Indice 3 — la solution, moins une ligne">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1607,7 +1648,7 @@ div.csl-indent {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" translate="no"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isOpenAt</span>(hours<span class="op">,</span> time) {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="kw">typeof</span> time <span class="op">!==</span> <span class="st">'string'</span> <span class="op">||</span> time<span class="op">.</span><span class="at">length</span> <span class="op">!==</span> <span class="dv">5</span> <span class="op">||</span> time[<span class="dv">2</span>] <span class="op">!==</span> <span class="st">':'</span>) {</span>

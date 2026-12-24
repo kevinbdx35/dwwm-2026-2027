@@ -401,6 +401,17 @@ Kevin Bardoux
 <span id="cb5-8"><a aria-label="8"></a>  <span class="co">// Une liste vide : un message, pas de liste vide</span></span>
 <span id="cb5-9"><a aria-label="9"></a>  <span class="cf">if</span> (state<span class="op">.</span><span class="at">museums</span><span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return </span><span class="kw">&lt;p&gt;</span>Aucun musée.<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
+<section id="la-réponse-arrive-trop-tard" class="slide level3">
+<h3>La réponse arrive trop tard</h3>
+<div class="schema-diapo" style="--h: 490px">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/s13-reponse-tardive.svg" alt="Une ligne de temps, de gauche à droite. 1. Le panneau apparaît : load() part, ignore vaut false. 2. On masque le panneau : React nettoie, ignore passe à true, la demande est toujours en route. 3. La réponse arrive : if (!ignore) répond non, la réponse est jetée. En bas : « À l'écran, rien ne change : le panneau n'est plus là »."></p>
+<figcaption>Le panneau est masqué avant la réponse : ignore vaut true, la réponse est jetée.</figcaption>
+</figure>
+</div>
+</div>
+</section>
 <section id="apport-chainage-optionnel" class="slide level3">
 <h3>Des données incomplètes : <code translate="no">?.</code> (5 min)</h3>
 <ul>

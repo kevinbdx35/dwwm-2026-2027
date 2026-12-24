@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 485" width="1000" height="485" role="img" aria-labelledby="ac-t ac-d">
+<title id="ac-t">L&#x27;arbre de React, l&#x27;arbre de la page</title>
+<desc id="ac-d">À gauche, ce que vous écrivez : App contient un fragment, qui contient un h1 et deux fois MuseumCard. À droite, ce que contient la page : un div d&#x27;identifiant root, qui contient directement un h1 et deux article. En bas : ni App, ni MuseumCard, ni le fragment ne sont dans la page.</desc>
+<rect width="1000" height="485" fill="#ffffff"/>
+<rect x="15" y="15" width="570" height="400" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="300" y="52" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Ce que vous écrivez</text>
+<rect x="605" y="15" width="380" height="400" rx="10" fill="#f6f7f9" stroke="#525860" stroke-width="3"/>
+<text xml:space="preserve" x="795" y="52" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Ce que contient la page</text>
+<rect x="200" y="75" width="200" height="56" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="300" y="112" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1f5fbf" text-anchor="middle">App</text>
+<line x1="300" y1="131" x2="300" y2="163" stroke="#525860" stroke-width="4"/>
+<rect x="200" y="165" width="200" height="56" rx="10" fill="#ffffff" stroke="#525860" stroke-width="3" stroke-dasharray="8 6"/>
+<text xml:space="preserve" x="300" y="202" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#525860" text-anchor="middle">&lt;&gt; … &lt;/&gt;</text>
+<line x1="300" y1="221" x2="75" y2="283" stroke="#525860" stroke-width="4"/>
+<line x1="300" y1="221" x2="245" y2="283" stroke="#525860" stroke-width="4"/>
+<line x1="300" y1="221" x2="470" y2="283" stroke="#525860" stroke-width="4"/>
+<rect x="30" y="285" width="90" height="56" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="75" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">h1</text>
+<rect x="138" y="285" width="212" height="56" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="244" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1f5fbf" text-anchor="middle">MuseumCard</text>
+<rect x="365" y="285" width="212" height="56" rx="10" fill="#eef4fc" stroke="#1f5fbf" stroke-width="3"/>
+<text xml:space="preserve" x="471" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#1f5fbf" text-anchor="middle">MuseumCard</text>
+<text xml:space="preserve" x="300" y="390" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#1f5fbf" text-anchor="middle">un composant, écrit deux fois</text>
+<rect x="675" y="165" width="240" height="56" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="795" y="202" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">div id="root"</text>
+<line x1="795" y1="221" x2="665" y2="283" stroke="#525860" stroke-width="4"/>
+<line x1="795" y1="221" x2="772" y2="283" stroke="#525860" stroke-width="4"/>
+<line x1="795" y1="221" x2="905" y2="283" stroke="#525860" stroke-width="4"/>
+<rect x="625" y="285" width="80" height="56" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="665" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">h1</text>
+<rect x="715" y="285" width="122" height="56" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="776" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">article</text>
+<rect x="849" y="285" width="122" height="56" rx="10" fill="#eef8f1" stroke="#17703a" stroke-width="3"/>
+<text xml:space="preserve" x="910" y="322" font-size="24" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, Consolas, monospace" fill="#17703a" text-anchor="middle">article</text>
+<text xml:space="preserve" x="795" y="390" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" fill="#17703a" text-anchor="middle">des balises HTML</text>
+<text xml:space="preserve" x="500" y="462" font-size="24" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, Verdana, sans-serif" font-weight="bold" fill="#1c1e21" text-anchor="middle">Ni App, ni MuseumCard, ni le fragment &lt;&gt; &lt;/&gt; ne sont dans la page.</text>
+</svg>

@@ -1407,6 +1407,7 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : « Chargement des musées… », puis, une seconde plus tard, la liste de trois musées. Ajoutez <code translate="no">?erreur</code> à la fin de l’adresse et rechargez : « Chargement des musées… » ne part plus, et la console affiche une erreur rouge, <code translate="no">Uncaught (in promise)</code>.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi ne pas appeler <code translate="no">load()</code> directement dans le composant, sans effet ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-2/MuseumsPanel.jsx</code>.</p>
 </div>
@@ -1477,6 +1478,13 @@ div.csl-indent {
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : la même page qu’à l’étape 3, avec et sans <code translate="no">?erreur</code>. Le drapeau ne change rien quand tout va bien : il protège du cas où le composant disparaît avant la réponse (c’est le palier 3 de ce matin, la réponse périmée).</p>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-reponse-tardive.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Le panneau est masqué avant la réponse : ignore vaut true, la réponse est jetée."><img src="img/s13-reponse-tardive.svg" class="img-fluid figure-img" alt="Une ligne de temps, de gauche à droite. 1. Le panneau apparaît : load() part, ignore vaut false. 2. On masque le panneau : React nettoie, ignore passe à true, la demande est toujours en route. 3. La réponse arrive : if (!ignore) répond non, la réponse est jetée. En bas : « À l'écran, rien ne change : le panneau n'est plus là »."></a></p>
+<figcaption>Le panneau est masqué avant la réponse : ignore vaut true, la réponse est jetée.</figcaption>
+</figure>
+</div>
+<p>Le texte du schéma : 1. le panneau apparaît, <code translate="no">load()</code> part, <code translate="no">ignore</code> vaut <code translate="no">false</code> ; 2. on masque le panneau avant la réponse : React exécute le nettoyage, <code translate="no">ignore</code> passe à <code translate="no">true</code>, mais la demande est toujours en route ; 3. la réponse arrive : <code translate="no">if (!ignore)</code> répond non, la réponse est jetée. À l’écran, rien ne change : le panneau n’est plus là.</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-4/MuseumsPanel.jsx</code>.</p>
 </div>
@@ -1496,17 +1504,18 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-chargement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="La liste, à 375 px"><img src="img/resultats/pas-a-pas-chargement-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 375 pixels : le titre « Les musées », puis une liste à puces : Musée de Dinan, Musée breton, Musée de la pêche." width="375"></a></p>
+<p><a href="img/resultats/pas-a-pas-chargement-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="La liste, à 375 px"><img src="img/resultats/pas-a-pas-chargement-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas à 375 pixels : le titre « Les musées », puis une liste à puces : Musée de Dinan, Musée breton, Musée de la pêche." width="375"></a></p>
 <figcaption>La liste, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Avec ?erreur, à 375 px"><img src="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas avec ?erreur à 375 pixels : le titre « Les musées », puis « Impossible de charger les musées. »." width="375"></a></p>
+<p><a href="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Avec ?erreur, à 375 px"><img src="img/resultats/pas-a-pas-chargement-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu du pas à pas avec ?erreur à 375 pixels : le titre « Les musées », puis « Impossible de charger les musées. »." width="375"></a></p>
 <figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
 </figure>
 </div>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi l’état commence-t-il à <code translate="no">loading</code>, et pas à une liste vide ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/chargement/etape-5/MuseumsPanel.jsx</code>.</p>
 </div>
@@ -1524,7 +1533,7 @@ div.csl-indent {
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Le squelette, à 375 px"><img src="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="img-fluid figure-img" alt="Résultat attendu de la variante 2 à 375 pixels : le titre « Les musées », puis trois barres grises, une par musée à venir, à la place de la liste." width="375"></a></p>
+<p><a href="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Le squelette, à 375 px"><img src="img/resultats/pas-a-pas-chargement-squelette-375.webp" class="img-fluid figure-img" alt="Résultat attendu de la variante 2 à 375 pixels : le titre « Les musées », puis trois barres grises, une par musée à venir, à la place de la liste." width="375"></a></p>
 <figcaption>Le squelette, à 375 px</figcaption>
 </figure>
 </div>
@@ -1551,7 +1560,7 @@ div.csl-indent {
 <div class="schema-diapo" style="--h: 520px">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/s13-chainage-optionnel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Trois cas : contact présent, le téléphone ; contact absent avec ?. et ??, le texte de secours ; contact absent sans ?., une TypeError."><img src="img/s13-chainage-optionnel.svg" class="img-fluid figure-img" alt="Trois lignes, de gauche à droite : les données, le code, la page. Ligne 1 : contact présent, avec 02 96 39 45 20 ; contact?.phone ; la page affiche 02 96 39 45 20. Ligne 2 : contact absent (undefined) ; ?. s'arrête et donne undefined, puis ?? donne le texte de secours ; la page affiche « Téléphone non communiqué ». Ligne 3, en rouge : contact absent ; contact.phone, sans ?. ; TypeError, la page plante."></a></p>
+<p><a href="img/s13-chainage-optionnel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Trois cas : contact présent, le téléphone ; contact absent avec ?. et ??, le texte de secours ; contact absent sans ?., une TypeError."><img src="img/s13-chainage-optionnel.svg" class="img-fluid figure-img" alt="Trois lignes, de gauche à droite : les données, le code, la page. Ligne 1 : contact présent, avec 02 96 39 45 20 ; contact?.phone ; la page affiche 02 96 39 45 20. Ligne 2 : contact absent (undefined) ; ?. s'arrête et donne undefined, puis ?? donne le texte de secours ; la page affiche « Téléphone non communiqué ». Ligne 3, en rouge : contact absent ; contact.phone, sans ?. ; TypeError, la page plante."></a></p>
 <figcaption>Trois cas : contact présent, le téléphone ; contact absent avec ?. et ??, le texte de secours ; contact absent sans ?., une TypeError.</figcaption>
 </figure>
 </div>
@@ -1679,19 +1688,19 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f1-fiche-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="La fiche, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « 02 96 39 45 20 »." width="375"></a></p>
+<p><a href="img/resultats/f1-fiche-d-un-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="La fiche, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « 02 96 39 45 20 »." width="375"></a></p>
 <figcaption>La fiche, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Avec ?erreur, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?erreur à 375 pixels : le titre « La fiche du jour », puis « Impossible de charger ce musée. »." width="375"></a></p>
+<p><a href="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Avec ?erreur, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?erreur à 375 pixels : le titre « La fiche du jour », puis « Impossible de charger ce musée. »." width="375"></a></p>
 <figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Avec ?incomplet, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?incomplet à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « Téléphone non communiqué »." width="375"></a></p>
+<p><a href="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Avec ?incomplet, à 375 px"><img src="img/resultats/f1-fiche-d-un-musee-incomplet-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1-fiche-d-un-musee avec ?incomplet à 375 pixels : le titre « La fiche du jour », puis une carte : « Musée de Dinan », « Dinan », « Téléphone non communiqué »." width="375"></a></p>
 <figcaption>Avec <code translate="no">?incomplet</code>, à 375 px</figcaption>
 </figure>
 </div>
@@ -1733,13 +1742,13 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f1b-horaires-charges-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="f1b, à 375 px"><img src="img/resultats/f1b-horaires-charges-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1b-horaires-charges à 375 pixels : le titre « Les horaires du musée », puis, dans une carte, deux lignes : « lundi : fermé », « du mardi au dimanche : 10 h - 18 h »." width="375"></a></p>
+<p><a href="img/resultats/f1b-horaires-charges-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="f1b, à 375 px"><img src="img/resultats/f1b-horaires-charges-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1b-horaires-charges à 375 pixels : le titre « Les horaires du musée », puis, dans une carte, deux lignes : « lundi : fermé », « du mardi au dimanche : 10 h - 18 h »." width="375"></a></p>
 <figcaption><code translate="no">f1b</code>, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f1c-expositions-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="f1c, à 375 px"><img src="img/resultats/f1c-expositions-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1c-expositions à 375 pixels : le titre « Les expositions du moment », puis, dans une carte, deux expositions : « Les bateaux de pêche », « Un siècle de costumes bretons »." width="375"></a></p>
+<p><a href="img/resultats/f1c-expositions-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="f1c, à 375 px"><img src="img/resultats/f1c-expositions-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f1c-expositions à 375 pixels : le titre « Les expositions du moment », puis, dans une carte, deux expositions : « Les bateaux de pêche », « Un siècle de costumes bretons »." width="375"></a></p>
 <figcaption><code translate="no">f1c</code>, à 375 px</figcaption>
 </figure>
 </div>
@@ -1781,13 +1790,13 @@ div.csl-indent {
 <div class="grille-visuels">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f2-reessayer-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="La liste, à 375 px"><img src="img/resultats/f2-reessayer-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer à 375 pixels : le titre « Les stages du club », puis, dans une carte, trois stages : « Initiation catamaran - 2027-06-05 », « Perfectionnement planche à voile - 2027-06-12 », « Croisière côtière - 2027-06-19 »." width="375"></a></p>
+<p><a href="img/resultats/f2-reessayer-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="La liste, à 375 px"><img src="img/resultats/f2-reessayer-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer à 375 pixels : le titre « Les stages du club », puis, dans une carte, trois stages : « Initiation catamaran - 2027-06-05 », « Perfectionnement planche à voile - 2027-06-12 », « Croisière côtière - 2027-06-19 »." width="375"></a></p>
 <figcaption>La liste, à 375 px</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f2-reessayer-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Avec ?erreur, à 375 px"><img src="img/resultats/f2-reessayer-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer avec ?erreur à 375 pixels : le titre « Les stages du club », puis, dans une carte, « Impossible de charger les stages. » et le bouton « Réessayer »." width="375"></a></p>
+<p><a href="img/resultats/f2-reessayer-erreur-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Avec ?erreur, à 375 px"><img src="img/resultats/f2-reessayer-erreur-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f2-reessayer avec ?erreur à 375 pixels : le titre « Les stages du club », puis, dans une carte, « Impossible de charger les stages. » et le bouton « Réessayer »." width="375"></a></p>
 <figcaption>Avec <code translate="no">?erreur</code>, à 375 px</figcaption>
 </figure>
 </div>
@@ -1899,7 +1908,7 @@ div.csl-indent {
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run f3-reponse-perimee.defi.test.jsx</code> affiche <code translate="no">Tests  5 passed (5)</code>, et la page garde la météo de Guidel.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/f3-reponse-perimee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="À 375 px, Guidel choisi après La Torche"><img src="img/resultats/f3-reponse-perimee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f3-reponse-perimee à 375 pixels : le titre « La météo du spot », le menu « Spot » sur « Guidel », puis, dans une carte, « Vent : 8 noeuds - Houle : 0,8 m » : la réponse de La Torche, arrivée après, a été ignorée." width="375"></a></p>
+<p><a href="img/resultats/f3-reponse-perimee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="À 375 px, Guidel choisi après La Torche"><img src="img/resultats/f3-reponse-perimee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de f3-reponse-perimee à 375 pixels : le titre « La météo du spot », le menu « Spot » sur « Guidel », puis, dans une carte, « Vent : 8 noeuds - Houle : 0,8 m » : la réponse de La Torche, arrivée après, a été ignorée." width="375"></a></p>
 <figcaption>À 375 px, Guidel choisi après La Torche</figcaption>
 </figure>
 </div>

@@ -1333,6 +1333,7 @@ $ npm run dev
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : la page n’affiche plus que le titre « Les musées de Bretagne », sans avoir été rechargée. Les couleurs du modèle (le fichier <code translate="no">index.css</code>) restent : c’est normal.</p>
 </div>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi la page a-t-elle changé, alors que vous n’avez pas touché à <code translate="no">index.html</code> ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez <code translate="no">rattrapage/composants/etape-2/src/App.jsx</code> dans <code translate="no">bac-a-sable-react/src/</code>.</p>
 </div>
@@ -1422,6 +1423,14 @@ $ npm run dev
 <div class="encadre-voir">
 <p><strong>Vous devez voir</strong> : le titre, puis deux cartes « musée de Dinan » identiques, avec un filet bleu à gauche. Dans <em>Éléments</em> : le <code translate="no">h1</code> et les deux <code translate="no">article</code> sont directement dans <code translate="no">&lt;div id="root"&gt;</code>, sans balise autour : le fragment n’ajoute rien.</p>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/s13-arbre-composants.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="L’arbre des composants, et ce que la page contient vraiment."><img src="img/s13-arbre-composants.svg" class="img-fluid figure-img" alt="Deux arbres côte à côte. À gauche, « Ce que vous écrivez » : App contient un fragment, qui contient un h1 et deux fois MuseumCard. À droite, « Ce que contient la page » : un div d'identifiant root, qui contient directement un h1 et deux article. En bas : « Ni App, ni MuseumCard, ni le fragment ne sont dans la page »."></a></p>
+<figcaption>L’arbre des composants, et ce que la page contient vraiment.</figcaption>
+</figure>
+</div>
+<p>Le texte du schéma : à gauche, ce que vous écrivez : <code translate="no">App</code> contient un fragment, qui contient un <code translate="no">h1</code> et deux <code translate="no">MuseumCard</code>. À droite, ce que contient la page : <code translate="no">&lt;div id="root"&gt;</code> contient directement un <code translate="no">h1</code> et deux <code translate="no">article</code>. Ni <code translate="no">App</code>, ni <code translate="no">MuseumCard</code>, ni le fragment ne sont dans la page : React n’y met que les balises HTML qu’ils renvoient.</p>
+<p><strong>Expliquez avec vos mots</strong> (par écrit, pour vous, 1 minute) : pourquoi un composant ne peut-il renvoyer qu’un seul élément parent ?</p>
 <div class="encadre-perdu">
 <p><em>Perdu ?</em> Copiez les trois fichiers de <code translate="no">rattrapage/composants/etape-4/src/</code>.</p>
 </div>
@@ -1476,7 +1485,7 @@ $ npm run dev
 <p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, la page ressemble à la capture, et vous avez répondu aux trois questions.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/c1-la-carte-du-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="À 375 px"><img src="img/resultats/c1-la-carte-du-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1-la-carte-du-musee à 375 pixels : une carte blanche avec un filet bleu à gauche ; le titre « Maison des marées », puis « Ville : Concarneau » et « Tél. 02 61 91 10 20 »." width="375"></a></p>
+<p><a href="img/resultats/c1-la-carte-du-musee-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px"><img src="img/resultats/c1-la-carte-du-musee-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1-la-carte-du-musee à 375 pixels : une carte blanche avec un filet bleu à gauche ; le titre « Maison des marées », puis « Ville : Concarneau » et « Tél. 02 61 91 10 20 »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
@@ -1513,7 +1522,7 @@ $ npm run dev
 <p><strong>Réussi si</strong> : <code translate="no">Tests  3 passed (3)</code>, et la page affiche « Horaires », « Ouvert de 10 h à 18 h », « Fermé le lundi ».</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/c1b-remettre-dans-l-ordre-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="À 375 px"><img src="img/resultats/c1b-remettre-dans-l-ordre-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1b-remettre-dans-l-ordre à 375 pixels : le titre « musée de Dinan », puis une carte « Horaires », avec « Ouvert de 10 h à 18 h » et « Fermé le lundi »." width="375"></a></p>
+<p><a href="img/resultats/c1b-remettre-dans-l-ordre-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px"><img src="img/resultats/c1b-remettre-dans-l-ordre-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1b-remettre-dans-l-ordre à 375 pixels : le titre « musée de Dinan », puis une carte « Horaires », avec « Ouvert de 10 h à 18 h » et « Fermé le lundi »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div></li>
@@ -1521,7 +1530,7 @@ $ npm run dev
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run c1c-le-bandeau.test.jsx</code> affiche <code translate="no">Tests  3 passed (3)</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/c1c-le-bandeau-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="À 375 px"><img src="img/resultats/c1c-le-bandeau-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1c-le-bandeau à 375 pixels : un bandeau bleu avec le titre « Musées de Bretagne » en blanc, puis le slogan « 34 musées de France, de Dinan à Vannes »." width="375"></a></p>
+<p><a href="img/resultats/c1c-le-bandeau-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 375 px"><img src="img/resultats/c1c-le-bandeau-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c1c-le-bandeau à 375 pixels : un bandeau bleu avec le titre « Musées de Bretagne » en blanc, puis le slogan « 34 musées de France, de Dinan à Vannes »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div></li>
@@ -1563,7 +1572,7 @@ $ npm run dev
 <p><strong>Réussi si</strong> : <code translate="no">Tests  5 passed (5)</code>, et la page ressemble à la capture, pictogramme compris.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/c2-de-html-a-jsx-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="À 1280 px"><img src="img/resultats/c2-de-html-a-jsx-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de c2-de-html-a-jsx à 1280 pixels : une carte centrée, avec un pictogramme de musée bleu ; le titre « musée des beaux-arts » ; « Quimper (Finistère) » en bleu et en gras ; « Domaines : Arts décoratifs, Art moderne et contemporain, Beaux-arts » ; l'étiquette « Votre avis sur ce musée » et une zone de texte ; le lien « Voir sur la carte »."></a></p>
+<p><a href="img/resultats/c2-de-html-a-jsx-1280.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 1280 px"><img src="img/resultats/c2-de-html-a-jsx-1280.webp" class="img-fluid figure-img" alt="Résultat attendu de c2-de-html-a-jsx à 1280 pixels : une carte centrée, avec un pictogramme de musée bleu ; le titre « musée des beaux-arts » ; « Quimper (Finistère) » en bleu et en gras ; « Domaines : Arts décoratifs, Art moderne et contemporain, Beaux-arts » ; l'étiquette « Votre avis sur ce musée » et une zone de texte ; le lien « Voir sur la carte »."></a></p>
 <figcaption>À 1280 px</figcaption>
 </figure>
 </div>
@@ -1672,7 +1681,7 @@ $ npm run dev
 <p><strong>Réussi si</strong> : <code translate="no">npx vitest run c2b-deux-fichiers.test.jsx</code> affiche <code translate="no">Tests  4 passed (4)</code>, et la page ressemble à la capture.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/resultats/c2b-deux-fichiers-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="À 375 px"><img src="img/resultats/c2b-deux-fichiers-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c2b-deux-fichiers à 375 pixels : le titre « musée de Dinan », le paragraphe « Archéologie, beaux-arts, ethnologie et histoire. », puis une carte « Préparer sa visite » avec « Plein tarif : 5 € », « Tarif réduit : 3 € » et un bouton « Réserver »." width="375"></a></p>
+<p><a href="img/resultats/c2b-deux-fichiers-375.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="À 375 px"><img src="img/resultats/c2b-deux-fichiers-375.webp" class="img-fluid figure-img" alt="Résultat attendu de c2b-deux-fichiers à 375 pixels : le titre « musée de Dinan », le paragraphe « Archéologie, beaux-arts, ethnologie et histoire. », puis une carte « Préparer sa visite » avec « Plein tarif : 5 € », « Tarif réduit : 3 € » et un bouton « Réserver »." width="375"></a></p>
 <figcaption>À 375 px</figcaption>
 </figure>
 </div>
