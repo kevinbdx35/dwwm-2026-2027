@@ -103,6 +103,8 @@ div.csl-indent {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-e8e58643e884b90215ec2fb950234ecd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/video-cours-1.0.0/video-cours.js"></script>
+<link href="../../site_libs/quarto-contrib/video-cours-1.0.0/video-cours.css" rel="stylesheet">
 <script src="../../site_libs/quarto-contrib/kbd/kbd.js"></script>
 <link href="../../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
@@ -1211,6 +1213,14 @@ div.csl-indent {
 </section>
 <section id="apport-1-versionner-les-trois-zones-de-git-10-min" class="level3">
 <h3 class="anchored" data-anchor-id="apport-1-versionner-les-trois-zones-de-git-10-min">Apport 1 — Versionner : les trois zones de Git (10 min)</h3>
+<div class="video-cours">
+<div class="video-cours-cadre">
+<a href="https://www.youtube.com/watch?v=LdSkD0Ce2BA" class="video-cours-lecture" data-video="LdSkD0Ce2BA" data-titre="Git : add, commit, push"><img src="../../ressources/img/code-en-scene/LdSkD0Ce2BA.webp" class="nolightbox" loading="lazy" width="1280" height="720"><span class="video-cours-nom">Lire la vidéo : Git : add, commit, push (1 min 33)</span></a>
+</div>
+<div class="video-cours-note">
+En lançant la vidéo, vous chargez un contenu de YouTube. <a href="https://www.youtube.com/watch?v=LdSkD0Ce2BA" rel="noopener" aria-label="Voir sur YouTube : Git : add, commit, push" target="_blank">Voir sur YouTube</a>
+</div>
+</div>
 <p><strong>Pourquoi.</strong> Garder l’historique de chaque étape d’un projet, revenir en arrière après une erreur, travailler à plusieurs sans s’écraser : c’est le rôle d’un gestionnaire de versions. Le référentiel attend l’usage d’un outil de type Git <span class="citation" data-cites="reac-dwwm-2023">(<a href="#ref-reac-dwwm-2023" role="doc-biblioref">Ministère du Travail 2023</a>)</span> ; Git fait partie des outils obligatoires de la formation.</p>
 <p><strong>Définition.</strong> Un gestionnaire de versions enregistre l’évolution d’un ensemble de fichiers au cours du temps, pour pouvoir rappeler une version antérieure <span class="citation" data-cites="progit-gestion-version">(<a href="#ref-progit-gestion-version" role="doc-biblioref">Scott Chacon et Ben Straub, s.&nbsp;d.-a</a>)</span>. Git range vos fichiers dans trois zones : le <strong>répertoire de travail</strong> (vos fichiers, tels que vous les modifiez), l’<strong><a href="../../ressources/lexique.html#t-index-git">index</a></strong> (ce que vous préparez pour le prochain commit, avec <code translate="no">git add</code>) et le <strong>dépôt</strong> (l’historique des commits enregistrés, avec <code translate="no">git commit</code>) <span class="citation" data-cites="progit-enregistrer">(<a href="#ref-progit-enregistrer" role="doc-biblioref">Scott Chacon et Ben Straub, s.&nbsp;d.-c</a>)</span>. Un <strong>commit</strong> est une photo enregistrée de vos fichiers, avec un message.</p>
 <div class="cell" data-layout-align="default">

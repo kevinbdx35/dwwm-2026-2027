@@ -1,0 +1,48 @@
+/* Raccourci {{< video-cours … >}} : image de la vidéo hébergée avec le site, format 16:9, 720 px au plus ;
+   le lecteur YouTube n'est chargé qu'au clic (_filtres/video-cours.js). */
+.video-cours { max-width: 720px; margin: 1.25rem 0; }
+.video-cours-cadre {
+  overflow: hidden;
+  border: 2px solid var(--t-border, #5b6770);
+  border-radius: var(--t-radius, 6px);
+  background: #111;
+}
+/* L'image et, dessous, la barre « Lire la vidéo » : un seul bouton (un lien sans JavaScript). */
+.video-cours-lecture {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.video-cours-lecture img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.video-cours-nom {
+  position: relative;
+  display: block;
+  padding: 0.7rem 1rem 0.7rem 2.6rem;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* Triangle « lecture », dessiné en CSS. */
+.video-cours-nom::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  border-style: solid;
+  border-width: 0.45rem 0 0.45rem 0.75rem;
+  border-color: transparent transparent transparent #fff;
+}
+.video-cours-lecture:hover .video-cours-nom, .video-cours-lecture:focus-visible .video-cours-nom { text-decoration: underline; }
+.video-cours-lecture:focus-visible { outline: 4px solid var(--t-focus, #ffbf47); outline-offset: -4px; }
+.video-cours-lecteur { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.video-cours-lecteur:focus-visible { outline: 4px solid var(--t-focus, #ffbf47); outline-offset: -4px; }
+.video-cours-note { margin: 0.4rem 0 0; color: var(--t-muted, #4a545c); font-size: 0.95rem; }
