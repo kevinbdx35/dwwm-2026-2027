@@ -1,0 +1,383 @@
+/* Le défi de la semaine 14 - Grève et Bitume, la boutique : la feuille de style. */
+
+/* Fourni : Archivo, la police du texte, dans public/fonts */
+@font-face {
+  font-family: "Archivo";
+  src: url("../../../../../../../..fonts/Archivo-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Fourni : Archivo Large, le même fichier, en version élargie, pour les titres. */
+/* font-stretch: 125% élargit les lettres (page MDN de font-stretch). */
+@font-face {
+  font-family: "Archivo Large";
+  src: url("../../../../../../../..fonts/Archivo-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 125%;
+  font-display: swap;
+}
+
+/* Fourni : JetBrains Mono, la police des prix et des étiquettes */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../../../../../../..fonts/JetBrainsMono-Variable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Fourni : les couleurs, les espaces, la bordure et l'ombre du guide de style */
+:root {
+  --couleur-fond: #eeeeea;
+  --couleur-blanc: #fbfbf9;
+  --couleur-noir: #111111;
+  --couleur-gris: #55554f;
+  --couleur-fluo: #e2ff3d;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --bordure: 3px solid var(--couleur-noir);
+  /* Une ombre dure, décalée de 6 px vers la droite et vers le bas */
+  --ombre: 6px 6px 0 var(--couleur-noir);
+}
+
+/* Fourni (palier 2) : le bouton et le menu sur un téléphone. */
+/* Le menu fermé est caché, transparent et remonté de 8 px ; ouvert */
+/* (classe menu-ouvert), il descend à sa place en 200 ms. */
+.entete {
+  position: relative;
+}
+
+.bouton-menu {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--couleur-blanc);
+  background: var(--couleur-noir);
+  border: 3px solid var(--couleur-blanc);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.bouton-menu:focus-visible {
+  outline: 3px solid var(--couleur-fluo);
+  outline-offset: 3px;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--espace-moyen);
+  list-style: none;
+  background: var(--couleur-noir);
+  border-bottom: 6px solid var(--couleur-fluo);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out, visibility 200ms;
+}
+
+.menu-ouvert {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu a {
+  display: block;
+  padding: var(--espace-petit) 0;
+  font-family: "Archivo Large", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--couleur-blanc);
+  text-decoration: none;
+}
+
+/* Le lien de la page en cours a la classe active */
+.menu a.active,
+.menu a:hover {
+  color: var(--couleur-fluo);
+}
+
+.menu a:focus-visible {
+  outline: 3px solid var(--couleur-fluo);
+  outline-offset: 3px;
+}
+
+/* Mouvement réduit : le menu apparaît en fondu, sans glisser */
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    transform: none;
+    transition: opacity 150ms ease-out, visibility 150ms;
+  }
+}
+
+/* A partir de 48rem : pas de bouton, le menu toujours visible, en ligne */
+@media (min-width: 48rem) {
+  .bouton-menu {
+    display: none;
+  }
+
+  .menu {
+    position: static;
+    display: flex;
+    gap: var(--espace-grand);
+    padding: 0;
+    background: none;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .menu a {
+    font-size: 1rem;
+  }
+}
+
+/* Palier 1 : écrivez vos règles sous cette ligne, une étape à la fois. */
+
+/* La page : la police, les couleurs */
+body {
+  /* Archivo, sinon la police du système */
+  font-family: "Archivo", sans-serif;
+  /* Un interligne confortable */
+  line-height: 1.5;
+  /* Le texte quasi noir */
+  color: var(--couleur-noir);
+  /* Le fond gris béton très clair */
+  background: var(--couleur-fond);
+  /* Pas de marge autour de la page */
+  margin: 0;
+}
+
+/* Le contenu : 76rem au plus, centré */
+.page {
+  /* 76rem au plus */
+  max-width: 76rem;
+  /* Centré dans la page */
+  margin: 0 auto;
+  /* L'espace intérieur */
+  padding: var(--espace-grand) var(--espace-moyen);
+}
+
+/* Le titre de la page : énorme, élargi, en capitales */
+.page-titre {
+  /* Archivo Large : la version élargie */
+  font-family: "Archivo Large", sans-serif;
+  /* Grand : 2.75rem */
+  font-size: 2.75rem;
+  /* Le plus gras */
+  font-weight: 900;
+  /* Les lignes collées */
+  line-height: 0.95;
+  /* En capitales */
+  text-transform: uppercase;
+  /* Un espace dessous */
+  margin: 0 0 var(--espace-grand);
+}
+
+/* La carte : une grille de 12 colonnes, une bordure épaisse */
+.carte {
+  /* Une grille */
+  display: grid;
+  /* 12 colonnes de même largeur */
+  grid-template-columns: repeat(12, 1fr);
+  /* Le fond blanc */
+  background: var(--couleur-blanc);
+  /* La bordure épaisse, quasi noire */
+  border: var(--bordure);
+  /* L'ombre dure du guide de style */
+  box-shadow: var(--ombre);
+}
+
+/* La photo : toute la largeur, recadrée sans être déformée */
+.carte-photo {
+  /* Sur un téléphone : les 12 colonnes */
+  grid-column: span 12;
+  /* Un bloc : pas d'espace dessous */
+  display: block;
+  /* Toute la largeur de sa case */
+  width: 100%;
+  /* 14rem de haut */
+  height: 14rem;
+  /* Recadrée, sans déformation (R6) */
+  object-fit: cover;
+  /* Le trait sous la photo */
+  border-bottom: var(--bordure);
+}
+
+/* Le texte de la carte */
+.carte-texte {
+  /* Sur un téléphone : les 12 colonnes */
+  grid-column: span 12;
+  /* L'espace intérieur */
+  padding: var(--espace-moyen);
+}
+
+/* Les paragraphes de la carte : un petit espace dessous */
+.carte-texte p {
+  /* Rien en haut, 8 px dessous */
+  margin: 0 0 var(--espace-petit);
+}
+
+/* Le rayon : une étiquette noire, le texte jaune fluo */
+.carte-rayon {
+  /* L'étiquette prend la largeur de son texte */
+  display: inline-block;
+  /* L'espace intérieur */
+  padding: 0.125rem 0.5rem;
+  /* JetBrains Mono */
+  font-family: "JetBrains Mono", monospace;
+  /* 14 px */
+  font-size: 0.875rem;
+  /* En gras */
+  font-weight: 700;
+  /* En capitales */
+  text-transform: uppercase;
+  /* Le texte jaune fluo */
+  color: var(--couleur-fluo);
+  /* Le fond quasi noir */
+  background: var(--couleur-noir);
+}
+
+/* Le nom de l'article : élargi, en capitales */
+.carte-titre {
+  /* Un petit espace au-dessus et dessous */
+  margin: var(--espace-petit) 0;
+  /* Archivo Large */
+  font-family: "Archivo Large", sans-serif;
+  /* 28 px */
+  font-size: 1.75rem;
+  /* Le plus gras */
+  font-weight: 900;
+  /* Les lignes serrées */
+  line-height: 1;
+  /* En capitales */
+  text-transform: uppercase;
+}
+
+/* Le prix : une bande jaune fluo */
+.carte-prix {
+  /* Sur un téléphone : les 12 colonnes */
+  grid-column: span 12;
+  /* Le prix et le bouton sur une ligne */
+  display: flex;
+  /* Centrés en hauteur */
+  align-items: center;
+  /* Le prix à gauche, le bouton à droite */
+  justify-content: space-between;
+  /* Un écart entre les deux */
+  gap: var(--espace-moyen);
+  /* L'espace intérieur */
+  padding: var(--espace-moyen);
+  /* Le fond jaune fluo */
+  background: var(--couleur-fluo);
+  /* Le trait au-dessus */
+  border-top: var(--bordure);
+}
+
+/* Le montant : énorme, en police à chasse fixe */
+.carte-montant {
+  /* Pas de marge : un paragraphe en a une */
+  margin: 0;
+  /* JetBrains Mono, la police des prix */
+  font-family: "JetBrains Mono", monospace;
+  /* 40 px */
+  font-size: 2.5rem;
+  /* Très gras */
+  font-weight: 800;
+  /* Sans interligne en plus */
+  line-height: 1;
+}
+
+/* A partir de 48rem : photo sur 4 colonnes, texte sur 5, prix sur 3 */
+@media (min-width: 48rem) {
+  /* La photo : 4 colonnes, le trait à droite */
+  .carte-photo {
+    /* 4 colonnes sur 12 */
+    grid-column: span 4;
+    /* Toute la hauteur de la carte */
+    height: 100%;
+    /* 15rem au moins */
+    min-height: 15rem;
+    /* Plus de trait dessous */
+    border-bottom: 0;
+    /* Le trait à droite */
+    border-right: var(--bordure);
+  }
+
+  /* Le texte : 5 colonnes */
+  .carte-texte {
+    /* 5 colonnes sur 12 */
+    grid-column: span 5;
+    /* Plus d'espace intérieur */
+    padding: var(--espace-grand);
+  }
+
+  /* Le prix : les 3 dernières colonnes */
+  .carte-prix {
+    /* 3 colonnes sur 12 */
+    grid-column: span 3;
+    /* Le prix au-dessus du bouton */
+    flex-direction: column;
+    /* Alignés à gauche */
+    align-items: flex-start;
+    /* L'espace intérieur */
+    padding: var(--espace-grand) var(--espace-moyen);
+    /* Plus de trait au-dessus */
+    border-top: 0;
+    /* Le trait à gauche */
+    border-left: var(--bordure);
+  }
+
+  /* Le montant : encore plus grand */
+  .carte-montant {
+    /* 48 px */
+    font-size: 3rem;
+  }
+}
+
+/* Le lien : un bouton noir, carré, en capitales */
+.carte-lien {
+  /* Un bloc dans la ligne : il garde son espace intérieur */
+  display: inline-block;
+  /* L'espace intérieur */
+  padding: 0.625rem 1rem;
+  /* En gras */
+  font-weight: 700;
+  /* En capitales */
+  text-transform: uppercase;
+  /* Le texte blanc */
+  color: var(--couleur-blanc);
+  /* Le fond quasi noir */
+  background: var(--couleur-noir);
+  /* La bordure de la même couleur */
+  border: var(--bordure);
+  /* Pas de soulignement */
+  text-decoration: none;
+}
+
+/* Au survol (R4) : le bouton s'inverse, blanc et noir */
+.carte-lien:hover {
+  /* Le texte quasi noir */
+  color: var(--couleur-noir);
+  /* Le fond blanc */
+  background: var(--couleur-blanc);
+}
+
+/* Au clavier (R4) : un contour noir bien visible */
+.carte-lien:focus-visible {
+  /* Un contour épais */
+  outline: 3px solid var(--couleur-noir);
+  /* A 3 px du bouton */
+  outline-offset: 3px;
+}
+

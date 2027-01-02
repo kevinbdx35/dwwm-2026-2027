@@ -1,0 +1,199 @@
+/* Le défi de la semaine 14 - Grève et Bitume, la boutique : la feuille de style. */
+
+/* Fourni : Archivo, la police du texte, dans public/fonts */
+@font-face {
+  font-family: "Archivo";
+  src: url("../../../../../../../..fonts/Archivo-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Fourni : Archivo Large, le même fichier, en version élargie, pour les titres. */
+/* font-stretch: 125% élargit les lettres (page MDN de font-stretch). */
+@font-face {
+  font-family: "Archivo Large";
+  src: url("../../../../../../../..fonts/Archivo-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 125%;
+  font-display: swap;
+}
+
+/* Fourni : JetBrains Mono, la police des prix et des étiquettes */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../../../../../../..fonts/JetBrainsMono-Variable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Fourni : les couleurs, les espaces, la bordure et l'ombre du guide de style */
+:root {
+  --couleur-fond: #eeeeea;
+  --couleur-blanc: #fbfbf9;
+  --couleur-noir: #111111;
+  --couleur-gris: #55554f;
+  --couleur-fluo: #e2ff3d;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --bordure: 3px solid var(--couleur-noir);
+  /* Une ombre dure, décalée de 6 px vers la droite et vers le bas */
+  --ombre: 6px 6px 0 var(--couleur-noir);
+}
+
+/* Fourni (palier 2) : le bouton et le menu sur un téléphone. */
+/* Le menu fermé est caché, transparent et remonté de 8 px ; ouvert */
+/* (classe menu-ouvert), il descend à sa place en 200 ms. */
+.entete {
+  position: relative;
+}
+
+.bouton-menu {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--couleur-blanc);
+  background: var(--couleur-noir);
+  border: 3px solid var(--couleur-blanc);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.bouton-menu:focus-visible {
+  outline: 3px solid var(--couleur-fluo);
+  outline-offset: 3px;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--espace-moyen);
+  list-style: none;
+  background: var(--couleur-noir);
+  border-bottom: 6px solid var(--couleur-fluo);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out, visibility 200ms;
+}
+
+.menu-ouvert {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu a {
+  display: block;
+  padding: var(--espace-petit) 0;
+  font-family: "Archivo Large", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--couleur-blanc);
+  text-decoration: none;
+}
+
+/* Le lien de la page en cours a la classe active */
+.menu a.active,
+.menu a:hover {
+  color: var(--couleur-fluo);
+}
+
+.menu a:focus-visible {
+  outline: 3px solid var(--couleur-fluo);
+  outline-offset: 3px;
+}
+
+/* Mouvement réduit : le menu apparaît en fondu, sans glisser */
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    transform: none;
+    transition: opacity 150ms ease-out, visibility 150ms;
+  }
+}
+
+/* A partir de 48rem : pas de bouton, le menu toujours visible, en ligne */
+@media (min-width: 48rem) {
+  .bouton-menu {
+    display: none;
+  }
+
+  .menu {
+    position: static;
+    display: flex;
+    gap: var(--espace-grand);
+    padding: 0;
+    background: none;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .menu a {
+    font-size: 1rem;
+  }
+}
+
+/* Palier 1 : écrivez vos règles sous cette ligne, une étape à la fois. */
+
+/* La page : la police, les couleurs */
+body {
+  /* Archivo, sinon la police du système */
+  font-family: "Archivo", sans-serif;
+  /* Un interligne confortable */
+  line-height: 1.5;
+  /* Le texte quasi noir */
+  color: var(--couleur-noir);
+  /* Le fond gris béton très clair */
+  background: var(--couleur-fond);
+  /* Pas de marge autour de la page */
+  margin: 0;
+}
+
+/* Le contenu : 76rem au plus, centré */
+.page {
+  /* 76rem au plus */
+  max-width: 76rem;
+  /* Centré dans la page */
+  margin: 0 auto;
+  /* L'espace intérieur */
+  padding: var(--espace-grand) var(--espace-moyen);
+}
+
+/* Le titre de la page : énorme, élargi, en capitales */
+.page-titre {
+  /* Archivo Large : la version élargie */
+  font-family: "Archivo Large", sans-serif;
+  /* Grand : 2.75rem */
+  font-size: 2.75rem;
+  /* Le plus gras */
+  font-weight: 900;
+  /* Les lignes collées */
+  line-height: 0.95;
+  /* En capitales */
+  text-transform: uppercase;
+  /* Un espace dessous */
+  margin: 0 0 var(--espace-grand);
+}
+
+/* La carte : une grille de 12 colonnes, une bordure épaisse */
+.carte {
+  /* Une grille */
+  display: grid;
+  /* 12 colonnes de même largeur */
+  grid-template-columns: repeat(12, 1fr);
+  /* Le fond blanc */
+  background: var(--couleur-blanc);
+  /* La bordure épaisse, quasi noire */
+  border: var(--bordure);
+  /* L'ombre dure du guide de style */
+  box-shadow: var(--ombre);
+}
